@@ -1,0 +1,84 @@
+# Arm B — tree-first — STATE
+
+**Milestone 1, 2026-08-29.** Design: `research/v3/phase-3/proposals/tree-first.md` with the fixes
+in `PROPOSAL_COMPARISON.md` §4 "Arm B". Operational contract: `../../phase-3/ARM_ORCHESTRATOR_BRIEF.md`.
+
+## Pre-registrations (written before the runs; bars do not move after data)
+
+### F1 — pigment-set churn under ±1-LSB dither (proposal §8 falsifier 1)
+
+- **Instrument:** `tools/churn.ts` over the robustness harness's perturbation set
+  (`data/robustness/perturbation-set-1.json`, 100 covers, `dither-lsb1` arm, both sides
+  materialised by the harness's own `materializeArm`).
+- **Statistic:** a cover *churns* when, matching the two pigment sets greedily by nearest OKLab
+  distance under the pair's regional bar, any pigment of area ≥ `FIELD_AREA_FRACTION` (0.1) on
+  either side is unmatched. Diagnostic (not the bar): matched pigment-area fraction < 0.95; canvas
+  node bbox changed.
+- **Bar:** churn on **> 10% of covers** ⇒ the persistence-at-the-bar claim (§2.3, §4.1) is false —
+  **wrong, not under-built** (the cut is the contract's ruler, not a parameter). Below the bar:
+  the substrate claim stands for pigments; the seating's stability is a separate question measured
+  by the harness.
+- **Branches:** fired → report `MECHANISM-FALSIFIED` for the substrate claim, keep the arm only if
+  the main orchestrator wants the seating measured on a different substrate; not fired → proceed to
+  the harness and the shared-draw round.
+
+### F2 — endorsed-colour reachability under persistence retention
+
+- **Instrument:** P2's reachability falsifier (`.worktrees/p2-tree/.../falsifier/run.ts`) run
+  unchanged on this arm's node dump (`tools/dump-nodes.ts`: nodes = pigments), over P2's
+  `endorsed-173` list, `--area-floor 0.0005` so the control set equals P2's.
+- **Reference:** P2 merged pool 91.9% reachable / 1.7% falsifier (unreachable from nodes while
+  reachable from control).
+- **Bar (from P2's pre-registration, adopted verbatim):** falsifier share > 25% ⇒ the retention
+  loses what the reviewer endorses. **Reporting rule:** any material drop against P2's 91.9% is a
+  finding to report, not to tune away.
+
+## What is built (milestone 1)
+
+Decode → three trees of shapes (P2's `tree.ts`, verbatim) → persistence retention (contrast to the
+nearest retained ancestor ≥ the pair's bar; no area term) → per-lane patches → pigments
+(sorted-edge, leader-anchored linkage over distinct triples; one pixel one pigment) → canvas by
+majority descent (with an enclosure rule and a 0.1 area floor, both recorded) → field form on the
+canvas by a robust affine fit (flat / two-block / ramp; two-block requires two extensive pigments
+and a failed or bimodal surface) → marks as chain-collapsed tree shapes with P2's text detector →
+seating T1–T6 over the contract-feasible set with relaxation ramp → two-block → flat → accent
+collapse → escape → P2 guide stop → hard-mode validation with source support.
+
+## Deviations from the proposal, all recorded in code comments
+
+1. Persistence is accumulated to the nearest **retained ancestor**, not the parent (a parent-only
+   rule retains almost nothing on a tree that names every level).
+2. Pigment linkage is sorted-edge + leader-anchored over distinct triples, not leader linkage in
+   evidence order (build review §1); diameter ≤ 2 bars.
+3. `ink` thinness is `1 − min(1, 2·inradius/√area)` (strokes high, discs 0) — the inverted formula
+   is fixed.
+4. Majority descent descends only into a child whose bbox touches **no** image edge, and never
+   below 0.1 of the image. Without the enclosure rule a linear ramp (nested majority level sets)
+   is walked to its corner. Letterboxes are therefore not descended into (known limit).
+5. Marks are P2's chain-collapsed **shapes**, not own-pixel patches, because near-black glyphs
+   fragment into hundreds of bar-clearing cells (the near-black bar mis-calibration); the text
+   detector's row clusters are single-linkage at the bar over component reprs (P2's `clusterByBar`).
+6. Unary contrast feasibility uses a 64-sample coarse scan and falls back to the contract's full
+   scan within ±1 raw unit of the floor (cost only).
+7. Interior-first eligibility: pigments with an interior pixel are seated first; boundary-only
+   pigments are admitted only when nothing else is feasible (P2's antialias rule as a level).
+
+## Measurements so far (demo-20 unless stated; `measurements/`)
+
+- demo-20: 20/20 hard-mode violation-free (with source support), 0 errors; forms 10 flat /
+  6 ramp / 4 two-block; text groups found on 20/20 (watch: over-firing?); decidedBy T4 6 / T5 8 /
+  T6 6 — T3 never decides, as the build review predicted; canvas descended on 1/20.
+- The reviewer's black-title cover (`…d859a69094`): fg `#070506` (artwork ink), bg `#fdfdfd`,
+  ramp to `#adadad`.
+- Cost (single process, otherwise idle machine): 300² median 1.47 s; 1280² 10.2 s (trees 2.0 s,
+  patches 3.1 s, pigments 1.0 s, marks/text 3.2 s). 3000²: see `measurements/cost.md`.
+- Coverage-set-1 crash sweep: see `measurements/cost.md` (re-run after the marks rewrite).
+
+## Open items (first)
+
+- 3000² cost is in the "needs justification" bracket; the mitigation (tree on a bounded copy for
+  discovery only) is designed, not built.
+- T3 near-inert once the field pair is fixed (measured); the accent seat is decided by T4/T5/T6.
+- Text groups on 20/20 demo covers needs a precision check against P2's 16/20.
+- Two-block vs figure-on-field distinction rests on `FIELD_AREA_FRACTION` (0.1, `[UNCALIBRATED]`).
+- F1 and F2 results: below, once run.
