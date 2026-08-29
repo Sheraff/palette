@@ -6,11 +6,6 @@ stage, bounded-resolution discovery and the geometric no-field retreat (`../../S
 "Milestone 2"). **Not tuned on these covers**: no constant was set or moved after running them;
 the two face probes were run only as the pre-registered retreat experiment's probes.
 
-**Fingerprint caveat:** commit signing was blocked at staging time, so `items.json` carries
-`gitCommit c33d2456, dirty: true` and `check.ts` reports exactly that one failure. Re-run
-`build-payload.ts <run> <commit>` (without `dirty`) and `check.ts <commit>` once the v0.1.0 commit
-lands; nothing else changes.
-
 ## The question this round answers
 
 Does the field-first design's first real version read the reviewer's two hardest field cases
@@ -45,6 +40,5 @@ better than the substrate did, and how do its figure roles read on fresh covers?
 - Run: `data/devloop/runs/a-field-first-round-1-20260829T142327008Z.jsonl` (8 ok, 0 failed;
   per-item 1.0–4.1 s).
 - Hard-mode contract: I3 8/8, I4 8/8 pass; I2/I5 deferred (no source in the scorer).
-- Payload: `items.json` + `render-data.json`; `check.ts` battery output in `STAGING.md` (27 of 28
-  pass; the failing one is the `dirty` flag above).
+- Payload: `items.json` + `render-data.json`; `check.ts` battery output in `STAGING.md` (28 of 28 pass).
 - Served-name notes: "Iron Black" names two different hexes (items 7, 8).
