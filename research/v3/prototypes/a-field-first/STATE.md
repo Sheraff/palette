@@ -208,6 +208,25 @@ into many small families (largest 2–15% of the remainder); the rule picks noth
 fail the thickness gate). Not shipped. Three experiments now agree that reach/thickness/enclosure
 have no candidate set to discriminate on for no-field covers at this granularity.
 
+## Milestone 4 (v0.3.0) — pixel-population family partition
+
+`buildFamiliesFromPixels` (`src/figure.ts`): every residual pixel of the discovery raster (fit
+weight < 0.5) is binned in OKLab at half the pooled bar (`PIXEL_BIN`, `[HELD]`); bins are leader-linked
+in descending mass at `sameColorBar(pair)`; a family's representative is the most massive exact triple
+inside the pooled bar of its per-channel median (population statistic, no region leader); families
+under 0.1% of the residual (`PIXEL_FAMILY_MIN_SHARE`, `[HELD]`) are dropped. The mark reader now
+runs only for the retreat. The v0.2.0 region path is kept behind `A_FAMILY_PARTITION=regions` and is
+**byte-identical on demo-20 (20/20)** with the switch off. The new partition changed 19/20 demo-20
+palettes. Hard mode on coverage-set-1: 220/220.
+
+**Watch item (count, no fix):** on coverage-set-1 at v0.3.0, the surface collapses on 69/220 covers
+and on **63 of those an eligible family distinct from every published colour exists** (48 with mass
+≥ 1%); the accent collapses on 19/220, 13 with such a spare (9 with mass ≥ 1%). All 63 surface
+collapses come from the relaxation ladder's `surface-collapsed` state (election states: as-decided
+151, flat 0, surface-collapsed 63, escape 6) — i.e. no eligible family passed the validator against
+the as-decided field, most plausibly distinctness against the surface/stops, and the ladder gave up
+the surface rather than the foreground candidate. Recorded; the plausible cause is untested.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles

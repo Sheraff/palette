@@ -1,0 +1,11 @@
+/Users/Flo/GitHub/palette/.worktrees/a-field-first/research/v3/data/devloop/runs/a-field-first-coverage-set-1-20260829T171938152Z.jsonl
+  220 rows · 220 scored · 0 refused
+
+  invariant           pass         fail     deferrednot-exercised
+  I1                     0            0            0          220
+  I2                     0            0          220            0
+  I3                   220            0            0            0
+  I4                   220            0            0            0
+  I5                     0            0          220            0
+
+  failing invariants (0):
