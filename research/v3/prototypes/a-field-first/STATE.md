@@ -175,6 +175,39 @@ covering 92–100% of the image: the fit rejected the whole picture, so there is
 experiment (not built) is pre-registration 4: partition the remainder by colour family first, then
 choose the ground among families by reach/thickness.
 
+## Pre-registration 4 — partition the remainder by colour family, then choose the ground by geometry (written BEFORE the run)
+
+**Candidates.** On a no-field cover, the unexplained remainder's pixels (discovery raster) are
+binned in OKLab at half the pooled bar and the bins are leader-linked by mass into **colour
+families** at `sameColorBar(pair)`; each family's support is its pixels; families under 2% of the
+remainder are dropped. Each family carries reach, thickness, enclosure, area, and the colour read
+(most massive exact triple inside the pooled bar of the family's median).
+
+**Rule RG-families** = pre-registration 2's rule over these candidates (thickness ≥ 0.03; greatest
+reach if any ≥ 0.10, else largest area). **Baseline** = v0.2.0's remainder read.
+
+**Probes.** The 18 retreat covers outside round 1 (`retreat-probe-2.txt`). The beige-face cover is
+a *check* only: RG-families must not pick the face beige (`#fae8d0` family) or the thin frame; a
+regression there stops the rule regardless of Q1.
+
+**Readings, fixed now.** Q1 (mechanical): the rule is *doing work* when its chosen family's colour
+differs from the remainder read beyond `sameColorBar` on ≥ 30% of probes (6/18); below that the
+partition changes nothing and the experiment is a negative result. Q2 (reviewer): which colour is
+the better ground is not readable here; the disagreeing covers are the proposed round-2 fresh draws,
+both palettes kept.
+
+**Branches.** Q1 met and beige check passes → RG-families is a candidate for shipping, gated on the
+reviewer's round-2 reading (not shipped on Q1 alone). Q1 met, beige check fails → not shipped;
+recorded. Q1 not met → negative result; the retreat stays as is.
+
+## Results — pre-registration 4: Q1 met on the letter (7/18), negative in substance
+
+`measurements/retreat-test-3.md`. Families at the same-colour bar fragment a no-field remainder
+into many small families (largest 2–15% of the remainder); the rule picks nothing on 11/18 and a
+2–8% fragment by the area fallback on 7/18; the beige-face check picks nothing (frame and face both
+fail the thickness gate). Not shipped. Three experiments now agree that reach/thickness/enclosure
+have no candidate set to discriminate on for no-field covers at this granularity.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles
