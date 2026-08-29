@@ -34,3 +34,19 @@ again — every reading below is grade-pattern inference, not the reviewer's sta
   moving anything. No constant moves on this round.
 - **Item 1 frame** — fires; the "interior as union of children" census is the next design step.
 - **Near-black twins** (items 1, 3) — no note; recorded, no margin level.
+
+## Amendment check (2026-08-29T22:31Z)
+
+Re-read after the "cal-030 amended" signal: `warehouse status` reports 14 amendments in the file,
+all dated 2026-08-03/04; **no amendment references any cal-030 verdict id** (`v-mteu4qc5…` …
+`v-mteu5d2f…` each appear exactly once), and every cal-030 verdict row still carries an empty
+comment. So as of this read there are **no notes on cal-030**. If the reviewer's comments were
+entered in the UI after 22:31Z they will land as amendments and this section is re-run.
+
+The only text on these covers in the warehouse is in **cal-029** (a different arm's palettes for
+the same shared draw, released 20:30:22Z) — item `…a5c09139`, that batch's verdict comment,
+verbatim: *"accent should be the same color as foreground. There are only 3 colors on that
+artwork (Lemon, Serenade, Black Forest)"*. Recorded here as a **cover fact** (the artwork has
+three colours; the accent belongs with the foreground), not as a verdict on this arm's palette —
+cross-arm evidence is the main tier's to weigh. It is consistent with this arm's item 8 (accent
+collapsed onto the foreground, graded strong).
