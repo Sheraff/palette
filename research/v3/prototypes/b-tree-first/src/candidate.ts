@@ -108,10 +108,11 @@ export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnos
 
 	started = performance.now()
 	const marks = buildMarks(image, lanes[0].tree, retentions[0], canvas, pigments, pigmentOfPixel)
-	const groups = findTextGroups(textComponentsOf(marks, image.width * image.height))
-	// A text group is a colour cluster of components; the pigments it licenses for the fg seat are
-	// the pigments its member components belong to (the seat itself is still a pigment).
-	const textPigments = textPigmentsOf(marks, groups.map((group) => group.clusterId)).filter((id) => isFigure(pigments[id]))
+	const components = textComponentsOf(marks, image.width * image.height)
+	const groups = findTextGroups(components)
+	// The pigments a text group licenses for the fg seat are those of its coherent member
+	// components (the seat itself is still a pigment).
+	const textPigments = textPigmentsOf(marks, groups, components).filter((id) => isFigure(pigments[id]))
 	tick("text", started)
 
 	started = performance.now()

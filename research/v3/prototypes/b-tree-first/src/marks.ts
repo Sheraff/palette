@@ -334,10 +334,17 @@ export function textComponentsOf(marks: Marks, pixelCount: number): TextComponen
 	return components
 }
 
-/** The pigments a set of text groups licenses for the foreground seat: pigments of the groups' members. */
-export function textPigmentsOf(marks: Marks, groupClusters: readonly number[]): number[] {
-	const clusters = new Set(groupClusters)
+/**
+ * The pigments a set of text groups licenses for the foreground seat: the pigments of the groups'
+ * **member components** (the coherent rows), not of every mark sharing the cluster's colour.
+ * B-EDIT (milestone 2): the cluster-wide reading licensed every figure pigment on 20/20 demo covers
+ * and made T2 inert.
+ */
+export function textPigmentsOf(marks: Marks, groups: readonly { members: readonly number[] }[], components: readonly TextComponent[]): number[] {
 	const pigments = new Set<number>()
-	for (const mark of marks.marks) if (clusters.has(mark.cluster) && mark.pigment !== -1) pigments.add(mark.pigment)
+	for (const group of groups) for (const index of group.members) {
+		const mark = marks.marks[components[index].nodeId]
+		if (mark && mark.pigment !== -1) pigments.add(mark.pigment)
+	}
 	return [...pigments].sort((a, b) => a - b)
 }
