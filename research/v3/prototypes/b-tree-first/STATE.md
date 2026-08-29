@@ -160,3 +160,4 @@ collapse → escape → P2 guide stop → hard-mode validation with source suppo
   `cost-3000-at-1024.v2.json`.
 - Robustness harness: still running (600 trials, 8 GB heap); per-arm/per-role move rates land
   in `measurements/robustness/` when it finishes.
+- **3000² @1024 re-timed after the marks fix: 8.3 s** (trees 2.2, patches 1.6, marks 2.2, validate 1.2), palette identical, 0 violations (`cost-3000-at-1024.v2.json`). Was 182 s.
