@@ -1,0 +1,253 @@
+{
+	"ab67616d0000b27300094a786a28459646be9b20": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#8d8cc8",
+				"name": "Faded Periwinkle",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#8d8cc8",
+				"name": "Faded Periwinkle",
+				"collapsed": true
+			},
+			{
+				"role": "foreground",
+				"hex": "#00bcfa",
+				"name": "Capri",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#7f7ca7",
+				"name": "Mecha Metal",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#8d8cc8"
+	},
+	"ab67616d0000b273000131a334d00155369bb7b9": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#000000",
+				"name": "Pitch Black",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#14100d",
+				"name": "Iron Black",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#77543e",
+				"name": "Mocha",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#77543e",
+				"name": "Mocha",
+				"collapsed": true
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#000000"
+	},
+	"ddd8a0e7961edcf8e95b771ae0d9b8c5": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#fdfad9",
+				"name": "Moonbeam",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#f3bbd4",
+				"name": "Cupid",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#494949",
+				"name": "Tuna",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#734838",
+				"name": "Coffee",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#fdfad9"
+	},
+	"ab67616d00001e020012f9db24c5203787b17bb1": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#373c35",
+				"name": "Thicket",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#394038",
+				"name": "Thicket",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#9a866d",
+				"name": "Dried Grass",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#3a5544",
+				"name": "Rosemary",
+				"collapsed": false
+			}
+		],
+		"gradient": {
+			"stops": [
+				{
+					"color": "#373c35",
+					"position": 0
+				},
+				{
+					"color": "#394038",
+					"position": 1
+				}
+			]
+		},
+		"fieldCss": "linear-gradient(135deg in oklab, #373c35 35%, #394038 100%)"
+	},
+	"ab67616d00001e02000485aa752a4671880731ca": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#896d55",
+				"name": "Dusty Khaki",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#736660",
+				"name": "Stone",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#fafbf6",
+				"name": "Snow",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#ab7e5d",
+				"name": "Hemp",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#896d55"
+	},
+	"ab67616d0000b273000c550197e477cd44a5744f": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#272729",
+				"name": "Lead",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#2a2a2c",
+				"name": "Lead",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#dddddd",
+				"name": "Fog",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#9f9f9f",
+				"name": "Cortex",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#272729"
+	},
+	"ab67616d0000b273000fe1a62d8cc2643cb2cca1": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#6d5950",
+				"name": "Caveman",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#6d5950",
+				"name": "Caveman",
+				"collapsed": true
+			},
+			{
+				"role": "foreground",
+				"hex": "#9a6b63",
+				"name": "Rustling Leaves",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#9a6b63",
+				"name": "Rustling Leaves",
+				"collapsed": true
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#6d5950"
+	},
+	"21bebfd319e1d7a27648b317a5c09139": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#f9ec2c",
+				"name": "Lemon",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#ee5f94",
+				"name": "Serenade",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#191b03",
+				"name": "Black Forest",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#403e05",
+				"name": "Dark Fern",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#f9ec2c"
+	}
+}

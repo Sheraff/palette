@@ -295,6 +295,22 @@ Watch: the surface taken from a family can sit at ~1.3× the bar from the backgr
 (`…c5ac790164`: `#f3f3f3` on `#f9fbf8`) — legal, and the pair class the reviewer has called
 "almost indistinguishable".
 
+## Accent collapses — diagnosis (no fix)
+
+`accent-spare.ts` recount on coverage-set-1 at v0.4.1 against the contract's own accent test: of 68
+accent collapses, **9 have no foreground at all** (escape covers, all families near the field);
+**32 have a family distinct from every published colour by the same-colour bar**, and of those
+**24 are refused by the accent conjunction** (|raw APCA| below ε_accent AND OKLab distance below
+`ACCENT_FUNCTIONAL_DISTANCE` = 0.14591 `[UNCALIBRATED]` at some ramp point) and **8 by the
+foreground↔accent separation** (`FOREGROUND_ACCENT_SEPARATION_DISTANCE` = 0.0744). **True spares
+(visible under the conjunction, separated from the foreground, bar-distinct): 0/220.** The 10-cover
+trace (`diagnose-collapse.ts`, `ROLE=accent`) agrees: `visibleAccents` = the foreground itself and
+nothing else; no validator refusal is recorded because no candidate reaches the validator. So the
+refusing clauses are the contract's two accent constants, not anything in this arm's election; the
+earlier "31 with a spare ≥ 1%" over-counted spares by using the same-colour bar where the contract
+uses the functional distance. Nothing changed; the pair (0.14591 uncalibrated, 0.0744 inherited) is
+the reviewer's/contract's to move, and round-2 cover 2 carries the case.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles
