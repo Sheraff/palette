@@ -179,3 +179,23 @@ comes first; a mechanism only if the shape is common enough to be worth one.
   coherent member components, not every mark sharing the cluster colour. Demo-20: licensed
   pigments per cover fell ~10× (e.g. 408→12, 736→120); foreground changed on 10/20; the
   black-title cover still publishes `#070506`; 20/20 violation-free.
+
+## Frame census result (2026-08-29, `measurements/frame-census.jsonl`, `.frames8.jsonl`)
+
+- **coverage-set-1 (220, 0 errors): 0 covers match the written frame shape.** Components of the
+  definition separately: root patch is a thin ring touching all four edges on 107/220 (the border
+  level band is thin on half of all covers — median root-patch share 0.054, so "thin ring" is not
+  a frame signature at all); largest child holds a majority on 154/220 but is *enclosed* on only
+  5/220.
+- **On Arm A's 8 known frames the definition matches 0/8.** The two thick frames are the root
+  patch itself at 0.45–0.52 of the image (not thin) with an enclosed *minority* child (0.28,
+  0.33 — the interior is several children); the five thin-frame covers have a majority child at
+  0.87–0.99 that is *not* enclosed (its bbox reaches the edges); one letterbox touches two edges.
+- **Conclusion (census before mechanism):** "a thin ring with one enclosed majority child" is not
+  what a frame is in this tree. A frame is a root patch (thick or thin) whose *interior is the
+  union of several children*, enclosed as a union. No mechanism is built; the class stays
+  unhandled and the definition to test next is the union reading, which needs a different
+  census (union bbox of all non-root-patch pixels).
+- **F3 part 2 (coverage-set-1, no cover > 3 steps): FAILED on 1/220** — `12/…378a6071`
+  descended 27 steps (root patch share 0.025); 219/220 descend ≤ 1 step. The runaway class is
+  reduced from "any nested shading" to one cover; that cover is the next F3 probe.
