@@ -27,11 +27,13 @@ role set of `items.json` (v0.4.1 at `b2f349ab`) on 8/8 items. 10 verdict rows de
   without notes it is a grade pattern on n=3, not a class.
 - Cover 8: **the one readable fact.** Published fg `#191b03` ("Black Forest") and accent `#403e05`
   ("Black Forest" too, by name); the reviewer says they are one colour and the artwork has three
-  (yellow, pink, black). Measured: OKLab distance 0.0876 = 5.8× the dark-neutral same-colour bar
-  and 1.18× the contract's fg↔accent separation (0.0744, `[INHERITED]`), APCA between them 4.7.
+  (yellow, pink, black). Measured: OKLab distance **0.1448** = 9.6× the dark-saturated same-colour bar (0.01502)
+  and **1.95×** the contract's fg↔accent separation (0.0744, `[INHERITED]`), |APCA| between them 8.7.
   Contract-legal on every clause; the reviewer reads it as a twin. This is the "two shades where
   the artwork has one" class and a **margin datum**: the fg↔accent pair is graded as one colour at
-  1.2× the separation constant.
+  ~2× the separation constant and ~10× the same-colour bar — the widest "same colour" call on
+  record in this arm, and evidence that the artwork's own colour count, not any distance, is what
+  the reviewer is reading.
 
 ## Complaint classes (this round)
 
@@ -41,7 +43,7 @@ role set of `items.json` (v0.4.1 at `b2f349ab`) on 8/8 items. 10 verdict rows de
 ## What changes next
 
 Nothing on one note (no threshold moves on one datum). Filed: (i) the fg↔accent separation
-datum (0.0876 read as "same colour") goes upward with the margins bracket; (ii) the design item
+datum (0.1448 read as "same colour") goes upward with the margins bracket; (ii) the design item
 the note names — *the palette's colour count should mirror the artwork's* — is the GRAFT_INVENTORY
 reframing, and the structural answer that fits this arm is to give the accent seat a **collapse
 preference when the best accent family is not a different colour of the artwork from the
