@@ -111,7 +111,7 @@ collapse → escape → P2 guide stop → hard-mode validation with source suppo
   stage 175 s, next profiling target.
 - **F2 reachability, 148/173 artworks** (25 `images/*` covers were unlinked at dump time; dump
   resumed): 1185/1204 = **98.4%** [97.5–99.0]; falsifier 0/1204; NOT FALSIFIED.
-- **F1 churn, n=79/100:** 1/79 churned; not fired (bar 10%). Final in `churn-dither.json`.
+- **F1 churn, n=79/100:** 5/79 = 6.3% churned (correction: an earlier line here said 1/79 from n=34); matched-area <0.95 on 17/79; canvas bbox moved 0/79; not fired (bar 10%). Final in `churn-dither.json`.
 - Robustness harness: first run OOM'd (a module-level colour cache across ~1,200 covers — removed,
   memoization only); re-running with 8 GB heap.
 - **Round 1 staged** on the shared list at `bc5ce47e`: `review-rounds/round-1/` (items.json,
