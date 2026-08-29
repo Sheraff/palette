@@ -284,7 +284,13 @@ partition candidate (ii) as implemented.
 **Result, v0.3.1 baseline → v0.4.1 (coverage-set-1, 220):** surface collapsed **79 → 53** (with a
 spare family ≥ 1%: **31 → 8**); accent collapsed 68 → 68 (spare ≥ 1%: 33 → 31); both collapsed 28 →
 26; `surface-from-family` fired on 26 covers, none of which collapses the surface, 2 of which
-collapse the accent. Hard mode 220/220. Robustness: `robustness-v0.4.1.json`, recorded below.
+collapse the accent. Hard mode 220/220. **Robustness v0.4.1 (600 trials, % moved) vs v0.2.0:** pairs **81.5** (77.0) ·
+q92 33 (32) · q85 56 (55) · q75 59 (59) · dither 36 (36); roles bg 20.3 (20.3) · **surface 26.2
+(20.7)** · fg 42.8 (42.7) · accent 42.8 (43.2); ratio 0.89. The surface seat taken from a family
+is less stable than a collapsed one (a family flips, a collapse does not): +5.5 points on the
+surface role, +4.5 on rendition pairs, perturbation arms unchanged. Trade recorded: 26 fewer
+surface collapses on coverage-set-1 against that instability; the reviewer's round-2 reading
+decides whether the seat is worth it.
 Watch: the surface taken from a family can sit at ~1.3× the bar from the background
 (`…c5ac790164`: `#f3f3f3` on `#f9fbf8`) — legal, and the pair class the reviewer has called
 "almost indistinguishable".
