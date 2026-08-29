@@ -197,7 +197,7 @@ import {
 } from "./src/overlay.ts"
 import type { ComponentCandidateReport } from "./src/overlay.ts"
 import { readMarks } from "./src/marks.ts"
-import { buildFamilies, buildFamiliesFromPixels, electFigure } from "./src/figure.ts"
+import { buildFamilies, buildFamiliesFromPixels, electFigure, makeColourDensity } from "./src/figure.ts"
 import type { Family, FigureChoice } from "./src/figure.ts"
 import { retreatByGeometry } from "./src/retreat.ts"
 import type { RetreatCandidate, RetreatChoice } from "./src/retreat.ts"
@@ -241,7 +241,7 @@ export const candidateId = "a-field-first" // v0.0: P5 v0.9.2 substrate ported v
  * round-4 silent STRONGs are byte-identical. What the gate does **not** move is `9646be9b20`: it is
  * not a pool gate, so round 4's identity ask stays open (`tests/assignment.test.ts`).
  */
-export const ALGORITHM_VERSION = "a-field-first-0.4.1"
+export const ALGORITHM_VERSION = "a-field-first-0.4.2" // = 0.4.1 behaviour; the accent mode test is present and off
 /** Milestone 4 switch: "pixels" (new) | "regions" (v0.2.0 path; byte-identity guarded). */
 export const FAMILY_PARTITION: "pixels" | "regions" = (process.env.A_FAMILY_PARTITION as "pixels" | "regions") || "regions" // v0.3.1: "pixels" measured WORSE on 600 trials (robustness-v0.3.json); default back to the v0.2.0 path // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
 /** [HELD] Arm A — long edge of the discovery raster (marks/families/retreat). P5 measured its mark read at 0.66 s here. */
@@ -674,7 +674,7 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 		}
 		return { palette, stops: stateStops }
 	}
-	const choice: FigureChoice = electFigure(families, contrast, assemble, surfaceCollapses)
+	const choice: FigureChoice = electFigure(families, contrast, assemble, surfaceCollapses, makeColourDensity(rasterD, overlayFitD))
 
 	let foreground: PaletteColor
 	let escape: NonSourceColorEscape | null = null

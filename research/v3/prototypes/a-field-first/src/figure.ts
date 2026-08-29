@@ -274,6 +274,58 @@ function accentVisible(accent: PaletteColor, stops: readonly GradientStop[], flo
 	return firstInvisibleAccentOnRamp(accent, stops, floor, ACCENT_FUNCTIONAL_DISTANCE) === null
 }
 
+/** Pre-registration 5 switch: refuse an accent that is not a different artwork colour from the foreground. */
+export const ACCENT_MODE_TEST = (process.env.A_ACCENT_MODE_TEST ?? "off") === "on" // pre-registration 5 FAILED its check (a); off
+/** Samples along the fg→accent segment for the mode test (a sampling count, not a threshold). */
+export const MODE_TEST_SAMPLES = 9
+
+/**
+ * Density of the discovery raster's residual pixels near a colour: pixels within the pooled bar.
+ * Built once per image by `candidate.ts` and handed to the election.
+ */
+export type ColourDensity = (lab: OkLab) => number
+
+export function makeColourDensity(raster: DecodedRaster, fit: FieldFit): ColourDensity {
+	const total = raster.width * raster.height
+	// Residual pixels binned at the pooled bar for a cheap neighbourhood count.
+	const cell = POOLED_SAME_COLOR_BAR
+	const bins = new Map<string, number[]>()
+	for (let i = 0; i < total; i++) {
+		if (fit.weights[i] >= GROUND_WEIGHT) continue
+		const L = raster.lab[i * 3], a = raster.lab[i * 3 + 1], b = raster.lab[i * 3 + 2]
+		const key = `${Math.floor(L / cell)},${Math.floor(a / cell)},${Math.floor(b / cell)}`
+		let bin = bins.get(key)
+		if (!bin) { bin = []; bins.set(key, bin) }
+		bin.push(i)
+	}
+	return (lab: OkLab) => {
+		let count = 0
+		const cx = Math.floor(lab[0] / cell), cy = Math.floor(lab[1] / cell), cz = Math.floor(lab[2] / cell)
+		for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+			const bin = bins.get(`${cx + dx},${cy + dy},${cz + dz}`)
+			if (!bin) continue
+			for (const i of bin) {
+				const d = Math.hypot(raster.lab[i * 3] - lab[0], raster.lab[i * 3 + 1] - lab[1], raster.lab[i * 3 + 2] - lab[2])
+				if (d < cell) count++
+			}
+		}
+		return count
+	}
+}
+
+/** True when the artwork's residual colour density has no valley between the two colours (one artwork colour). */
+export function sameArtworkColour(a: OkLab, b: OkLab, density: ColourDensity): boolean {
+	const endMin = Math.min(density(a), density(b))
+	// An end with no residual pixels near it is unmeasured, not connected: never collapse on silence.
+	if (endMin === 0) return false
+	for (let k = 1; k <= MODE_TEST_SAMPLES; k++) {
+		const t = k / (MODE_TEST_SAMPLES + 1)
+		const p: OkLab = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+		if (density(p) < endMin) return false
+	}
+	return true
+}
+
 export type Assemble = (
 	state: Exclude<RelaxationState, "escape">,
 	foreground: PaletteColor,
@@ -291,6 +343,7 @@ export function electFigure(
 	floors: ResolvedContrastFloors,
 	assemble: Assemble,
 	surfaceAlreadyCollapsed: boolean,
+	density: ColourDensity | null = null,
 ): FigureChoice {
 	const eligible = families.filter((f) => f.eligible)
 	// Milestone 5: when the field stage found no surface (collapsed upstream), a mark family with
@@ -344,7 +397,10 @@ export function electFigure(
 		for (const { f: fg } of scored) {
 			if (surfaceFamily !== null && fg.id === surfaceFamily.id) continue
 			// Accent candidates for this foreground: mass → chroma among visible families other than it.
-			const accents = visibleAccents.filter((a) => a.id !== fg.id && (surfaceFamily === null || a.id !== surfaceFamily.id))
+			const accents = visibleAccents
+				.filter((a) => a.id !== fg.id && (surfaceFamily === null || a.id !== surfaceFamily.id))
+				// Pre-registration 5: an accent that is not a different artwork colour from the foreground is refused.
+				.filter((a) => !(ACCENT_MODE_TEST && density !== null && sameArtworkColour(fg.lab, a.lab, density)))
 			for (const accent of requireAccent ? accents : [...accents, null]) {
 				const { palette } = assemble(state, fg.color, accent?.color ?? null, surfaceColor)
 				const verdict = validatePalette(palette)

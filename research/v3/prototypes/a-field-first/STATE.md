@@ -311,6 +311,57 @@ earlier "31 with a spare ≥ 1%" over-counted spares by using the same-colour ba
 uses the functional distance. Nothing changed; the pair (0.14591 uncalibrated, 0.0744 inherited) is
 the reviewer's/contract's to move, and round-2 cover 2 carries the case.
 
+## The no-field class, sized (2026-08-29, v0.4.1)
+
+On coverage-set-1 the **global fit explains less than half the image on 159/220 covers (72%)** — the
+"field-first" arm runs on P5's component recursion, not on one global field, on almost three
+covers in four. The **declared retreat** (no accepted component; ground = the remainder read)
+fires on **18/220 = 8.2%**. Fresh draws so far: round 1 0/4, round 2 3/5 → **3/9 = 33%** of the
+fresh covers the reviewer has seen were retreat covers, and all three graded weak or unacceptable.
+By the corpus number this is a corner (< 15%); by what reaches the reviewer it is a third of the
+fresh evidence and the arm's worst grades. Three pre-registered attempts (2, 3, 4) to choose the
+ground by geometry inside that class were negative. Stated plainly: **the arm has no structural
+answer for the no-field class, and it is over-represented in what gets judged.** The candidate
+not yet tried is the one the reviews would predict: a coarser colour partition of the remainder
+(families at several bars, or leader linkage over mark regions) before geometry.
+
+## Pre-registration 5 — accent collapses when the accent is not a different artwork colour from the foreground (written BEFORE the run)
+
+**Rule (`ACCENT_MODE_TEST`, no distance constant).** For a candidate (foreground, accent) pair,
+sample the OKLab segment between the two published colours at 9 interior points; at each sample
+and at both ends count the discovery-raster residual pixels within the *pooled same-colour bar* of
+the point (the contract's ruler; a search radius, not a judgement). The pair is **one artwork
+colour** iff the density along the segment never drops below the smaller end density — no valley
+between them. Such an accent is refused; the accent collapses if no other candidate survives.
+Nothing is compared against a fraction or a distance; the only inputs are the contract's ruler
+and the artwork's own pixels.
+
+**Probes.** coverage-set-1 minus both round lists (off-round). Round-2 cover 8 (`…5c09139`) is a
+*check*: the test must collapse its accent (the reviewer's note); it sets nothing.
+
+**Readings, fixed now.** (a) Cover-8 check passes. (b) On coverage-set-1 the test fires (collapses
+an accent v0.4.1 published) on some covers, and the fired pairs' median OKLab distance is below the
+unfired pairs' median (sanity: it fires on near pairs, not far ones). (c) Robustness (600 trials):
+accent moved ≤ v0.4.1's 42.8 + 2 points and pairs not worse by > 2. **Adopt iff (a), (b) and (c)
+all hold**; otherwise off, recorded.
+
+## Results — pre-registration 5: check (a) FAILS; not adopted
+
+Implemented (`sameArtworkColour`, `makeColourDensity` in `src/figure.ts`, byte-identical 20/20 with
+the switch off). On the check cover (round-2 cover 8) the residual density along the black→olive
+segment is `31773, 27853, 2624, 239, 175, 190, 154, 126, 123, 111, 122`: the olive end (122) is the
+sparse tail of the black, and one interior sample (111) sits 11 pixels below it — a "valley" by
+the letter, so the test calls them *different* and does not collapse the accent the reviewer
+called the same colour. On demo-20 the same rule fires on 4 covers, including a near-black
+accent against a mauve foreground (`…949021f65e`, round-1 cover 4) — pairs no reader would call one
+colour — because the dark end is sparse and the artwork's mid-tones keep the path above it. So
+the constant-free "no valley" rule is wrong in both directions: it reads sparse tails as separate
+modes and dense mid-tones as connections. The fix that would make it work (a valley *relative* to
+the larger end, or to a fraction) is the margin-in-another-coordinate the evidence review warned
+about, and is not taken. **Off** (`ACCENT_MODE_TEST`), recorded as a negative; v0.4.2 = v0.4.1
+behaviour. The reviewer's datum on cover 8 stands unanswered: the artwork's colour *count* is what
+was read, and no density statistic of this shape reproduces it.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles
