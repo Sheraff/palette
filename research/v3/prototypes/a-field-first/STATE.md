@@ -133,6 +133,60 @@ is computed once per relaxation state. Measurements (`measurements/scorecard-v0.
 `robustness-v0.2.json`) are recorded in the report; **all timings from milestone 3 on were taken
 under machine load 10–14 (the other two arms' sweeps) and are not comparable to milestone 1–2's.**
 
+## Pre-registration 3 — does geometry discriminate inside the fit-rejected structure? (written BEFORE the run)
+
+**Motivation.** Pre-registration 2 showed the reach rule inert: 19/20 chosen supports were the
+whole unexplained remainder (area ≈ 1). The remainder is one candidate, so a rule over candidates
+cannot discriminate. This experiment gives the rule something to discriminate between.
+
+**Candidates (new).** On the discovery raster, the unexplained mask (pixels no accepted component
+claims, after the ink veto) is split into its **4-connected pieces** (pieces ≥ 0.5% of the image),
+plus the extensive-but-unaccepted component attempts. Each piece carries its own colour read (P5's
+region representative rule applied to the piece's pixels) and geometry (reach, thickness,
+enclosure, area).
+
+**Rule RG-pieces** = pre-registration 2's rule over these candidates (thickness ≥ 0.03; greatest
+reach if any ≥ 0.10, else largest area). **Baseline R-remainder** = what v0.2.0 ships (the whole
+remainder's colour).
+
+**Probe covers.** Every cover on which the retreat fires in demo-20 ∪ coverage-set-1 ∪ face-probe
+∪ frame-probe, **minus the round-1 list** (`retreat-test-1.jsonl` names 19 such covers plus the
+beige-face cover, which is in round 1 and is reported separately, never used to set anything).
+
+**Two questions, two readings, fixed now.**
+- Q1 (mechanical, this run): *does geometry discriminate?* Success = on ≥ 50% of the probe
+  covers RG-pieces chooses a piece whose area is ≤ 0.8 of the remainder's area (i.e. a proper
+  part, not the remainder again). Failure = geometry is inert on this structure too, and the
+  retreat stays "read the remainder"; record as a negative result.
+- Q2 (reviewer): *is the piece's colour a better ground than the remainder's?* Cannot be read
+  mechanically. If Q1 succeeds, the covers where the two rules disagree are proposed as the fresh
+  draws for round 2, with both palettes available for a pairwise round if the main tier wants one.
+
+**Branches.** Q1 success → keep `RETREAT_BY_GEOMETRY` on the *pieces* candidate set only if the
+beige-face cover still publishes a non-face, non-frame background under it (a regression there
+is a hard stop; the cover is a check, not a tuning site); otherwise ship remainder-read and carry
+the disagreement list to round 2. Q1 failure → nothing changes; report.
+
+## Results — pre-registration 3: Q1 FAILS (0/19 proper-part choices) — negative result
+
+`measurements/retreat-test-2.md`. On every no-field cover the remainder is one connected piece
+covering 92–100% of the image: the fit rejected the whole picture, so there is no fit-rejected
+*structure* for geometry to choose among. The retreat stays "read the remainder". The next honest
+experiment (not built) is pre-registration 4: partition the remainder by colour family first, then
+choose the ground among families by reach/thickness.
+
+## Open items (v0.2.0)
+
+- Robustness v0.2.0: in flight at report time (600 trials under load; v0.1 took 15 min, this one
+  >75 min so far) — reported when it lands.
+- Cost regressed under milestone 3 by the text detector: single-process ~3–5 s at 300² under load
+  ~11 (v0.1: ~1–1.5 s); components labelling is single-pass now; the remaining cost is P5's own
+  component fit and mark read plus the contract ramp sampler in the election. Not re-measured on a
+  quiet machine.
+- Retreat: 7.6% of covers publish the remainder's robust colour as ground; pre-registration 4
+  (family-then-geometry) is the designed follow-up.
+- Near-white accent on near-white field admitted by the contract's default floor (`…790164`).
+
 ## Open items (v0.1.0)
 
 - **Commit signing is blocked** ("1Password: failed to fill whole buffer") — all v0.1.0 work is
