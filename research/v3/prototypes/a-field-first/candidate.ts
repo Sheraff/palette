@@ -241,7 +241,7 @@ export const candidateId = "a-field-first" // v0.0: P5 v0.9.2 substrate ported v
  * round-4 silent STRONGs are byte-identical. What the gate does **not** move is `9646be9b20`: it is
  * not a pool gate, so round 4's identity ask stays open (`tests/assignment.test.ts`).
  */
-export const ALGORITHM_VERSION = "a-field-first-0.1.0" // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
+export const ALGORITHM_VERSION = "a-field-first-0.2.0" // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
 /** [HELD] Arm A — long edge of the discovery raster (marks/families/retreat). P5 measured its mark read at 0.66 s here. */
 export const DISCOVERY_MAX_EDGE = 640
 /** Pre-registration 2 switch: geometry-first retreat (true) vs P5's mass retreat (false). Set by the experiment's branch. */

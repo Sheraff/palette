@@ -11,8 +11,10 @@
  *    (exact triple) or snapped to the nearest full-resolution triple inside the bar.
  * 2. **Eligibility: span OR mass**, never mass alone (`SPAN_MIN`, `MASS_MIN`, both `[HELD]`). Title
  *    text spans; a sticker has mass; a corner logo has neither.
- * 3. **Ink evidence.** P5's erosion-mortality statistic on the family's union support — thin
- *    strokes die under erosion, blobs survive — read as a boolean (`COMPONENT_INK_MORTALITY`).
+ * 3. **Ink evidence (milestone 3).** P2's text detector on the family's union support: ≥4 pieces
+ *    agreeing in stroke width, height and collinearity make a text-shaped row. Erosion mortality is
+ *    still computed and reported but no longer orders the foreground (it degenerated to mass at
+ *    mark scale, as the reviews predicted; fg instability 31→43% on it).
  * 4. **Election, non-compensatory:** feasible set first (text floor as a minimum over the whole
  *    rendered ramp; accent floor as the contract's conjunction; distinctness by the validator),
  *    then foreground by ink → legibility → mass → chroma, accent by mass → chroma among families
@@ -37,6 +39,8 @@ import { unpackRgb } from "./decode.ts"
 import type { MarkReading, MarkRegion } from "./marks.ts"
 import { snapToArtwork } from "./snap.ts"
 import type { DecodedRaster, FieldFit, Inventory } from "./types.ts"
+import { textEvidence } from "./text.ts"
+import type { TextEvidence } from "./text.ts"
 
 /** [HELD] — a family whose union bounding box spans this fraction of the image diagonal is eligible. */
 export const SPAN_MIN = 0.20
@@ -56,6 +60,9 @@ export type Family = Readonly<{
 	members: readonly MarkRegion[]
 	ink: InkStatistics
 	inkLike: boolean
+	/** P2's text detector over the family's union support (milestone 3): the foreground's ink evidence. */
+	text: TextEvidence
+	textLike: boolean
 	eligible: boolean
 }>
 
@@ -116,8 +123,13 @@ export function buildFamilies(
 			chroma = Math.max(chroma, m.chroma)
 		}
 		const span = maxX < 0 ? 0 : Math.hypot(maxX - minX + 1, maxY - minY + 1) / diagonal
-		const ink = inkStatistics(support, ground, width, height)
+		const eligibleByShape = !l.offArtwork && (span >= SPAN_MIN || mass >= MASS_MIN)
+		// Evidence is computed only for eligible families: an ineligible family never reaches a
+		// seat, and hundreds of one-pixel families each cost a full-raster pass otherwise.
+		const ink = eligibleByShape ? inkStatistics(support, ground, width, height) : { closedPixels: 0, erosionMortality: 0, groundAdjacency: 0 }
 		const inkLike = ink.erosionMortality >= COMPONENT_INK_MORTALITY
+		const text = eligibleByShape ? textEvidence(support, width, height) : { components: 0, rows: 0, areaFraction: 0 }
+		const textLike = text.rows > 0
 		return {
 			id,
 			color: l.color,
@@ -129,7 +141,9 @@ export function buildFamilies(
 			members: l.members,
 			ink,
 			inkLike,
-			eligible: !l.offArtwork && (span >= SPAN_MIN || mass >= MASS_MIN),
+			text,
+			textLike,
+			eligible: eligibleByShape,
 		}
 	})
 }
@@ -174,16 +188,19 @@ export function electFigure(
 			.map((f) => ({ f, contrast: minTextContrast(f.color, probe) }))
 			.filter((s) => s.contrast >= textFloor)
 			.sort((a, b) =>
-				Number(b.f.inkLike) - Number(a.f.inkLike) ||
+				Number(b.f.textLike) - Number(a.f.textLike) ||
+				b.f.text.areaFraction - a.f.text.areaFraction ||
 				b.contrast - a.contrast ||
 				b.f.massFraction - a.f.massFraction ||
 				b.f.chroma - a.f.chroma)
 		let feasibleForegrounds = 0
+		// The accent conjunction is a property of (family, ramp): computed once per state, not per pair.
+		const visibleAccents = eligible
+			.filter((a) => accentVisible(a.color, probe, accentFloor))
+			.sort((a, b) => b.massFraction - a.massFraction || b.chroma - a.chroma)
 		for (const { f: fg } of scored) {
-			// Accent candidates for this foreground: mass → chroma, contract conjunction, validator.
-			const accents = eligible
-				.filter((a) => a.id !== fg.id && accentVisible(a.color, probe, accentFloor))
-				.sort((a, b) => b.massFraction - a.massFraction || b.chroma - a.chroma)
+			// Accent candidates for this foreground: mass → chroma among visible families other than it.
+			const accents = visibleAccents.filter((a) => a.id !== fg.id)
 			for (const accent of [...accents, null]) {
 				const { palette } = assemble(state, fg.color, accent?.color ?? null)
 				const verdict = validatePalette(palette)

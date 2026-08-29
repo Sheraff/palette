@@ -121,6 +121,18 @@ ships `true` under that description. Frames never retreat on this data — unmea
 - Round-1 palettes on the shared draw regenerated on v0.1.0 (`review-rounds/round-1/`); the
   beige-face probe now publishes `#8d8cc8 / #8d8cc8 / #00bcfa / #7f7ca7`.
 
+## Milestone 3 (v0.2.0) — P2's text detector as the foreground's ink evidence
+
+`src/text.ts`: P2 `tos/roles/text.ts` (post-fix) ported — stroke width from the distance-transform
+ridge (2× lower median), row linkage by centroid-y/height, a row is text-shaped at ≥4 members with
+stroke-width CV ≤ 0.4, height CV ≤ 0.35, collinearity ≤ 0.15 (all `[INHERITED]` P2 constants). A
+family's components are the 4-connected pieces of its union support on the discovery raster.
+Foreground order is now text-shaped → text area → legibility → mass → chroma; erosion mortality is
+reported, not ordering. Evidence is computed for eligible families only (cost). Accent visibility
+is computed once per relaxation state. Measurements (`measurements/scorecard-v0.2-coverage.txt`,
+`robustness-v0.2.json`) are recorded in the report; **all timings from milestone 3 on were taken
+under machine load 10–14 (the other two arms' sweeps) and are not comparable to milestone 1–2's.**
+
 ## Open items (v0.1.0)
 
 - **Commit signing is blocked** ("1Password: failed to fill whole buffer") — all v0.1.0 work is
