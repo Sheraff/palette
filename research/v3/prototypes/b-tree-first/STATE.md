@@ -101,3 +101,23 @@ collapse → escape → P2 guide stop → hard-mode validation with source suppo
   `measurements/discovery-loss.json`, `cost-3000-at-1024.json`.
 - Tree tests (P2's brute-force / reconstruction / determinism): 6/6 pass on the copied tree.
 - Demo-20 palettes byte-identical before/after every cost refactor (sweep diff 0).
+
+## Update at REVIEW-READY (2026-08-29, late)
+
+- **Discovery edge = 1024** (`measurements/discovery-loss.json`, 4 covers ≥1000 px): pigments kept
+  vs native 85% / 96% / 84% / 69% at 1024, 70% / 83% / 69% / 44% at 640; field roles and form
+  identical to native on all four at both edges; figure roles differ only in near-black shades.
+  3000² completes at 1024: 182 s under load, 0 violations (`cost-3000-at-1024.json`) — marks
+  stage 175 s, next profiling target.
+- **F2 reachability, 148/173 artworks** (25 `images/*` covers were unlinked at dump time; dump
+  resumed): 1185/1204 = **98.4%** [97.5–99.0]; falsifier 0/1204; NOT FALSIFIED.
+- **F1 churn, n=79/100:** 1/79 churned; not fired (bar 10%). Final in `churn-dither.json`.
+- Robustness harness: first run OOM'd (a module-level colour cache across ~1,200 covers — removed,
+  memoization only); re-running with 8 GB heap.
+- **Round 1 staged** on the shared list at `bc5ce47e`: `review-rounds/round-1/` (items.json,
+  render-data.json, ROUND.md, STAGING.md ALL CHECKS PASSED). Not tuned on the list.
+- **Finding from the round diagnostics (design defect, milestone 2):** majority descent walked
+  101 and 103 steps on two covers into nested enclosed shapes — the enclosure rule lets a figure
+  region qualify as "a picture inside a frame". Fix to design and measure on other covers.
+- T2 licensing is too broad (every figure pigment whose cluster has a text group); T3 never
+  decides; T6 decided 4/8 round covers — the seating's residual is the near-black twin seats.
