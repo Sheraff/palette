@@ -44,8 +44,25 @@ export type FieldRoles = Readonly<{
 	tHigh: number
 }>
 
+/**
+ * The pair's bar, exactly as the contract's `sameColorBar` defines it: the larger of the two
+ * pixels' regional bars. Read off the decoded per-pixel bar plane rather than through
+ * `colorFromRgb` (profiled: the contract's constructor was 40 % of a run when called per pixel).
+ * `assertBarAgrees` below pins the equivalence at load.
+ */
 export function barBetween(image: DecodedImage, first: number, second: number): number {
-	return sameColorBar(colorFromRgb(pixelRgb(image, first)), colorFromRgb(pixelRgb(image, second)))
+	return image.bar[first] > image.bar[second] ? image.bar[first] : image.bar[second]
+}
+
+/** Pin: the plane-form pair bar is the contract's `sameColorBar` (checked on the first decoded image). */
+export function assertBarAgrees(image: DecodedImage): void {
+	const n = Math.min(64, image.eligibleIndices.length)
+	for (let i = 0; i < n; i += 1) {
+		const a = image.eligibleIndices[i]
+		const b = image.eligibleIndices[image.eligibleIndices.length - 1 - i]
+		const theirs = sameColorBar(colorFromRgb(pixelRgb(image, a)), colorFromRgb(pixelRgb(image, b)))
+		if (theirs !== barBetween(image, a, b)) throw new Error("c-ranks-substrate: pair bar disagrees with sameColorBar")
+	}
 }
 
 function massOf(gamma: Float64Array, window: Int32Array): number {

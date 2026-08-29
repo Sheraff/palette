@@ -1,0 +1,177 @@
+{
+  "what": "Arm C day-2 substrate kill — STATE.md pre-registration",
+  "writtenAt": "2026-08-29T13:56:18.709Z",
+  "counts": {
+    "mine": 539,
+    "p3": 539,
+    "errors": 0,
+    "pairs": 200,
+    "perturbations": 100,
+    "incomplete": 0
+  },
+  "table": {
+    "binary.e1Q95": {
+      "pairs": {
+        "n": 160,
+        "median": 0.10835424176171563,
+        "p90": 0.6713900264921221
+      },
+      "perturbations": {
+        "n": 88,
+        "median": 0.011677631126148582,
+        "p90": 0.11287696647485602
+      }
+    },
+    "binary.e1Q50": {
+      "pairs": {
+        "n": 136,
+        "median": 0.23232780786279872,
+        "p90": 1.0172885117465835
+      },
+      "perturbations": {
+        "n": 82,
+        "median": 0.06346808563892482,
+        "p90": 0.26651346142283744
+      }
+    },
+    "binary.fFraction": {
+      "pairs": {
+        "n": 200,
+        "median": 0.02536688020494813,
+        "p90": 0.43994515133314305
+      },
+      "perturbations": {
+        "n": 100,
+        "median": 0.01825130086907293,
+        "p90": 0.1924163554562404
+      }
+    },
+    "extent.e1Q95": {
+      "pairs": {
+        "n": 167,
+        "median": 0.06198268902887964,
+        "p90": 0.5306535368256922
+      },
+      "perturbations": {
+        "n": 92,
+        "median": 0.0074664072574435626,
+        "p90": 0.06415983000431365
+      }
+    },
+    "extent.e1Q50": {
+      "pairs": {
+        "n": 144,
+        "median": 0.1072407653394508,
+        "p90": 0.6735405076077196
+      },
+      "perturbations": {
+        "n": 82,
+        "median": 0.025716079516620347,
+        "p90": 0.15835571154498695
+      }
+    },
+    "extent.fFraction": {
+      "pairs": {
+        "n": 200,
+        "median": 0,
+        "p90": 0
+      },
+      "perturbations": {
+        "n": 100,
+        "median": 0,
+        "p90": 0
+      }
+    },
+    "gamma.e1Q95": {
+      "pairs": {
+        "n": 159,
+        "median": 0.06147082957093383,
+        "p90": 0.4295015448086033
+      },
+      "perturbations": {
+        "n": 90,
+        "median": 0.0062147884766380265,
+        "p90": 0.05328709122166264
+      }
+    },
+    "gamma.e1Q50": {
+      "pairs": {
+        "n": 152,
+        "median": 0.12098596532974837,
+        "p90": 0.5090499823324821
+      },
+      "perturbations": {
+        "n": 86,
+        "median": 0.022958122693169672,
+        "p90": 0.20357407249997497
+      }
+    }
+  },
+  "perArm": {
+    "dither-lsb1": {
+      "n": 50,
+      "binary.e1Q95": 0.012056539286726047,
+      "binary.e1Q50": 0.07551053748832037,
+      "binary.fFraction": 0.012359426672437824,
+      "extent.e1Q95": 0.008904294863957085,
+      "extent.e1Q50": 0.028888376998134686,
+      "extent.fFraction": 0,
+      "gamma.e1Q95": 0.007788066685747828,
+      "gamma.e1Q50": 0.03191817528625618
+    },
+    "jpeg-q92": {
+      "n": 50,
+      "binary.e1Q95": 0.011513623407591073,
+      "binary.e1Q50": 0.04048885484800633,
+      "binary.fFraction": 0.02142133581718584,
+      "extent.e1Q95": 0.004859707500406181,
+      "extent.e1Q50": 0.021304267535722603,
+      "extent.fFraction": 0,
+      "gamma.e1Q95": 0.006136143349911974,
+      "gamma.e1Q50": 0.010920752532536932
+    }
+  },
+  "common": {
+    "pairs": {
+      "n": 159,
+      "binaryMedian": 0.10845083129101152,
+      "extentMedian": 0.059883685813037324,
+      "extentRowsSmaller": 91
+    },
+    "perturbations": {
+      "n": 88,
+      "binaryMedian": 0.011677631126148582,
+      "extentMedian": 0.007173138525843649,
+      "extentRowsSmaller": 49
+    }
+  },
+  "split": {
+    "resolution differs": {
+      "n": 171,
+      "binaryMedian": 0.11451767176671274,
+      "extentMedian": 0.06913692710598904
+    },
+    "same resolution": {
+      "n": 29,
+      "binaryMedian": 0.039984511288395336,
+      "extentMedian": 0.007392088280872403
+    }
+  },
+  "verdict": {
+    "clause1_pairs": {
+      "extent": 0.06198268902887964,
+      "bar": 0.05417712088085781,
+      "pass": false
+    },
+    "clause2_perturbations": {
+      "extent": 0.0074664072574435626,
+      "bar": 0.005838815563074291,
+      "pass": false
+    },
+    "e1Q50_notContradicting": {
+      "pairs": true,
+      "perturbations": true
+    },
+    "PASS": false
+  }
+}

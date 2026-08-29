@@ -110,10 +110,17 @@ export const RAMP_SUPPORT_SAMPLES = 9
  * ρ* — the gradient boolean's one threshold: `min support / median support` along the A→B segment
  * must exceed it for the ramp to be published.
  *
- * [UNCALIBRATED] — placeholder 0.5 until `tools/measure-rho.ts` runs against covers whose flat /
- * gradient status is on the Phase 2 record. See `STATE.md` for the measured bracket once it exists.
+ * [MEASURED] [n=5] — `tools/rho-probe.ts`, 2026-08-29, on the Phase 2 covers whose flat/gradient
+ * status the reviewer stated in a note (never on a round list). Flat by the reviewer's note
+ * (cal-017 `ddd8a0e7…`, pair-019 `…76a6b67d`, pair-023 `…5a15a23d`, pair-023 `…a3783eee`): ρ =
+ * 0.000, 0.000, **0.475**, 0.118. Gradient by the reviewer's note (pair-024 `…9021f65e` "should be
+ * a gradient"): ρ = **0.804**. (cal-025 `…7f9c0779`, "a better version … to make a gradient with the
+ * background", measured 0.101 — a suggestion about a different surface pick, not a datum about this
+ * segment, and excluded.) Bracket **(0.475, 0.804)**; 0.6 is the two-decimal value clearing the flat
+ * side by more than the dither-scale jitter of ρ and is not the midpoint of anything. One side has
+ * n = 1. Re-measure when a round adds gradient verdicts.
  */
-export const GRADIENT_SUPPORT_RATIO = 0.5
+export const GRADIENT_SUPPORT_RATIO = 0.6
 
 // ---------------------------------------------------------------------------------------------
 // Figure roles (proposal §S7–§S8)

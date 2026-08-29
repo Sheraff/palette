@@ -1,0 +1,19 @@
+mine 539 files (0 errors) · p3 539 files · 200 pairs · 100 perturbations · 0 incomplete
+statistic               pairs n | med|logR| |   p90 |  perturb n | med|logR| |   p90
+binary.e1Q95               160 |    0.1084 | 0.6714 |        88 |    0.0117 | 0.1129
+binary.e1Q50               136 |    0.2323 | 1.0173 |        82 |    0.0635 | 0.2665
+binary.fFraction           200 |    0.0254 | 0.4399 |       100 |    0.0183 | 0.1924
+extent.e1Q95               167 |    0.0620 | 0.5307 |        92 |    0.0075 | 0.0642
+extent.e1Q50               144 |    0.1072 | 0.6735 |        82 |    0.0257 | 0.1584
+extent.fFraction           200 |    0.0000 | 0.0000 |       100 |    0.0000 | 0.0000
+gamma.e1Q95                159 |    0.0615 | 0.4295 |        90 |    0.0062 | 0.0533
+gamma.e1Q50                152 |    0.1210 | 0.5090 |        86 |    0.0230 | 0.2036
+dither-lsb1 (n=50): binary.e1Q95=0.0121  binary.e1Q50=0.0755  binary.fFraction=0.0124  extent.e1Q95=0.0089  extent.e1Q50=0.0289  extent.fFraction=0.0000  gamma.e1Q95=0.0078  gamma.e1Q50=0.0319
+jpeg-q92 (n=50): binary.e1Q95=0.0115  binary.e1Q50=0.0405  binary.fFraction=0.0214  extent.e1Q95=0.0049  extent.e1Q50=0.0213  extent.fFraction=0.0000  gamma.e1Q95=0.0061  gamma.e1Q50=0.0109
+paired pairs         n=159  binary e1Q95 0.1085  extent e1Q95 0.0599  (extent smaller on 91/159)
+paired perturbations n=88  binary e1Q95 0.0117  extent e1Q95 0.0072  (extent smaller on 49/88)
+resolution differs   n=171  binary 0.1145  extent 0.0691
+same resolution      n=29  binary 0.0400  extent 0.0074
+
+PRE-REGISTERED KILL: {"clause1_pairs":{"extent":0.06198268902887964,"bar":0.05417712088085781,"pass":false},"clause2_perturbations":{"extent":0.0074664072574435626,"bar":0.005838815563074291,"pass":false},"e1Q50_notContradicting":{"pairs":true,"perturbations":true},"PASS":false}
+wrote /Users/Flo/GitHub/palette/.worktrees/c-ranks-substrate/research/v3/prototypes/c-ranks-substrate/measurements/field-drift.json

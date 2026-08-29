@@ -31,7 +31,7 @@ import type { GradientStop, NonSourceColorEscape, Palette, PaletteColor, Rgb8 } 
 import { hashFileBytes } from "../../../src/devloop/code-version.ts"
 import { ACCENT_INDIFFERENCE_RULER_UNITS, ALGORITHM_VERSION, PREPROCESSING_VERSION } from "./constants.ts"
 import { decodeImage, pixelRgb, type DecodedImage } from "./decode.ts"
-import { barBetween, chooseFieldRoles, type FieldRoles } from "./field.ts"
+import { assertBarAgrees, barBetween, chooseFieldRoles, type FieldRoles } from "./field.ts"
 import { computeInkOrdering, inkCandidates, type InkCandidate } from "./figure.ts"
 import { fitField, type FieldFit } from "./fit.ts"
 import { computeLadderFields, type LadderFields } from "./ladder.ts"
@@ -179,12 +179,18 @@ function assemble(
 	}
 }
 
+let barChecked = false
+
 export type Stages = Readonly<{ image: DecodedImage; ladder: LadderFields; fit: FieldFit; field: FieldRoles }>
 
 /** The substrate and field stages alone — what the drift instrument and the ρ probe read. */
 export async function computeStages(imagePath: string): Promise<Stages & { millis: Intermediates["millis"] }> {
 	const t0 = Date.now()
 	const image = await decodeImage(imagePath)
+	if (!barChecked) {
+		assertBarAgrees(image)
+		barChecked = true
+	}
 	const t1 = Date.now()
 	const ladder = computeLadderFields(image)
 	const t2 = Date.now()
