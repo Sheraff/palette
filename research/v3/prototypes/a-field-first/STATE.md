@@ -177,8 +177,10 @@ choose the ground among families by reach/thickness.
 
 ## Open items (v0.2.0)
 
-- Robustness v0.2.0: in flight at report time (600 trials under load; v0.1 took 15 min, this one
-  >75 min so far) — reported when it lands.
+- Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles
+  bg 20.3 · sf 20.7 · fg 42.7 · accent 43.2; reviewed/unseen ratio 0.86. Versus v0.1.0: pairs +3.5,
+  q92 −3, q85 +3, q75 −2, dither +3, fg unchanged, accent +4 — the text detector did **not** buy
+  foreground stability (the 31→43 rise came with the family election itself, v0.0→v0.1).
 - Cost regressed under milestone 3 by the text detector: single-process ~3–5 s at 300² under load
   ~11 (v0.1: ~1–1.5 s); components labelling is single-pass now; the remaining cost is P5's own
   component fit and mark read plus the contract ramp sampler in the election. Not re-measured on a
