@@ -146,3 +146,15 @@ export const PIGMENT_GRID_CELL_IS_LARGEST_BAR = true
  * `B_DISCOVERY_MAX_EDGE`.
  */
 export const DISCOVERY_MAX_EDGE = Number(process.env.B_DISCOVERY_MAX_EDGE ?? 1024)
+
+/**
+ * **Surface from the second canvas pigment (flat pair).** When the field form reads `flat`, seat
+ * the largest *other* canvas pigment as the surface — a flat two-colour field — before collapsing
+ * the surface, provided it owns at least `SURFACE_SECOND_PIGMENT_MIN_AREA` of the image and is
+ * distinct from the background above the bar. Motivated by cal-030: all six unacceptable covers
+ * were surface-collapsed flats; the strong was the two-block. Flag defaults OFF until the census
+ * bar is pre-registered (`STATE.md`, "surface census"); OFF is byte-identical to `0.1.0-m1`.
+ * `[UNCALIBRATED]` both — the minimum area is set from the coverage-set-1 census distribution.
+ */
+export const SURFACE_FROM_SECOND_PIGMENT = process.env.B_SURFACE_SECOND === undefined ? false : process.env.B_SURFACE_SECOND === "1"
+export const SURFACE_SECOND_PIGMENT_MIN_AREA = Number(process.env.B_SURFACE_MIN_AREA ?? 0.02)

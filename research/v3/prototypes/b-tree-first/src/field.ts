@@ -36,6 +36,8 @@ import {
 	MAX_IRLS_ITERATIONS,
 	RAMP_END_MASS_FRACTION,
 	RESIDUAL_SCALE_FLOOR,
+	SURFACE_FROM_SECOND_PIGMENT,
+	SURFACE_SECOND_PIGMENT_MIN_AREA,
 	TUKEY_CUT_SIGMAS,
 } from "./arm-constants.ts"
 import type { Canvas } from "./canvas.ts"
@@ -357,6 +359,17 @@ export function readField(
 	}
 	const flat = { background: pigments[flatPigment].repr, backgroundPigment: flatPigment }
 
+	// Flat pair (flagged): the largest other canvas pigment with real support becomes the surface
+	// instead of collapsing. Candidates in descending canvas area, first distinct-above-bar wins.
+	let flatPair: FieldReading["twoBlock"] = null
+	if (SURFACE_FROM_SECOND_PIGMENT) {
+		const others = pigments
+			.filter((pigment) => pigment.id !== flatPigment && canvasArea[pigment.id] >= SURFACE_SECOND_PIGMENT_MIN_AREA * pixelCount)
+			.sort((first, second) => canvasArea[second.id] - canvasArea[first.id] || first.id - second.id)
+		const second = others.find((candidate) => okLabDistance(candidate.reprLab, pigments[flatPigment].reprLab) >= sameColorBar(colorFromRgb(candidate.repr), colorFromRgb(flat.background)))
+		if (second !== undefined) flatPair = { background: flat.background, surface: second.repr, backgroundPigment: flatPigment, surfacePigment: second.id }
+	}
+
 	// Two-block candidate: the two largest canvas pigments, both **extensive** (each at least
 	// `FIELD_AREA_FRACTION` of the image — P2's "fields are large areas", `[UNCALIBRATED]`) and distinct
 	// above the bar. It is only *read* as the form when the surface fails (below) — a large second
@@ -486,6 +499,12 @@ export function readField(
 	const forms: FieldForm[] = []
 	if (ramp !== null) forms.push("ramp")
 	if (twoBlock !== null && (surfaceFails || ramp === null)) forms.push("two-block")
+	// The flat pair is a "two-block" reading with a smaller second pigment: it slots in after the
+	// extensive two-block and before the collapsed flat, so relaxation still ends in the collapse.
+	if (flatPair !== null && !(twoBlock !== null && (surfaceFails || ramp === null))) {
+		twoBlock = flatPair
+		forms.push("two-block")
+	}
 	forms.push("flat")
 	const form = forms[0]
 	const chosen = form === "ramp" ? ramp! : form === "two-block" ? twoBlock! : { background: flat.background, surface: flat.background, backgroundPigment: flat.backgroundPigment, surfacePigment: flat.backgroundPigment }
