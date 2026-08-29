@@ -237,7 +237,7 @@ export const candidateId = "a-field-first" // v0.0: P5 v0.9.2 substrate ported v
  * round-4 silent STRONGs are byte-identical. What the gate does **not** move is `9646be9b20`: it is
  * not a pool gate, so round 4's identity ask stays open (`tests/assignment.test.ts`).
  */
-export const ALGORITHM_VERSION = "p5-fieldfit-0.9.2"
+export const ALGORITHM_VERSION = "a-field-first-0.0.0" // P5 v0.9.2 substrate verbatim (PROVENANCE.md)
 
 /** `[INHERITED]` — the pinned decoder, and `PHASE_0_DECISIONS.md` §1's no-resample rule, stated. */
 export const PREPROCESSING_VERSION = "sharp-0.33.5/srgb/no-resample"
