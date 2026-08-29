@@ -110,11 +110,11 @@ check(
 	items.every((i: any) => JSON.stringify(Object.keys(i).sort()) === JSON.stringify(["fingerprint", "imagePath", "itemId", "palette", "variantId"])),
 )
 check(
-	`fingerprint is uniform and names a-field-first-0.0.0 at ${process.argv[2]}, dirty false`,
+	`fingerprint is uniform and names a-field-first-0.1.0 at ${process.argv[2]}, dirty false`,
 	items.every(
 		(i: any) =>
-			i.variantId === "a-field-first-0.0.0" &&
-			i.fingerprint.algorithmVersion === "a-field-first-0.0.0" &&
+			i.variantId === "a-field-first-0.1.0" &&
+			i.fingerprint.algorithmVersion === "a-field-first-0.1.0" &&
 			i.fingerprint.preprocessingVersion === "sharp-0.33.5/srgb/no-resample" &&
 			i.fingerprint.gitCommit === process.argv[2] &&
 			i.fingerprint.dirty === false,

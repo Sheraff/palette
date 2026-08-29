@@ -84,8 +84,17 @@ export function normalizedY(row: number, height: number): number {
  */
 export async function decodeAndInventory(
 	imagePath: string,
+	/**
+	 * Arm A (2026-08-29): when set, the raster is decoded with its long edge bounded to this many
+	 * pixels (sharp `fit: inside`, never enlarged) — **discovery only**. Nothing decoded this way may
+	 * be published: published colours are looked up in the full-resolution inventory. The header
+	 * geometry check below is skipped on this path, deliberately.
+	 */
+	maxLongEdge: number | null = null,
 ): Promise<{ raster: DecodedRaster; inventory: Inventory }> {
-	const image = sharp(imagePath)
+	const image = maxLongEdge === null
+		? sharp(imagePath)
+		: sharp(imagePath).resize({ width: maxLongEdge, height: maxLongEdge, fit: "inside", withoutEnlargement: true })
 
 	// Dimensions and format come from the header. Never from the filename: 719 AVIFs in
 	// `music-artworks/` disagree with their own filenames (`CONVENTIONS.md`).
@@ -103,7 +112,7 @@ export async function decodeAndInventory(
 	// two disagree the image is one of the cases this prototype has no ruling for (EXIF rotation,
 	// a decoder-side crop), and guessing which one to believe is exactly the silent failure the
 	// header rule exists to prevent.
-	if (info.width !== metadata.width || info.height !== metadata.height) {
+	if (maxLongEdge === null && (info.width !== metadata.width || info.height !== metadata.height)) {
 		throw new FieldFitDecodeError(
 			`decoded geometry ${info.width}×${info.height} disagrees with header ` +
 				`${metadata.width}×${metadata.height} for ${imagePath}`,

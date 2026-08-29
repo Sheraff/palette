@@ -3,19 +3,19 @@
 		"roles": [
 			{
 				"role": "background",
-				"hex": "#fae8d0",
-				"name": "Sushi Rice",
+				"hex": "#8d8cc8",
+				"name": "Faded Periwinkle",
 				"collapsed": false
 			},
 			{
 				"role": "surface",
-				"hex": "#fae8d0",
-				"name": "Sushi Rice",
+				"hex": "#8d8cc8",
+				"name": "Faded Periwinkle",
 				"collapsed": true
 			},
 			{
 				"role": "foreground",
-				"hex": "#01bdfd",
+				"hex": "#00bcfa",
 				"name": "Capri",
 				"collapsed": false
 			},
@@ -27,7 +27,7 @@
 			}
 		],
 		"gradient": null,
-		"fieldCss": "#fae8d0"
+		"fieldCss": "#8d8cc8"
 	},
 	"ab67616d00001e02000f9ddb5dfe0c2590bed1b2": {
 		"roles": [
@@ -45,14 +45,14 @@
 			},
 			{
 				"role": "foreground",
-				"hex": "#000000",
-				"name": "Pitch Black",
+				"hex": "#065d3b",
+				"name": "Rainforest",
 				"collapsed": false
 			},
 			{
 				"role": "accent",
-				"hex": "#085f3c",
-				"name": "Rainforest",
+				"hex": "#9f8382",
+				"name": "Dusty Blush",
 				"collapsed": false
 			}
 		],
@@ -86,14 +86,14 @@
 			},
 			{
 				"role": "foreground",
-				"hex": "#000000",
-				"name": "Pitch Black",
+				"hex": "#6cc6bc",
+				"name": "Cool",
 				"collapsed": false
 			},
 			{
 				"role": "accent",
-				"hex": "#69c6bc",
-				"name": "Cool",
+				"hex": "#734838",
+				"name": "Coffee",
 				"collapsed": false
 			}
 		],
@@ -116,14 +116,14 @@
 			},
 			{
 				"role": "foreground",
-				"hex": "#cfbaa5",
-				"name": "Greige",
+				"hex": "#282627",
+				"name": "Lead",
 				"collapsed": false
 			},
 			{
 				"role": "accent",
-				"hex": "#847fa7",
-				"name": "Owl Feather",
+				"hex": "#a99da1",
+				"name": "Cortex",
 				"collapsed": false
 			}
 		],
@@ -161,8 +161,8 @@
 			},
 			{
 				"role": "foreground",
-				"hex": "#88797c",
-				"name": "Lavender Grey",
+				"hex": "#624d52",
+				"name": "Dusty Mauve",
 				"collapsed": false
 			},
 			{
@@ -196,21 +196,21 @@
 			},
 			{
 				"role": "surface",
+				"hex": "#040605",
+				"name": "Blackout",
+				"collapsed": true
+			},
+			{
+				"role": "foreground",
 				"hex": "#afafaf",
 				"name": "Silver",
 				"collapsed": false
 			},
 			{
-				"role": "foreground",
-				"hex": "#dbdbdb",
-				"name": "Fog",
-				"collapsed": false
-			},
-			{
 				"role": "accent",
-				"hex": "#dbdbdb",
-				"name": "Fog",
-				"collapsed": true
+				"hex": "#8e8e8e",
+				"name": "Grey",
+				"collapsed": false
 			}
 		],
 		"gradient": null,
@@ -232,15 +232,15 @@
 			},
 			{
 				"role": "foreground",
-				"hex": "#f9e61e",
-				"name": "Post-it",
+				"hex": "#77543e",
+				"name": "Mocha",
 				"collapsed": false
 			},
 			{
 				"role": "accent",
 				"hex": "#77543e",
 				"name": "Mocha",
-				"collapsed": false
+				"collapsed": true
 			}
 		],
 		"gradient": null,
@@ -262,8 +262,8 @@
 			},
 			{
 				"role": "foreground",
-				"hex": "#ffffff",
-				"name": "Snow",
+				"hex": "#9d4d82",
+				"name": "Dusty Magenta",
 				"collapsed": false
 			},
 			{

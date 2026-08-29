@@ -197,6 +197,10 @@ import {
 } from "./src/overlay.ts"
 import type { ComponentCandidateReport } from "./src/overlay.ts"
 import { readMarks } from "./src/marks.ts"
+import { buildFamilies, electFigure } from "./src/figure.ts"
+import type { Family, FigureChoice } from "./src/figure.ts"
+import { retreatByGeometry } from "./src/retreat.ts"
+import type { RetreatCandidate, RetreatChoice } from "./src/retreat.ts"
 import type { MarkReading } from "./src/marks.ts"
 import {
 	bestGuideStop,
@@ -237,7 +241,13 @@ export const candidateId = "a-field-first" // v0.0: P5 v0.9.2 substrate ported v
  * round-4 silent STRONGs are byte-identical. What the gate does **not** move is `9646be9b20`: it is
  * not a pool gate, so round 4's identity ask stays open (`tests/assignment.test.ts`).
  */
-export const ALGORITHM_VERSION = "a-field-first-0.0.0" // P5 v0.9.2 substrate verbatim (PROVENANCE.md)
+export const ALGORITHM_VERSION = "a-field-first-0.1.0" // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
+/** [HELD] Arm A — long edge of the discovery raster (marks/families/retreat). P5 measured its mark read at 0.66 s here. */
+export const DISCOVERY_MAX_EDGE = 640
+/** Pre-registration 2 switch: geometry-first retreat (true) vs P5's mass retreat (false). Set by the experiment's branch. */
+export let RETREAT_BY_GEOMETRY = true
+/** Experiment switch (pre-registration 2 runner only). */
+export function setRetreatByGeometry(on: boolean): void { RETREAT_BY_GEOMETRY = on }
 
 /** `[INHERITED]` — the pinned decoder, and `PHASE_0_DECISIONS.md` §1's no-resample rule, stated. */
 export const PREPROCESSING_VERSION = "sharp-0.33.5/srgb/no-resample"
@@ -456,6 +466,16 @@ function presentInArtwork(inventory: Inventory, color: PaletteColor): boolean {
 export async function analyzeImage(imagePath: string): Promise<Analysis> {
 	const { raster, inventory } = await decodeAndInventory(imagePath)
 	const fit = fitField(raster)
+	// Arm A: the DISCOVERY raster — long edge bounded to DISCOVERY_MAX_EDGE. Marks, families and the
+	// no-field retreat are read here; every published colour is an exact full-resolution triple.
+	const discovery = Math.max(raster.width, raster.height) > DISCOVERY_MAX_EDGE
+		? await decodeAndInventory(imagePath, DISCOVERY_MAX_EDGE)
+		: { raster, inventory }
+	const rasterD = discovery.raster
+	const contentHash = await hashFileBytes(imagePath)
+	const fitD = rasterD === raster ? fit : fitField(rasterD)
+	let retreatChoice: RetreatChoice | null = null
+	let retreatCandidates = 0
 	const contrast = resolveContrastParameters(DEFAULT_CONTRAST_PARAMETERS)
 
 	// --- the field ends ---------------------------------------------------------------------------
@@ -507,12 +527,27 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 			gradientCandidate = false
 			const retreatFit = fieldFitWithoutInk(fit, fieldComponents, raster)
 			overlayFit = retreatFit
-			const retreatTriple = highestFieldMassTriple(retreatFit, raster, inventory)
-			if (retreatTriple) {
-				backgroundTarget = retreatTriple.lab
-				surfaceTarget = retreatTriple.lab
+			// Arm A pre-registration 2: the ground among the fit's REJECTED structure, by geometry.
+			const readingD = rasterD === raster ? fieldComponents : fitFieldComponents(rasterD)
+			const marksD = readMarks(rasterD, fitD, readingD)
+			const candidates: RetreatCandidate[] = [
+				...readingD.attempts.filter((a) => a.extensive).map((a) => ({ source: "attempt" as const, support: a.claim, lab: a.seed, packed: null })),
+				...marksD.marks.filter((m) => m.kind === "region").map((m) => ({ source: "region" as const, support: m.support, lab: m.lab, packed: m.representative })),
+			]
+			retreatCandidates = candidates.length
+			const geometric = RETREAT_BY_GEOMETRY ? retreatByGeometry(candidates, rasterD.width, rasterD.height, inventory).choice : null
+			retreatChoice = geometric
+			if (geometric !== null) {
+				backgroundTarget = geometric.lab
+				surfaceTarget = geometric.lab
 			} else {
-				surfaceTarget = backgroundTarget
+				const retreatTriple = highestFieldMassTriple(retreatFit, raster, inventory)
+				if (retreatTriple) {
+					backgroundTarget = retreatTriple.lab
+					surfaceTarget = retreatTriple.lab
+				} else {
+					surfaceTarget = backgroundTarget
+				}
 			}
 		}
 	}
@@ -603,62 +638,64 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 	// role. See the header block "Which components are offered to the ink pool". `slice(...)` rather
 	// than a filter over identities so the rule reads as what it is — the pool minus its first one or
 	// two entries, in `FieldReading`'s own extensiveness order.
-	const slottedComponents = fieldComponents === null ? 0 : twoComponentReading ? 2 : 1
-	const unslottedComponents = fieldComponents === null
-		? []
-		: fieldComponents.components.slice(slottedComponents)
-	// v0.9.0's mark/region reading, measured here because `readMarks` needs the same two arguments the
-	// overlay does — the field actually published against (`overlayFit`) and the pool that produced it
-	// — and a second caller would have to reproduce this module's branch structure to get them right.
-	// Two consumers, both inside `readOverlay`: the accent half of the candidate pool, and the identity
-	// families. See `src/marks.ts` and the v0.9 brief.
-	const marks = readMarks(raster, overlayFit, fieldComponents)
-	const overlay = readOverlay(
-		overlayFit,
-		raster,
-		inventory,
-		contrast,
-		stops,
-		unslottedComponents,
-		marks,
-	)
+	// --- Arm A figure stage (milestone 2): families over the discovery raster's marks ----------------
+	const readingD = rasterD === raster ? fieldComponents : (fit.noField ? fitFieldComponents(rasterD) : null)
+	const overlayFitD = rasterD === raster
+		? overlayFit
+		: readingD !== null && readingD.components.length > 0 ? compositeFieldFit(readingD, rasterD, fitD) : fitD
+	const marks = readMarks(rasterD, overlayFitD, readingD)
+	const families = buildFamilies(marks, rasterD, fitD, inventory)
 
-	// --- foreground, and decision 10's escape ----------------------------------------------------------
+	const assemble = (state: "as-decided" | "flat" | "surface-collapsed", fgColor: PaletteColor, acColor: PaletteColor | null) => {
+		const stateSurface = state === "surface-collapsed" ? background : surface
+		const stateGradient = state === "as-decided" && publishGradient && stateSurface.hex !== background.hex
+		const stateStops: GradientStop[] = stateGradient ? stops : [{ color: background, position: 0 }, { color: stateSurface, position: 1 }]
+		const ac = acColor === null || sameColor(fgColor, acColor) ? fgColor : acColor
+		const palette: Palette = {
+			contractVersion: CONTRACT_VERSION,
+			roles: { background, surface: stateSurface, foreground: fgColor, accent: ac },
+			gradient: stateGradient ? { stops: stateStops as unknown as [GradientStop, GradientStop, ...GradientStop[]] } : null,
+			collapse: { surfaceCollapsed: stateSurface.hex === background.hex, accentCollapsed: ac.hex === fgColor.hex },
+			escape: null,
+			contrast,
+			metadata: {
+				algorithmVersion: ALGORITHM_VERSION,
+				preprocessingVersion: PREPROCESSING_VERSION,
+				inputContentHash: contentHash,
+				sourceRendition: { path: imagePath, width: raster.width, height: raster.height, format: raster.format },
+				processedSize: { width: raster.width, height: raster.height },
+			},
+		}
+		return { palette, stops: stateStops }
+	}
+	const choice: FigureChoice = electFigure(families, contrast, assemble, surfaceCollapses)
+
 	let foreground: PaletteColor
 	let escape: NonSourceColorEscape | null = null
 	let foregroundOffArtwork = false
-	if (overlay.foreground !== null) {
-		foreground = colorOfRepresentative(overlay.foreground.representative)
+	let accentCandidate: PaletteColor | null = null
+	if (choice.foreground !== null) {
+		foreground = choice.foreground.color
+		accentCandidate = choice.accent?.color ?? null
 	} else {
 		const literal = escapeLiteralFor(background)
 		foreground = literal
 		if (presentInArtwork(inventory, literal)) {
-			// The artwork contains it, so it is an ordinary source pixel and declaring an escape over
-			// it would be false (`I2.escape-not-needed` is exactly this case).
 			escape = null
 		} else {
 			escape = { role: "foreground", color: literal.hex }
 			foregroundOffArtwork = true
 		}
 	}
-
-	// --- accent (decision 8, terminal clause on the published pair) ---------------------------------
-	const accentCandidate = overlay.accent === null
-		? null
-		: colorOfRepresentative(overlay.accent.representative)
+	// The relaxation state the election settled on rewrites the field half, field first.
+	const relaxedSurface = choice.state === "surface-collapsed" || choice.state === "escape" ? background : surface
+	const relaxedGradient = choice.state === "as-decided" && publishGradient && relaxedSurface.hex !== background.hex
+	const relaxedStops: GradientStop[] = relaxedGradient ? stops : [{ color: background, position: 0 }, { color: relaxedSurface, position: 1 }]
 	const accentCollapses = accentCandidate === null || sameColor(foreground, accentCandidate)
 	const accent = accentCollapses ? foreground : accentCandidate
+	const overlay = { assignment: null as any, componentCandidates: [] as any[], accentChromaOnly: false }
 
-	// --- assembly --------------------------------------------------------------------------------------
-	//
-	// `stops` was built above, for the overlay. It is the same array the palette publishes when
-	// `publishGradient` holds; when it does not, it was only ever a measurement of the field and the
-	// palette says `gradient: null`.
-	//
-	// Geometry is published only because the fit computed the direction anyway (`GradientGeometry`:
-	// "never computed for the sake of the output"). Normalized position runs left→right and top→down,
-	// so degrees clockwise from the positive x axis is `atan2(dy, dx)` unchanged.
-	const direction = publishGradient ? ramp.direction : null
+	const direction = relaxedGradient ? ramp.direction : null
 	const geometry = direction === null
 		? undefined
 		: {
@@ -668,16 +705,16 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 
 	const palette: Palette = {
 		contractVersion: CONTRACT_VERSION,
-		roles: { background, surface, foreground, accent },
-		gradient: publishGradient
+		roles: { background, surface: relaxedSurface, foreground, accent },
+		gradient: relaxedGradient
 			? {
-				stops: stops as unknown as [GradientStop, GradientStop, ...GradientStop[]],
+				stops: relaxedStops as unknown as [GradientStop, GradientStop, ...GradientStop[]],
 				...(geometry ? { geometry } : {}),
 			}
 			: null,
 		collapse: {
 			// Measured on what was published, never asserted from upstream intent.
-			surfaceCollapsed: surface.hex === background.hex,
+			surfaceCollapsed: relaxedSurface.hex === background.hex,
 			accentCollapsed: accent.hex === foreground.hex,
 		},
 		escape,
@@ -685,7 +722,7 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 		metadata: {
 			algorithmVersion: ALGORITHM_VERSION,
 			preprocessingVersion: PREPROCESSING_VERSION,
-			inputContentHash: await hashFileBytes(imagePath),
+			inputContentHash: contentHash,
 			sourceRendition: {
 				path: imagePath,
 				width: raster.width,
@@ -732,12 +769,14 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 		escape: escape !== null,
 		// Last, on the finished palette: the report is a reading of what was published, and it cannot
 		// influence what was published because there is nothing left to influence.
-		margins: reportMargins(palette, stops, contrast),
+		margins: reportMargins(palette, relaxedStops, contrast),
 	}
 
 	return {
 		palette,
 		diagnostics,
+		retreat: { fired: declaredRetreat, candidates: retreatCandidates, choice: retreatChoice },
+		figure: choice,
 		pathExcursion: pathReport,
 		assignment: overlay.assignment,
 		componentCandidates: overlay.componentCandidates,

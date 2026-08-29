@@ -12,8 +12,9 @@ import { canonicalPosition, fieldCss } from "../../../../src/review-server/gradi
 const HERE = "prototypes/a-field-first/review-rounds/round-1"
 const RUN = process.argv[2]
 const GIT = process.argv[3]
-const VARIANT = "a-field-first-0.0.0"
-const FINGERPRINT = { algorithmVersion: VARIANT, preprocessingVersion: "sharp-0.33.5/srgb/no-resample", gitCommit: GIT, dirty: false }
+const VARIANT = "a-field-first-0.1.0"
+const DIRTY = process.argv[4] === "dirty"
+const FINGERPRINT = { algorithmVersion: VARIANT, preprocessingVersion: "sharp-0.33.5/srgb/no-resample", gitCommit: GIT, dirty: DIRTY }
 const ORDER = fs.readFileSync("data/devloop/sets/round-1.txt", "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
 
 const rows = fs.readFileSync(RUN, "utf8").trim().split("\n").map((l) => JSON.parse(l)).filter((r) => r.kind === "devloop-run-row" && r.ok)

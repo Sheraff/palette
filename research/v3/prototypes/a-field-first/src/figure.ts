@@ -1,0 +1,199 @@
+/**
+ * Arm A — the figure stage (milestone 2). Replaces P5's `readOverlay`/`assignment`.
+ *
+ * Input: the mark regions the mark reader found on the **discovery** raster (bounded resolution),
+ * the discovery raster's field membership, and the full-resolution inventory. Output: foreground
+ * and accent, chosen as one pair against the published field, plus the relaxation state.
+ *
+ * 1. **Families.** Mark regions are grouped by leader linkage on `sameColorBar(pair)` — the
+ *    contract's own regional ruler, never the pooled bar — in descending mass order. A family's
+ *    published colour is its leader's representative, looked up in the full-resolution inventory
+ *    (exact triple) or snapped to the nearest full-resolution triple inside the bar.
+ * 2. **Eligibility: span OR mass**, never mass alone (`SPAN_MIN`, `MASS_MIN`, both `[HELD]`). Title
+ *    text spans; a sticker has mass; a corner logo has neither.
+ * 3. **Ink evidence.** P5's erosion-mortality statistic on the family's union support — thin
+ *    strokes die under erosion, blobs survive — read as a boolean (`COMPONENT_INK_MORTALITY`).
+ * 4. **Election, non-compensatory:** feasible set first (text floor as a minimum over the whole
+ *    rendered ramp; accent floor as the contract's conjunction; distinctness by the validator),
+ *    then foreground by ink → legibility → mass → chroma, accent by mass → chroma among families
+ *    distinct from the foreground. The contract's `validatePalette` is the final arbiter of every
+ *    candidate tuple — a tuple it refuses is not in the feasible set.
+ * 5. **Relaxation ladder, field first:** as-decided → gradient dropped (surface kept flat) →
+ *    surface collapsed → the declared white/black escape at foreground, accent collapsed.
+ *
+ * User-raised floors: the election takes the resolved floors as input, so a caller raising them
+ * re-runs the election over the same enumerated families (a re-pick), never a repair.
+ */
+
+import { colorFromRgb, sameColorBar, okLabDistance } from "../../../src/contract/color.ts"
+import { ACCENT_FUNCTIONAL_DISTANCE, POOLED_SAME_COLOR_BAR } from "../../../src/contract/constants.ts"
+import { validatePalette } from "../../../src/contract/invariants.ts"
+import type { ResolvedContrastFloors } from "../../../src/contract/invariants.ts"
+import { firstInvisibleAccentOnRamp, minRawContrastOverRamp } from "../../../src/contract/ramp.ts"
+import type { GradientStop, OkLab, Palette, PaletteColor } from "../../../src/contract/types.ts"
+import { COMPONENT_INK_MORTALITY, inkStatistics } from "./components.ts"
+import type { InkStatistics } from "./components.ts"
+import { unpackRgb } from "./decode.ts"
+import type { MarkReading, MarkRegion } from "./marks.ts"
+import { snapToArtwork } from "./snap.ts"
+import type { DecodedRaster, FieldFit, Inventory } from "./types.ts"
+
+/** [HELD] — a family whose union bounding box spans this fraction of the image diagonal is eligible. */
+export const SPAN_MIN = 0.20
+/** [HELD] — a family holding this fraction of the image's pixels is eligible regardless of span. */
+export const MASS_MIN = 0.003
+/** [HELD] — field membership for the ink statistic's ground mask: IRLS weight at or above this. */
+const GROUND_WEIGHT = 0.5
+
+export type Family = Readonly<{
+	id: number
+	color: PaletteColor
+	lab: OkLab
+	offArtwork: boolean
+	massFraction: number
+	span: number
+	chroma: number
+	members: readonly MarkRegion[]
+	ink: InkStatistics
+	inkLike: boolean
+	eligible: boolean
+}>
+
+export type RelaxationState = "as-decided" | "flat" | "surface-collapsed" | "escape"
+
+export type FigureChoice = Readonly<{
+	state: RelaxationState
+	foreground: Family | null
+	accent: Family | null
+	families: readonly Family[]
+	feasibleForegrounds: number
+	/** validator refusals seen while enumerating, by violation code (diagnostic) */
+	refusals: Record<string, number>
+}>
+
+export function buildFamilies(
+	marks: MarkReading,
+	raster: DecodedRaster,
+	fit: FieldFit,
+	inventory: Inventory,
+): Family[] {
+	const { width, height } = raster
+	const regions = [...marks.marks].sort((a, b) => b.massFraction - a.massFraction)
+	const ground = new Uint8Array(width * height)
+	for (let i = 0; i < ground.length; i++) if (fit.weights[i] >= GROUND_WEIGHT) ground[i] = 1
+
+	const leaders: { color: PaletteColor; lab: OkLab; offArtwork: boolean; members: MarkRegion[] }[] = []
+	for (const region of regions) {
+		const packed = region.representative
+		let color: PaletteColor
+		let lab: OkLab
+		let offArtwork = false
+		if (inventory.has(packed)) {
+			color = colorFromRgb(unpackRgb(packed))
+			lab = region.lab
+		} else {
+			const snap = snapToArtwork(region.lab, inventory, POOLED_SAME_COLOR_BAR) // search radius for the exact-triple lookup, not a per-pair judgement
+			color = colorFromRgb(snap.rgb)
+			lab = snap.lab
+			offArtwork = snap.offArtwork
+		}
+		const leader = leaders.find((l) => okLabDistance(l.lab, lab) < sameColorBar(l.color, color))
+		if (leader) leader.members.push(region)
+		else leaders.push({ color, lab, offArtwork, members: [region] })
+	}
+
+	const diagonal = Math.hypot(width, height)
+	return leaders.map((l, id) => {
+		const support = new Uint8Array(width * height)
+		let minX = width, minY = height, maxX = -1, maxY = -1
+		let mass = 0
+		let chroma = 0
+		for (const m of l.members) {
+			for (let i = 0; i < support.length; i++) if (m.support[i] === 1) support[i] = 1
+			minX = Math.min(minX, m.box.minX); minY = Math.min(minY, m.box.minY)
+			maxX = Math.max(maxX, m.box.maxX); maxY = Math.max(maxY, m.box.maxY)
+			mass += m.massFraction
+			chroma = Math.max(chroma, m.chroma)
+		}
+		const span = maxX < 0 ? 0 : Math.hypot(maxX - minX + 1, maxY - minY + 1) / diagonal
+		const ink = inkStatistics(support, ground, width, height)
+		const inkLike = ink.erosionMortality >= COMPONENT_INK_MORTALITY
+		return {
+			id,
+			color: l.color,
+			lab: l.lab,
+			offArtwork: l.offArtwork,
+			massFraction: mass,
+			span,
+			chroma,
+			members: l.members,
+			ink,
+			inkLike,
+			eligible: !l.offArtwork && (span >= SPAN_MIN || mass >= MASS_MIN),
+		}
+	})
+}
+
+function minTextContrast(subject: PaletteColor, stops: readonly GradientStop[]): number {
+	const extremum = minRawContrastOverRamp(subject, stops)
+	return extremum === null ? 0 : Math.abs(extremum.raw)
+}
+
+function accentVisible(accent: PaletteColor, stops: readonly GradientStop[], floor: number): boolean {
+	return firstInvisibleAccentOnRamp(accent, stops, floor, ACCENT_FUNCTIONAL_DISTANCE) === null
+}
+
+export type Assemble = (
+	state: Exclude<RelaxationState, "escape">,
+	foreground: PaletteColor,
+	accent: PaletteColor | null,
+) => { palette: Palette; stops: readonly GradientStop[] }
+
+/**
+ * The election. `assemble` builds the full contract object for a (state, fg, accent) so the
+ * validator — not a re-implementation of it — decides feasibility.
+ */
+export function electFigure(
+	families: readonly Family[],
+	floors: ResolvedContrastFloors,
+	assemble: Assemble,
+	surfaceAlreadyCollapsed: boolean,
+): FigureChoice {
+	const eligible = families.filter((f) => f.eligible)
+	const states: Exclude<RelaxationState, "escape">[] = surfaceAlreadyCollapsed
+		? ["surface-collapsed"]
+		: ["as-decided", "flat", "surface-collapsed"]
+	const textFloor = floors.minTextContrast.effectiveRawMagnitude
+	const accentFloor = floors.minAccentContrast.effectiveRawMagnitude
+	const refusals: Record<string, number> = {}
+
+	for (const state of states) {
+		// Foreground candidates, ordered: ink → legibility → mass → chroma.
+		const probe = assemble(state, eligible[0]?.color ?? colorFromRgb([0, 0, 0]), null).stops
+		const scored = eligible
+			.map((f) => ({ f, contrast: minTextContrast(f.color, probe) }))
+			.filter((s) => s.contrast >= textFloor)
+			.sort((a, b) =>
+				Number(b.f.inkLike) - Number(a.f.inkLike) ||
+				b.contrast - a.contrast ||
+				b.f.massFraction - a.f.massFraction ||
+				b.f.chroma - a.f.chroma)
+		let feasibleForegrounds = 0
+		for (const { f: fg } of scored) {
+			// Accent candidates for this foreground: mass → chroma, contract conjunction, validator.
+			const accents = eligible
+				.filter((a) => a.id !== fg.id && accentVisible(a.color, probe, accentFloor))
+				.sort((a, b) => b.massFraction - a.massFraction || b.chroma - a.chroma)
+			for (const accent of [...accents, null]) {
+				const { palette } = assemble(state, fg.color, accent?.color ?? null)
+				const verdict = validatePalette(palette)
+				if (verdict.valid) {
+					return { state, foreground: fg, accent, families, feasibleForegrounds: feasibleForegrounds + 1, refusals }
+				}
+				for (const v of verdict.violations) refusals[(v as any).code ?? String(v)] = (refusals[(v as any).code ?? String(v)] ?? 0) + 1
+			}
+		}
+		if (feasibleForegrounds > 0) break
+	}
+	return { state: "escape", foreground: null, accent: null, families, feasibleForegrounds: 0, refusals }
+}

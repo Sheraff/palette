@@ -61,6 +61,84 @@ are not separated by reach/enclosure/thickness at these bars. Round 1 ships with
 choice). Open: (a) the retreat path is where face-as-field lives on the known cover; (b) a
 pre-registration 2 with corpus-anchored bars is admissible but not yet written.
 
+## Pre-registration 2 — the no-field retreat by geometry (written BEFORE the run)
+
+**Question.** When the fit accepts no field component (P5's retreat), can the ground be chosen among
+the fit's *rejected* structure by geometry instead of mass, so that a depicted face no longer takes
+the background on the beige-face cover, and a thin frame never does?
+
+**Rule RG** (`src/retreat.ts`, bars `[HELD]`): candidates = extensive-but-unaccepted component
+attempts + the mark reader's large unexplained regions, all on the discovery raster (long edge ≤
+640). Drop supports with thickness < 0.03 × short side. If any remaining support covers ≥ 10% of
+the image border, pick the greatest border reach; otherwise pick the largest area. Colour = the
+support's representative looked up in the full-resolution inventory (exact triple, else snapped).
+Fallback when nothing qualifies: P5's mass retreat. **Baseline R0** = P5's mass retreat.
+
+**Probes.** The two face covers (`…46be9b20` — the retreat fires here; `…90bed1b2` — it does not,
+control); the 8 frame-probe covers; every demo-20 and coverage-set-1 cover on which the retreat
+fires (counted).
+
+**Success reading, fixed now.** On `…46be9b20`: RG publishes a background that is not the face beige
+(`#fae8d0` family) and not the thin blue frame band. On frame covers where the retreat fires: the
+published background is not the frame band (thickness < 0.03). On the rest of the retreat set:
+count how many backgrounds change from R0, listed by colour, no bar.
+
+**Branches.** (1) Beige face fixed, no frame band published → RG ships (`RETREAT_BY_GEOMETRY =
+true`). (2) Beige face fixed but a frame band is published somewhere → RG ships with the frame
+case recorded as an open defect (it is P5's defect too). (3) Beige face not fixed → RG does not
+ship; the retreat stays mass-based and this is a negative result.
+
+## Results — pre-registration 2: branch 1 on the letter, with a caveat that renames the rule
+
+See `measurements/retreat-test-1.md`. The retreat fired on 20/250 covers; on the beige-face cover
+the background moved from the face (`#fae8d0`) to the glowing ground (`#8d8cc8`) and the thin blue
+frame was excluded by the thickness gate. **But** in 19/20 rows the chosen support is the whole
+unexplained remainder of the image (reach ≈ 1, area ≈ 1), so the reach rule discriminated nothing;
+what changed the answer is reading the colour of *everything the fit rejected minus the component
+attempts and thin bands*, instead of the field-mass triple that counted the face. `RETREAT_BY_GEOMETRY`
+ships `true` under that description. Frames never retreat on this data — unmeasured.
+
+## Milestone 2 (v0.1.0) — what landed
+
+- **Figure stage** (`src/figure.ts`): mark regions → families by leader linkage on
+  `sameColorBar(pair)`; eligibility span ≥ 0.20 OR mass ≥ 0.003 (`[HELD]`); ink = P5 erosion
+  mortality on the family's union support; election over the validator-defined feasible set
+  (text floor as whole-ramp minimum; accent floor as the contract's conjunction via
+  `firstInvisibleAccentOnRamp`; distinctness/collapses by `validatePalette`), foreground by
+  ink → legibility → mass → chroma, accent by mass → chroma among families distinct from it;
+  relaxation as-decided → gradient dropped → surface collapsed → escape (field first). User floors
+  are an input to the election (re-pick), never a repair.
+- **Bounded discovery** (`DISCOVERY_MAX_EDGE = 640`, `[HELD]`): marks, families and the retreat
+  are read on a ≤640-px decode; every published colour is an exact full-resolution triple
+  (inventory lookup, else snapped inside the pooled search radius and flagged off-artwork →
+  ineligible). Cost at 3000²: **133 s → 6.9 s**; 1500²: 2.7 → 2.5 s; coverage-set-1 median 1.5 s,
+  p95 4.6 s, max 8.9 s. Population lost: see `measurements/marks-loss-1.jsonl` (on the 1500² cover,
+  1 of 3 eligible full-resolution families — a `#4d1837` plum at mass 0.29 — has no bounded
+  counterpart within the bar; the bounded read found 5 eligible families to the full read's 3).
+- **Geometric retreat** (`src/retreat.ts`), see above.
+- Hard mode on coverage-set-1 (v0.1.0): **220/220 pass** on I3 and I4 (v0.0: 3 failures). Rates:
+  gradient 119/220, surface collapsed 79, accent collapsed 68, escape 1.
+- Round-1 palettes on the shared draw regenerated on v0.1.0 (`review-rounds/round-1/`); the
+  beige-face probe now publishes `#8d8cc8 / #8d8cc8 / #00bcfa / #7f7ca7`.
+
+## Open items (v0.1.0)
+
+- **Commit signing is blocked** ("1Password: failed to fill whole buffer") — all v0.1.0 work is
+  staged, uncommitted; the round payload's fingerprint is honestly `dirty: true` at `c33d2456`
+  and `check.ts` reports that one failure. Needs the vault unlocked, then one commit and a
+  re-build of the payload with `dirty: false`.
+- The marks-loss measurement shows the bounded read *changes* the family set (5 vs 3 eligible on
+  the 1500² cover), not only loses from it — the discovery raster's own fit differs slightly from
+  the full-resolution fit. Report only; not priced.
+- No text detector: ink evidence is erosion mortality, which the build review noted degenerates to
+  "everything below the erosion scale dies" on small marks. On demo-20 it separated title text from
+  blobs on the covers inspected, but it is not P2's `roles/text.ts`.
+- The accent conjunction admits a near-white accent on a near-white collapsed field (`…790164`:
+  `#f3f3f3` on `#f9fbf8`, APCA 4.5 > ε 2.5, distance 0.022) — the contract's own floor at its
+  default; a reviewer "almost indistinguishable" note here would be a margins datum, not a bug.
+- Robustness v0.1.0: 600 trials in flight (`measurements/robustness-v0.1.json`).
+- Ground-test pre-registration 1 (component rules) stands as a negative result; frames unhandled.
+
 ## Milestone 1 measurements (v0.0 = P5 v0.9.2 verbatim)
 
 - Cost (cold, per file, single image): 640² decode 74 ms / fit 51 / components 389 / marks 664;
