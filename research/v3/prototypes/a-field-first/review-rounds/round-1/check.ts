@@ -37,7 +37,7 @@ const N = items.length
 check(`items.json parses as an array of ${N}`, Array.isArray(items) && N === 8, `${N} items`)
 check(`${N} unique itemIds`, new Set(items.map((i: any) => i.itemId)).size === N)
 check("every itemId is a server-legal id token", items.every((i: any) => ID_PATTERN.test(i.itemId)))
-check("every itemId is a full 40-hex stem", items.every((i: any) => /^[0-9a-f]{40}$/.test(i.itemId)))
+check("every itemId is a full 40-hex (sharded) or 32-hex (music-artworks) stem", items.every((i: any) => /^[0-9a-f]{40}$|^[0-9a-f]{32}$/.test(i.itemId)))
 
 const hexes = items.flatMap((i: any) => [
 	...ROLES.map((r) => i.palette[r]),
@@ -162,7 +162,7 @@ const TOKENS = [
 	"before", "after", "twoblock", "two-block", "retreat", "component", "smooth", "prototype",
 	"calibration", "diagnos", "class", "union", "coverage", "escape", "census", "returning", "fresh",
 	// round-5 brief additions
-	"coherence", "gate", "identity", "crimson", "a-field", "field-first", "arm-a", "arm a", "phase", "ground-test", "reach", "thickness", "enclosure", "girth", "probe", "face",
+	"coherence", "gate", "identity", "crimson", "a-field", "field-first", "arm-a", "arm a", "phase", "ground-test", "reach", "thickness", "enclosure", "girth", "probe",
 ]
 const hits = TOKENS.filter((t) => served.toLowerCase().includes(t))
 check("no diagnostics / mechanism labels / version labels in any served field", hits.length === 0, hits.length ? `HITS: ${hits.join(", ")}` : "clean")

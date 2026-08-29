@@ -1,0 +1,279 @@
+{
+	"ab67616d0000b27300094a786a28459646be9b20": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#fae8d0",
+				"name": "Sushi Rice",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#fae8d0",
+				"name": "Sushi Rice",
+				"collapsed": true
+			},
+			{
+				"role": "foreground",
+				"hex": "#01bdfd",
+				"name": "Capri",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#7f7ca7",
+				"name": "Mecha Metal",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#fae8d0"
+	},
+	"ab67616d00001e02000f9ddb5dfe0c2590bed1b2": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#05933d",
+				"name": "May Green",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#0e7a46",
+				"name": "Mana Tree",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#000000",
+				"name": "Pitch Black",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#085f3c",
+				"name": "Rainforest",
+				"collapsed": false
+			}
+		],
+		"gradient": {
+			"stops": [
+				{
+					"color": "#05933d",
+					"position": 0
+				},
+				{
+					"color": "#0e7a46",
+					"position": 1
+				}
+			]
+		},
+		"fieldCss": "linear-gradient(135deg in oklab, #05933d 35%, #0e7a46 100%)"
+	},
+	"ddd8a0e7961edcf8e95b771ae0d9b8c5": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#fdfad9",
+				"name": "Moonbeam",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#f3bbd4",
+				"name": "Cupid",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#000000",
+				"name": "Pitch Black",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#69c6bc",
+				"name": "Cool",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#fdfad9"
+	},
+	"ab67616d00001e0200001073a73e3a949021f65e": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#ffe7e2",
+				"name": "Eggshell",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#f2d2d3",
+				"name": "Rose White",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#cfbaa5",
+				"name": "Greige",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#847fa7",
+				"name": "Owl Feather",
+				"collapsed": false
+			}
+		],
+		"gradient": {
+			"stops": [
+				{
+					"color": "#ffe7e2",
+					"position": 0
+				},
+				{
+					"color": "#f1d8c4",
+					"position": 0.792891
+				},
+				{
+					"color": "#f2d2d3",
+					"position": 1
+				}
+			]
+		},
+		"fieldCss": "linear-gradient(135deg in oklab, #ffe7e2 10%, #f1d8c4 81.36%, #f2d2d3 100%)"
+	},
+	"ab67616d00001e02000bb7843b5e4572ce89fe0c": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#e0dcdd",
+				"name": "Fog",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#c4bec2",
+				"name": "Dim",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#88797c",
+				"name": "Lavender Grey",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#aea4a5",
+				"name": "Warm Grey",
+				"collapsed": false
+			}
+		],
+		"gradient": {
+			"stops": [
+				{
+					"color": "#e0dcdd",
+					"position": 0
+				},
+				{
+					"color": "#c4bec2",
+					"position": 1
+				}
+			]
+		},
+		"fieldCss": "linear-gradient(135deg in oklab, #e0dcdd 35%, #c4bec2 100%)"
+	},
+	"ab67616d00001e020010fe367a0d2ff504efb995": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#040605",
+				"name": "Blackout",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#afafaf",
+				"name": "Silver",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#dbdbdb",
+				"name": "Fog",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#dbdbdb",
+				"name": "Fog",
+				"collapsed": true
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#040605"
+	},
+	"ab67616d0000b273000131a334d00155369bb7b9": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#000000",
+				"name": "Pitch Black",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#14100d",
+				"name": "Iron Black",
+				"collapsed": false
+			},
+			{
+				"role": "foreground",
+				"hex": "#f9e61e",
+				"name": "Post-it",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#77543e",
+				"name": "Mocha",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#000000"
+	},
+	"ab67616d0000b27300096a633744f98a17e8f81f": {
+		"roles": [
+			{
+				"role": "background",
+				"hex": "#121214",
+				"name": "Iron Black",
+				"collapsed": false
+			},
+			{
+				"role": "surface",
+				"hex": "#121214",
+				"name": "Iron Black",
+				"collapsed": true
+			},
+			{
+				"role": "foreground",
+				"hex": "#ffffff",
+				"name": "Snow",
+				"collapsed": false
+			},
+			{
+				"role": "accent",
+				"hex": "#8a74bc",
+				"name": "Forgotten Purple",
+				"collapsed": false
+			}
+		],
+		"gradient": null,
+		"fieldCss": "#121214"
+	}
+}
