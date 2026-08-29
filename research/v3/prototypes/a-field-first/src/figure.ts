@@ -85,7 +85,7 @@ export type FigureChoice = Readonly<{
 	/** validator refusals seen while enumerating, by violation code (diagnostic) */
 	refusals: Record<string, number>
 	/** per relaxation state: how many eligible families cleared the text floor, and the refusal codes seen (diagnostic) */
-	trace: Record<string, { clearedFloor: number; refusals: Record<string, number> }>
+	trace: Record<string, { clearedFloor: number; visibleAccents: number; refusals: Record<string, number> }>
 }>
 
 export function buildFamilies(
@@ -308,7 +308,7 @@ export function electFigure(
 	const textFloor = floors.minTextContrast.effectiveRawMagnitude
 	const accentFloor = floors.minAccentContrast.effectiveRawMagnitude
 	const refusals: Record<string, number> = {}
-	const trace: Record<string, { clearedFloor: number; refusals: Record<string, number> }> = {}
+	const trace: Record<string, { clearedFloor: number; visibleAccents: number; refusals: Record<string, number> }> = {}
 
 	for (const { state, requireAccent } of passes) {
 		// Surface candidates for "surface-from-family": eligible families by mass, largest first; the
@@ -335,11 +335,12 @@ export function electFigure(
 				b.contrast - a.contrast ||
 				b.f.massFraction - a.f.massFraction ||
 				b.f.chroma - a.f.chroma)
-		trace[`${state}${requireAccent ? "+accent" : ""}`] = { clearedFloor: scored.length, refusals: {} }
+		trace[`${state}${requireAccent ? "+accent" : ""}`] = { clearedFloor: scored.length, visibleAccents: -1, refusals: {} }
 		// The accent conjunction is a property of (family, ramp): computed once per state, not per pair.
 		const visibleAccents = eligible
 			.filter((a) => accentVisible(a.color, probe, accentFloor))
 			.sort((a, b) => b.massFraction - a.massFraction || b.chroma - a.chroma)
+		trace[`${state}${requireAccent ? "+accent" : ""}`].visibleAccents = visibleAccents.length
 		for (const { f: fg } of scored) {
 			if (surfaceFamily !== null && fg.id === surfaceFamily.id) continue
 			// Accent candidates for this foreground: mass → chroma among visible families other than it.
