@@ -51,7 +51,7 @@ export const SURFACE_FROM_FAMILY = (process.env.A_SURFACE_FROM_FAMILY ?? "on") !
 /** [HELD] milestone 5 — a family must hold this share of the image to be offered the surface seat (a field is large). */
 export const SURFACE_FAMILY_MIN_MASS = 0.02
 /** Milestone 5 (partition candidate ii): family representative from the population of its members' pixels, not the leader region's. */
-export const POPULATION_REPRESENTATIVE = (process.env.A_POPULATION_REPRESENTATIVE ?? "on") !== "off"
+export const POPULATION_REPRESENTATIVE = (process.env.A_POPULATION_REPRESENTATIVE ?? "off") === "on" // v0.4.1: measured worse on collapses (accent 19→72 on coverage-set-1); off by default
 /** [HELD] — field membership for the ink statistic's ground mask: IRLS weight at or above this. */
 const GROUND_WEIGHT = 0.5
 
@@ -295,20 +295,32 @@ export function electFigure(
 	const eligible = families.filter((f) => f.eligible)
 	// Milestone 5: when the field stage found no surface (collapsed upstream), a mark family with
 	// real support may take the surface seat, flat, before the surface is given up.
-	const states: Exclude<RelaxationState, "escape">[] = surfaceAlreadyCollapsed
-		? (SURFACE_FROM_FAMILY ? ["surface-from-family", "surface-collapsed"] : ["surface-collapsed"])
-		: (SURFACE_FROM_FAMILY ? ["as-decided", "flat", "surface-from-family", "surface-collapsed"] : ["as-decided", "flat", "surface-collapsed"])
+	// v0.4.1: a pass that requires an accent runs first for both surface states, so taking the
+	// surface from a family never costs the accent while a surface-collapsed palette with an accent
+	// exists; a second pass without that requirement follows.
+	const passes: { state: Exclude<RelaxationState, "escape">; requireAccent: boolean }[] = surfaceAlreadyCollapsed
+		? (SURFACE_FROM_FAMILY
+			? [{ state: "surface-from-family", requireAccent: true }, { state: "surface-collapsed", requireAccent: true }, { state: "surface-from-family", requireAccent: false }, { state: "surface-collapsed", requireAccent: false }]
+			: [{ state: "surface-collapsed", requireAccent: false }])
+		: (SURFACE_FROM_FAMILY
+			? [{ state: "as-decided", requireAccent: false }, { state: "flat", requireAccent: false }, { state: "surface-from-family", requireAccent: true }, { state: "surface-collapsed", requireAccent: true }, { state: "surface-from-family", requireAccent: false }, { state: "surface-collapsed", requireAccent: false }]
+			: [{ state: "as-decided", requireAccent: false }, { state: "flat", requireAccent: false }, { state: "surface-collapsed", requireAccent: false }])
 	const textFloor = floors.minTextContrast.effectiveRawMagnitude
 	const accentFloor = floors.minAccentContrast.effectiveRawMagnitude
 	const refusals: Record<string, number> = {}
 	const trace: Record<string, { clearedFloor: number; refusals: Record<string, number> }> = {}
 
-	for (const state of states) {
+	for (const { state, requireAccent } of passes) {
 		// Surface candidates for "surface-from-family": eligible families by mass, largest first; the
 		// validator decides distinctness from the background. Other states: one pass with no override.
 		let feasibleForegrounds = 0
+		// A family whose colour is the background's own (the assembled palette would read as a declared
+		// collapse) is not a surface candidate: the seat needs a second colour, not the first one again.
 		const surfaceOptions: (Family | null)[] = state === "surface-from-family"
-			? eligible.filter((f) => f.massFraction >= SURFACE_FAMILY_MIN_MASS).sort((a, b) => b.massFraction - a.massFraction)
+			? eligible
+				.filter((f) => f.massFraction >= SURFACE_FAMILY_MIN_MASS)
+				.filter((f) => !assemble(state, f.color, null, f.color).palette.collapse.surfaceCollapsed)
+				.sort((a, b) => b.massFraction - a.massFraction)
 			: [null]
 		for (const surfaceFamily of surfaceOptions) {
 		const surfaceColor = surfaceFamily?.color ?? null
@@ -323,7 +335,7 @@ export function electFigure(
 				b.contrast - a.contrast ||
 				b.f.massFraction - a.f.massFraction ||
 				b.f.chroma - a.f.chroma)
-		trace[state] = { clearedFloor: scored.length, refusals: {} }
+		trace[`${state}${requireAccent ? "+accent" : ""}`] = { clearedFloor: scored.length, refusals: {} }
 		// The accent conjunction is a property of (family, ramp): computed once per state, not per pair.
 		const visibleAccents = eligible
 			.filter((a) => accentVisible(a.color, probe, accentFloor))
@@ -332,7 +344,7 @@ export function electFigure(
 			if (surfaceFamily !== null && fg.id === surfaceFamily.id) continue
 			// Accent candidates for this foreground: mass → chroma among visible families other than it.
 			const accents = visibleAccents.filter((a) => a.id !== fg.id && (surfaceFamily === null || a.id !== surfaceFamily.id))
-			for (const accent of [...accents, null]) {
+			for (const accent of requireAccent ? accents : [...accents, null]) {
 				const { palette } = assemble(state, fg.color, accent?.color ?? null, surfaceColor)
 				const verdict = validatePalette(palette)
 				if (verdict.valid) {
@@ -341,7 +353,8 @@ export function electFigure(
 				for (const v of verdict.violations) {
 					const code = (v as any).code ?? String(v)
 					refusals[code] = (refusals[code] ?? 0) + 1
-					trace[state].refusals[code] = (trace[state].refusals[code] ?? 0) + 1
+					const tk = `${state}${requireAccent ? "+accent" : ""}`
+					trace[tk].refusals[code] = (trace[tk].refusals[code] ?? 0) + 1
 				}
 			}
 		}

@@ -241,7 +241,7 @@ export const candidateId = "a-field-first" // v0.0: P5 v0.9.2 substrate ported v
  * round-4 silent STRONGs are byte-identical. What the gate does **not** move is `9646be9b20`: it is
  * not a pool gate, so round 4's identity ask stays open (`tests/assignment.test.ts`).
  */
-export const ALGORITHM_VERSION = "a-field-first-0.4.0"
+export const ALGORITHM_VERSION = "a-field-first-0.4.1"
 /** Milestone 4 switch: "pixels" (new) | "regions" (v0.2.0 path; byte-identity guarded). */
 export const FAMILY_PARTITION: "pixels" | "regions" = (process.env.A_FAMILY_PARTITION as "pixels" | "regions") || "regions" // v0.3.1: "pixels" measured WORSE on 600 trials (robustness-v0.3.json); default back to the v0.2.0 path // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
 /** [HELD] Arm A — long edge of the discovery raster (marks/families/retreat). P5 measured its mark read at 0.66 s here. */

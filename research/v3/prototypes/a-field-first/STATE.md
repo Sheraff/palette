@@ -246,6 +246,34 @@ attribution's prescription, untested on its own).
 p95 526 ms; 640² stages decode 70 / fit 50 / components 376 / marks 627 ms; **1500² 2.5 s; 3000²
 6.7 s.** The milestone-3 "3–5 s at 300²" was contention, not the detector.
 
+## Milestone 5 (v0.4.0) — the surface-collapse defect, and partition candidate (ii)
+
+**Diagnosis (10 of the 63 covers, `diagnose-collapse.ts` with the per-state election trace):** on
+every one the election started in the `surface-collapsed` state — the surface had collapsed
+**upstream, in the field stage** (P5's surface target snapped inside the bar of the background),
+not in the ladder. The trace shows 1–9 eligible families clearing the text floor per cover and only
+two validator refusals in total (`I3.foreground-accent-not-separated`), i.e. the candidates were
+fine; the design simply never offered a mark family the *surface* seat. The coordinator's reading
+("candidates fail against the gradient interior") is not what the trace shows on these covers:
+`gradientDecided` is false on all ten.
+
+**Fix (`SURFACE_FROM_FAMILY`, on):** a new ladder state `surface-from-family`, tried before
+`surface-collapsed` (and after `flat` when the field pair exists): eligible families holding ≥ 2%
+of the image (`SURFACE_FAMILY_MIN_MASS`, `[HELD]` — a field is large) are offered the surface seat,
+largest first, flat; the validator decides distinctness from the background; the foreground and
+accent are then elected among the remaining families. **Partition candidate (ii)
+(`POPULATION_REPRESENTATIVE`, on):** region-leader linkage unchanged; the family's published colour
+is now the per-channel median over every member pixel → most massive exact triple inside the pooled
+bar of it (full-resolution lookup, else snap). Candidate (i) (per-bin mass floor) is not built: a
+mass floor before linkage is the eligibility-floor shape the campaign falsified, and I have no
+argument that it is different. Both switches off ⇒ byte-identical to v0.3.1 on demo-20 (20/20).
+Both on changed 17/20 demo-20 palettes; `surface-from-family` fired on 2/20 (`…dd225466f4` surface
+`#f4f1de`; `…c5ac790164` surface `#f3f3f3` on `#f9fbf8` — passes the validator at 1.3× the bar,
+the kind of pair the reviewer has called "almost indistinguishable"; watch).
+
+Measurements: `scorecard-v0.4-coverage.txt`, `collapse-watch-v0.4.*`, `robustness-v0.4-sff-only.json`
+(surface-from-family alone), `robustness-v0.4.json` (both) — recorded below when landed.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles
