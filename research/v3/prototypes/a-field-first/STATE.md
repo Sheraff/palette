@@ -362,6 +362,32 @@ about, and is not taken. **Off** (`ACCENT_MODE_TEST`), recorded as a negative; v
 behaviour. The reviewer's datum on cover 8 stands unanswered: the artwork's colour *count* is what
 was read, and no density statistic of this shape reproduces it.
 
+## Pre-registration 6 — the no-field ground from Arm B's nesting structure (written BEFORE the run)
+
+**Rule.** In the retreat regime only (no accepted field component), the ground colour is the
+representative of Arm B's **canvas node** — tree of shapes on the ≤640 discovery decode,
+persistence-at-the-bar retention, majority descent with the F3 fix (`src/tree-b/`, provenance
+`3991a6a4`; B measured canvas bbox moved 0/100 under dither, reachability 98.1%) — looked up in the
+full-resolution inventory. Everything outside the retreat regime is untouched (byte-identical by
+construction: only the `declaredRetreat` branch reads it).
+
+**Probes.** The 18 retreat covers of coverage-set-1 (`nofield-count` list), the two face covers,
+and the 8 frame probes (retreat does not fire on them; reported for information only).
+
+**Bar, fixed now (the coordinator's).** On the two face covers the ground must be neither the
+face colour (beige `#fae8d0` family / pink) nor the frame band (blue `#03befc` family on the beige
+cover). On the 18: count how many grounds change from the remainder read; eyeball none. **Adopt
+iff the bar holds on both face covers**; otherwise off, recorded.
+
+## Results — pre-registration 6: bar FAILS; not adopted
+
+`measurements/retreat-test-4.md`. On the beige-face cover Arm B's canvas is the blue frame band
+(`#00bdfd`, 12% share, 0 steps, ground-bound — B's own recorded F3 frame failure). On 17/19 retreat
+covers the canvas is a 0.5–3% border band (majority descent never starts: no child holds a
+majority of the root), so its colour is a sliver, not a ground. Not wired into the candidate;
+v0.4.2 unchanged (byte-identical trivially). Four no-field ground attempts (pre-regs 2, 3, 4, 6)
+are now negative.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles
