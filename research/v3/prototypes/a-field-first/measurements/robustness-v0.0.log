@@ -1,0 +1,31 @@
+candidate: a-field-first  (research/v3/prototypes/a-field-first/candidate.ts)
+bar mode:  regional
+
+overall                  39.0% [35.2–43.0]  (234/600)
+
+by pair type
+  rendition-pair           24.5% [19.1–30.9]  (49/200)
+  jpeg-q92                 60.0% [50.2–69.1]  (60/100)
+  jpeg-q85                 44.0% [34.7–53.8]  (44/100)
+  jpeg-q75                 40.0% [30.9–49.8]  (40/100)
+  dither-lsb1              41.0% [31.9–50.8]  (41/100)
+
+reviewed vs unseen  (v2-3: 1.61x, healthy ~1.0)  [labels: live-warehouse, 0 relabelled since the draw]
+  perturbation     0.927x
+    perturbation|reviewed    44.5% [37.8–51.4]  (89/200)
+    perturbation|unseen      48.0% [41.2–54.9]  (96/200)
+  rendition-pair   1.239x  UNDERPOWERED
+    rendition-pair|reviewed  30.0% [10.8–60.3]  (3/10)
+    rendition-pair|unseen    24.2% [18.7–30.8]  (46/190)
+
+role instability (share of comparisons where the role moved)
+  background   20.0%  (120/600)
+  surface      21.3%  (128/600)
+  foreground   31.3%  (188/600)
+  accent       44.3%  (266/600)
+
+disagreeing trials: 366
+errored trials:     0
+timing: 600 trials, 1073.4s wall, 3591.9s in candidate
+
+report: research/v3/prototypes/a-field-first/measurements/robustness-v0.0.json
