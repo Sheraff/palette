@@ -220,9 +220,27 @@ export function buildMarks(
 		mark.strokeWidth = strokeWidthFromDistanceField(distances.squared, distances.width, distances.height)
 	}
 
-	// Colour clusters over component representatives: single linkage at the bar (P2 `clusterByBar`).
-	const parent = new Int32Array(count)
-	for (let i = 0; i < count; i += 1) parent[i] = i
+	// Colour clusters over component representatives: single linkage at the bar (P2 `clusterByBar`),
+	// run over **distinct representative triples** (B-EDIT, cost: at 1024² tens of thousands of
+	// near-black marks share a few hundred triples; linking marks pairwise was 150 s of a 182 s run).
+	const tripleOf = new Map<number, number>()
+	const triples: number[] = []
+	const tripleLabs: OkLab[] = []
+	const tripleOfMark = new Int32Array(count)
+	for (const mark of marks) {
+		const key = (mark.repr[0] << 16) | (mark.repr[1] << 8) | mark.repr[2]
+		let t = tripleOf.get(key)
+		if (t === undefined) {
+			t = triples.length
+			tripleOf.set(key, t)
+			triples.push(key)
+			tripleLabs.push(mark.reprLab)
+		}
+		tripleOfMark[mark.id] = t
+	}
+	const tcount = triples.length
+	const parent = new Int32Array(tcount)
+	for (let i = 0; i < tcount; i += 1) parent[i] = i
 	const find = (i: number): number => {
 		let root = i
 		while (parent[root] !== root) root = parent[root]
@@ -236,15 +254,15 @@ export function buildMarks(
 	const cell = LARGEST_SAME_COLOR_BAR
 	const buckets = new Map<string, number[]>()
 	const keyOf = (lab: OkLab): string => `${Math.floor(lab[0] / cell)},${Math.floor(lab[1] / cell)},${Math.floor(lab[2] / cell)}`
-	for (let i = 0; i < count; i += 1) {
-		const key = keyOf(marks[i].reprLab)
+	for (let i = 0; i < tcount; i += 1) {
+		const key = keyOf(tripleLabs[i])
 		const bucket = buckets.get(key)
 		if (bucket === undefined) buckets.set(key, [i])
 		else bucket.push(i)
 	}
-	const markBar = marks.map((mark) => regionBarOfLab(mark.reprLab))
-	for (let i = 0; i < count; i += 1) {
-		const lab = marks[i].reprLab
+	const tripleBar = tripleLabs.map((lab) => regionBarOfLab(lab))
+	for (let i = 0; i < tcount; i += 1) {
+		const lab = tripleLabs[i]
 		const baseL = Math.floor(lab[0] / cell)
 		const baseA = Math.floor(lab[1] / cell)
 		const baseB = Math.floor(lab[2] / cell)
@@ -255,7 +273,7 @@ export function buildMarks(
 					if (bucket === undefined) continue
 					for (const j of bucket) {
 						if (j <= i) continue
-						if (okLabDistance(lab, marks[j].reprLab) < Math.max(markBar[i], markBar[j])) {
+						if (okLabDistance(lab, tripleLabs[j]) < Math.max(tripleBar[i], tripleBar[j])) {
 							const a = find(i)
 							const b = find(j)
 							if (a !== b) parent[Math.max(a, b)] = Math.min(a, b)
@@ -267,7 +285,7 @@ export function buildMarks(
 	}
 	const clusterIds = new Map<number, number>()
 	for (const mark of marks) {
-		const root = find(mark.id)
+		const root = find(tripleOfMark[mark.id])
 		let id = clusterIds.get(root)
 		if (id === undefined) {
 			id = clusterIds.size

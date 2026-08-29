@@ -121,3 +121,42 @@ collapse → escape → P2 guide stop → hard-mode validation with source suppo
   region qualify as "a picture inside a frame". Fix to design and measure on other covers.
 - T2 licensing is too broad (every figure pigment whose cluster has a text group); T3 never
   decides; T6 decided 4/8 round covers — the seating's residual is the near-black twin seats.
+
+## Pre-registration F3 — majority-descent runaway fix (written before the fix is built)
+
+- **Defect:** on two round-1 covers descent walked 101/103 steps through nested enclosed shapes
+  (a soft-shaded figure region qualifies as "a picture inside a frame" at every level).
+- **Fix under test:** descend into a majority child only while the *current* node's **own pixels**
+  cover less than `FIELD_AREA_FRACTION` (0.1) of the image — a frame is a thin ring of own
+  pixels; a ground is not. Zero new constants; the enclosure rule and the 0.1 floor stay.
+- **Probes (outside the round list):** Arm A's frame set (`ground-test-1`: 6 thick-frame + 2
+  thin-border covers) and coverage-set-1. Both face covers are *in* the round list, so they are
+  checked post hoc and reported, never used for design.
+- **"Stop" means:** the canvas node's own pixels ≥ 0.1 of the image, and the descent took ≤ 2
+  steps. **Bar:** on the thick-frame covers the fixed descent stops at the interior of the frame
+  (canvas ≠ root) on ≥ 4/6; on coverage-set-1 no cover descends more than 3 steps; demo-20
+  palettes unchanged except where descent previously ran > 3 steps.
+
+## Finals and the cal-028 decode (2026-08-29, night)
+
+- **F1 pigment churn, n=100:** 5/100 = **5.0%** churned (bar 10%) — **not fired**; matched-area
+  <0.95 on 26/100 (diagnostic); canvas bbox moved 0/100. `measurements/churn-dither.json`.
+- **F2 reachability, 173/173 artworks, 1397 slots:** **1371/1397 = 98.1%** vs P2's 91.9%; falsifier
+  0/1397; NOT FALSIFIED. `measurements/reachability.json`.
+- **F3 descent fix (pre-registered above):** rule built (descend only while the current node's
+  retained patch owns < 0.1 of the image). **Runaway removed:** the demo-20 runaway cover 23→0
+  steps, all other demo-20 palettes byte-identical; frame set 0 steps on 8/8. **Frame bar
+  FAILED:** the fixed descent stops at the interior of a thick frame on **0/6** (it never
+  descends: a thick frame's own patch is itself ≥ 0.1, a thin frame's majority child is not
+  enclosed). Frames stay a known-unhandled class, as Arm A also measured. Post hoc on the two
+  round face covers (reported, not designed on): item 1 now publishes the blue frame `#00bdfd`
+  as background (the face is gone, the frame is not the ground either); item 7 `#000000`.
+- **cal-028 decoded** (`review-rounds/round-1/VERDICTS.md`): 0 strong / 3 acceptable / 2 weak /
+  3 unacceptable, **no notes**. Items 1 and 7 unacceptable match the pre-registered descent
+  branch; item 8 unacceptable and item 3 weak match the near-black twin branch — hypotheses, not
+  observations, since nothing was written.
+- **Marks stage profiled** at 3000²@1024: 150 of 182 s were pairwise mark clustering in dense
+  near-black buckets; clustering now runs over distinct triples (rule unchanged). Re-timing in
+  `cost-3000-at-1024.v2.json`.
+- Robustness harness: still running (600 trials, 8 GB heap); per-arm/per-role move rates land
+  in `measurements/robustness/` when it finishes.

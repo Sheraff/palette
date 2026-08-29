@@ -1,18 +1,18 @@
 {
 	"aggregate": [
 		{
-			"artworks": 148,
-			"colours": 1204,
+			"artworks": 173,
+			"colours": 1397,
 			"counts": {
-				"emptyControlSets": 2,
+				"emptyControlSets": 3,
 				"emptyNodeSets": 0,
-				"reachableFromControl": 607,
-				"reachableFromNodes": 1185,
-				"unreachableFromBoth": 19,
-				"unreachableFromNodes": 19,
+				"reachableFromControl": 724,
+				"reachableFromNodes": 1371,
+				"unreachableFromBoth": 26,
+				"unreachableFromNodes": 26,
 				"unreachableFromNodesReachableFromControl": 0
 			},
-			"entries": 302,
+			"entries": 351,
 			"falsifierClustered": {
 				"confidence": 0.95,
 				"degenerateDraws": 0,
@@ -28,33 +28,33 @@
 					"inputs": {
 						"clusterBy": "artwork",
 						"confidence": 0.95,
-						"observations": 1204,
+						"observations": 1397,
 						"resamples": 2000,
-						"resamplingUnits": 148,
+						"resamplingUnits": 173,
 						"seed": 20260804
 					},
 					"method": "cluster percentile bootstrap, resampling whole artworks, 2000 resamples, seed 20260804",
-					"n": 148
+					"n": 173
 				},
 				"resamples": 2000,
 				"resamplingUnitLabel": "artwork",
-				"resamplingUnits": 148,
+				"resamplingUnits": 173,
 				"seed": 20260804,
-				"summary": "0.0000 (95% percentile CI 0.0000-0.0000 over 148 artworks)"
+				"summary": "0.0000 (95% percentile CI 0.0000-0.0000 over 173 artworks)"
 			},
 			"pipeline": "b-tree-first",
 			"preregisteredCoverage": {
-				"artworks": 148,
-				"colours": 1204,
+				"artworks": 173,
+				"colours": 1397,
 				"ofArtworks": 173,
 				"ofSlots": 1397
 			},
 			"rates": {
 				"falsifier": {
-					"line": "0/1204 = 0.0% (95% CI 0.0%-0.3%) | n=1204 | Wilson score interval at 95%",
+					"line": "0/1397 = 0.0% (95% CI 0.0%-0.3%) | n=1397 | Wilson score interval at 95%",
 					"result": {
 						"confidence": 0.95,
-						"high": 0.003180432993763244,
+						"high": 0.0027422509540124054,
 						"low": 0,
 						"ok": true,
 						"provenance": {
@@ -63,23 +63,23 @@
 							"inputs": {
 								"confidence": 0.95,
 								"successes": 0,
-								"trials": 1204,
+								"trials": 1397,
 								"z": 1.959963986120195
 							},
 							"method": "Wilson score interval at 95%",
-							"n": 1204
+							"n": 1397
 						},
 						"rate": 0,
 						"successes": 0,
-						"summary": "0/1204 = 0.0% (95% CI 0.0%-0.3%)",
-						"trials": 1204
+						"summary": "0/1397 = 0.0% (95% CI 0.0%-0.3%)",
+						"trials": 1397
 					}
 				},
 				"falsifierAmongControlReachable": {
-					"line": "0/607 = 0.0% (95% CI 0.0%-0.6%) | n=607 | Wilson score interval at 95%",
+					"line": "0/724 = 0.0% (95% CI 0.0%-0.5%) | n=724 | Wilson score interval at 95%",
 					"result": {
 						"confidence": 0.95,
-						"high": 0.006288798462150274,
+						"high": 0.005277878554870598,
 						"low": 0,
 						"ok": true,
 						"provenance": {
@@ -88,70 +88,70 @@
 							"inputs": {
 								"confidence": 0.95,
 								"successes": 0,
-								"trials": 607,
+								"trials": 724,
 								"z": 1.959963986120195
 							},
 							"method": "Wilson score interval at 95%",
-							"n": 607
+							"n": 724
 						},
 						"rate": 0,
 						"successes": 0,
-						"summary": "0/607 = 0.0% (95% CI 0.0%-0.6%)",
-						"trials": 607
+						"summary": "0/724 = 0.0% (95% CI 0.0%-0.5%)",
+						"trials": 724
 					}
 				},
 				"reachableFromControl": {
-					"line": "607/1204 = 50.4% (95% CI 47.6%-53.2%) | n=1204 | Wilson score interval at 95%",
+					"line": "724/1397 = 51.8% (95% CI 49.2%-54.4%) | n=1397 | Wilson score interval at 95%",
 					"result": {
 						"confidence": 0.95,
-						"high": 0.5323363105105227,
-						"low": 0.47594292177358233,
+						"high": 0.5443691919972042,
+						"low": 0.49203749748121056,
 						"ok": true,
 						"provenance": {
 							"caveats": [],
 							"corrections": [],
 							"inputs": {
 								"confidence": 0.95,
-								"successes": 607,
-								"trials": 1204,
+								"successes": 724,
+								"trials": 1397,
 								"z": 1.959963986120195
 							},
 							"method": "Wilson score interval at 95%",
-							"n": 1204
+							"n": 1397
 						},
-						"rate": 0.5041528239202658,
-						"successes": 607,
-						"summary": "607/1204 = 50.4% (95% CI 47.6%-53.2%)",
-						"trials": 1204
+						"rate": 0.5182534001431639,
+						"successes": 724,
+						"summary": "724/1397 = 51.8% (95% CI 49.2%-54.4%)",
+						"trials": 1397
 					}
 				},
 				"reachableFromNodes": {
-					"line": "1185/1204 = 98.4% (95% CI 97.5%-99.0%) | n=1204 | Wilson score interval at 95%",
+					"line": "1371/1397 = 98.1% (95% CI 97.3%-98.7%) | n=1397 | Wilson score interval at 95%",
 					"result": {
 						"confidence": 0.95,
-						"high": 0.9898743246707877,
-						"low": 0.9754841596558503,
+						"high": 0.9872678828866894,
+						"low": 0.972869320024444,
 						"ok": true,
 						"provenance": {
 							"caveats": [],
 							"corrections": [],
 							"inputs": {
 								"confidence": 0.95,
-								"successes": 1185,
-								"trials": 1204,
+								"successes": 1371,
+								"trials": 1397,
 								"z": 1.959963986120195
 							},
 							"method": "Wilson score interval at 95%",
-							"n": 1204
+							"n": 1397
 						},
-						"rate": 0.9842192691029901,
-						"successes": 1185,
-						"summary": "1185/1204 = 98.4% (95% CI 97.5%-99.0%)",
-						"trials": 1204
+						"rate": 0.9813886900501074,
+						"successes": 1371,
+						"summary": "1371/1397 = 98.1% (95% CI 97.3%-98.7%)",
+						"trials": 1397
 					}
 				}
 			},
-			"verdict": "b-tree-first: NOT FALSIFIED — 0/1204 = 0.0% of endorsed role colours are unreachable from the retained-node representatives while remaining reachable from the control at the same area floor; the pre-registered line is >25%. Coverage: 86.2% of the 1,397 pre-registered slots. Report line, not a gate — the reviewer judges."
+			"verdict": "b-tree-first: NOT FALSIFIED — 0/1397 = 0.0% of endorsed role colours are unreachable from the retained-node representatives while remaining reachable from the control at the same area floor; the pre-registered line is >25%. Coverage: 100.0% of the 1,397 pre-registered slots. Report line, not a gate — the reviewer judges."
 		}
 	],
 	"areaFloor": {
@@ -2566,13 +2566,413 @@
 			"pipeline": "b-tree-first",
 			"rootUsed": "explicit",
 			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"colourSlots": 8,
+			"controlColors": 69,
+			"coveredPixelFraction": 0.10801,
+			"distinctTriples": 326826,
+			"endorsementEntries": 2,
+			"imagePath": "images/artofficial.jpg",
+			"minPixels": 500,
+			"nodes": 2499,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1000000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "26b991b5d5b9c2a1a390bc5ec398a9b24231da0ce78e927e663aefd9ac1f5d9d",
+			"colourSlots": 4,
+			"controlColors": 65,
+			"coveredPixelFraction": 0.089579,
+			"distinctTriples": 307596,
+			"endorsementEntries": 1,
+			"imagePath": "images/birdsofprey.jpg",
+			"minPixels": 500,
+			"nodes": 3305,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1000000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"colourSlots": 12,
+			"controlColors": 59,
+			"coveredPixelFraction": 0.8705725516419548,
+			"distinctTriples": 9274,
+			"endorsementEntries": 3,
+			"imagePath": "images/disney.avif",
+			"minPixels": 117,
+			"nodes": 130,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 233289
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"colourSlots": 8,
+			"controlColors": 190,
+			"coveredPixelFraction": 0.1498095703125,
+			"distinctTriples": 78727,
+			"endorsementEntries": 2,
+			"imagePath": "images/doja.jpg",
+			"minPixels": 205,
+			"nodes": 583,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "cbff25964afd3e74e91506e47beeb855f41c602ac10556935eb3a95ec814954f",
+			"colourSlots": 4,
+			"controlColors": 198,
+			"coveredPixelFraction": 0.264748,
+			"distinctTriples": 67017,
+			"endorsementEntries": 1,
+			"imagePath": "images/elephunk.jpg",
+			"minPixels": 125,
+			"nodes": 1299,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 250000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "634d27eb2a703963e7da87b1b6ebfb2a68a7b23f2a8c7445fe8c88b5daec774e",
+			"colourSlots": 4,
+			"controlColors": 40,
+			"coveredPixelFraction": 0.87778564453125,
+			"distinctTriples": 10012,
+			"endorsementEntries": 1,
+			"imagePath": "images/franz.jpg",
+			"minPixels": 205,
+			"nodes": 348,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "082b0cbb95852a1d871360e0b3672d5acde9be62765a100c751f9482101f5853",
+			"colourSlots": 4,
+			"controlColors": 97,
+			"coveredPixelFraction": 0.8165380859375,
+			"distinctTriples": 15445,
+			"endorsementEntries": 1,
+			"imagePath": "images/greenday.jpg",
+			"minPixels": 205,
+			"nodes": 425,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"colourSlots": 8,
+			"controlColors": 325,
+			"coveredPixelFraction": 0.4145097222222222,
+			"distinctTriples": 62182,
+			"endorsementEntries": 2,
+			"imagePath": "images/havana.jpg",
+			"minPixels": 720,
+			"nodes": 797,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1440000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "3b32f2f95f2ce01af5ecd0ca8383b2b292ba160a874aac5f8480ae6e26634acb",
+			"colourSlots": 4,
+			"controlColors": 288,
+			"coveredPixelFraction": 0.620299,
+			"distinctTriples": 58448,
+			"endorsementEntries": 1,
+			"imagePath": "images/horsley.jpg",
+			"minPixels": 500,
+			"nodes": 990,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1000000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"colourSlots": 12,
+			"controlColors": 186,
+			"coveredPixelFraction": 0.17232421875,
+			"distinctTriples": 108222,
+			"endorsementEntries": 3,
+			"imagePath": "images/infected.jpg",
+			"minPixels": 205,
+			"nodes": 1426,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"colourSlots": 8,
+			"controlColors": 66,
+			"coveredPixelFraction": 0.596404081632653,
+			"distinctTriples": 54237,
+			"endorsementEntries": 2,
+			"imagePath": "images/johns.jpg",
+			"minPixels": 245,
+			"nodes": 1025,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 490000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "057be6b5a93708db128db9752b66b3d7631fec5d5611f3c5e318a03f6ee0c0d2",
+			"colourSlots": 4,
+			"controlColors": 0,
+			"coveredPixelFraction": 0,
+			"distinctTriples": 105043,
+			"endorsementEntries": 1,
+			"imagePath": "images/knuckles.jpg",
+			"minPixels": 62,
+			"nodes": 2153,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 122500
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "3afaf90cd911c134fe26708b3da3fdad181eb38cd8455a8a4538de88a4894091",
+			"colourSlots": 4,
+			"controlColors": 115,
+			"coveredPixelFraction": 0.28642578125,
+			"distinctTriples": 80673,
+			"endorsementEntries": 1,
+			"imagePath": "images/krafty.jpg",
+			"minPixels": 205,
+			"nodes": 1184,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"colourSlots": 20,
+			"controlColors": 7,
+			"coveredPixelFraction": 0.005148,
+			"distinctTriples": 68963,
+			"endorsementEntries": 5,
+			"imagePath": "images/loups.jpg",
+			"minPixels": 125,
+			"nodes": 199,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 250000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "26ab93c9c2e806f79e9930f060d39597b1f9ef9811aa19e7ee048903d7e7cb7f",
+			"colourSlots": 4,
+			"controlColors": 122,
+			"coveredPixelFraction": 0.73420166015625,
+			"distinctTriples": 12508,
+			"endorsementEntries": 1,
+			"imagePath": "images/meteora.jpg",
+			"minPixels": 205,
+			"nodes": 411,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"colourSlots": 12,
+			"controlColors": 126,
+			"coveredPixelFraction": 0.49433837890625,
+			"distinctTriples": 48929,
+			"endorsementEntries": 3,
+			"imagePath": "images/muse.jpg",
+			"minPixels": 205,
+			"nodes": 877,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"colourSlots": 12,
+			"controlColors": 13,
+			"coveredPixelFraction": 0.6054451388888888,
+			"distinctTriples": 298548,
+			"endorsementEntries": 3,
+			"imagePath": "images/nobs.jpg",
+			"minPixels": 720,
+			"nodes": 3700,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1440000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"colourSlots": 8,
+			"controlColors": 272,
+			"coveredPixelFraction": 0.40050408163265305,
+			"distinctTriples": 31626,
+			"endorsementEntries": 2,
+			"imagePath": "images/once.jpg",
+			"minPixels": 490,
+			"nodes": 382,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 980000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"colourSlots": 8,
+			"controlColors": 218,
+			"coveredPixelFraction": 0.5082006920415225,
+			"distinctTriples": 29398,
+			"endorsementEntries": 2,
+			"imagePath": "images/orelsan.jpg",
+			"minPixels": 58,
+			"nodes": 961,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 115600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"colourSlots": 17,
+			"controlColors": 195,
+			"coveredPixelFraction": 0.35378520408163266,
+			"distinctTriples": 82643,
+			"endorsementEntries": 5,
+			"imagePath": "images/placebo.jpg",
+			"minPixels": 980,
+			"nodes": 899,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1960000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"colourSlots": 8,
+			"controlColors": 107,
+			"coveredPixelFraction": 0.2739519015659955,
+			"distinctTriples": 191612,
+			"endorsementEntries": 2,
+			"imagePath": "images/skap.jpg",
+			"minPixels": 447,
+			"nodes": 2151,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 894000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "e44c8ebb6e50520d38ec0c62c5333708150c2116ddcd9d97aaa083dbcd864c3e",
+			"colourSlots": 4,
+			"controlColors": 198,
+			"coveredPixelFraction": 0.3214590277777778,
+			"distinctTriples": 66167,
+			"endorsementEntries": 1,
+			"imagePath": "images/slim.jpg",
+			"minPixels": 720,
+			"nodes": 1340,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1440000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "8faff414922e52af414bbcf979694481597ebb67cf39dbbc22432172b3015899",
+			"colourSlots": 4,
+			"controlColors": 27,
+			"coveredPixelFraction": 0.976044,
+			"distinctTriples": 819,
+			"endorsementEntries": 1,
+			"imagePath": "images/slipknot.jpg",
+			"minPixels": 125,
+			"nodes": 86,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 250000
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "b62f5cdd35099615d788a6548f62aa8edb0aea93661d336cb856f6c30ee9c9da",
+			"colourSlots": 4,
+			"controlColors": 75,
+			"coveredPixelFraction": 0.1268798828125,
+			"distinctTriples": 55721,
+			"endorsementEntries": 1,
+			"imagePath": "images/toxicity.jpg",
+			"minPixels": 205,
+			"nodes": 940,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 409600
+		},
+		{
+			"areaFloor": 0.0005,
+			"areaFloorSource": "cli",
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"colourSlots": 8,
+			"controlColors": 75,
+			"coveredPixelFraction": 0.543197,
+			"distinctTriples": 63886,
+			"endorsementEntries": 2,
+			"imagePath": "images/vvbrown.jpg",
+			"minPixels": 500,
+			"nodes": 498,
+			"pipeline": "b-tree-first",
+			"rootUsed": "explicit",
+			"totalPixels": 1000000
 		}
 	],
 	"input": {
 		"dumpFiles": [
 			"research/v3/prototypes/b-tree-first/measurements/endorsed-173.nodes.jsonl"
 		],
-		"dumpLines": 148,
+		"dumpLines": 173,
 		"limit": null,
 		"parseErrors": [],
 		"skippedByLimit": 0
@@ -27868,6 +28268,4059 @@
 			"pipeline": "b-tree-first",
 			"role": "accent",
 			"target": "#572816"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 0.2534658309421598,
+				"emptySet": false,
+				"nearest": "#32315d",
+				"within": true
+			},
+			"entryId": "30336d03675d6bbd",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.3336849239404563,
+				"emptySet": false,
+				"nearest": "#312f5e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#31305c"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 0.7385794173111968,
+				"emptySet": false,
+				"nearest": "#030128",
+				"within": true
+			},
+			"entryId": "30336d03675d6bbd",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.9019488474198603,
+				"emptySet": false,
+				"nearest": "#080427",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#040325"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 10.085318091506245,
+				"emptySet": false,
+				"nearest": "#fde700",
+				"within": false
+			},
+			"entryId": "30336d03675d6bbd",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.5470205995991401,
+				"emptySet": false,
+				"nearest": "#b7c0c9",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#bdc1ca"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 0.7785363229232576,
+				"emptySet": false,
+				"nearest": "#fde700",
+				"within": true
+			},
+			"entryId": "30336d03675d6bbd",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.5389432953330934,
+				"emptySet": false,
+				"nearest": "#f5dd07",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#f5e20c"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 0.2534658309421598,
+				"emptySet": false,
+				"nearest": "#32315d",
+				"within": true
+			},
+			"entryId": "e588cd255e10e047",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.3336849239404563,
+				"emptySet": false,
+				"nearest": "#312f5e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#31305c"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 0.7385794173111968,
+				"emptySet": false,
+				"nearest": "#030128",
+				"within": true
+			},
+			"entryId": "e588cd255e10e047",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.9019488474198603,
+				"emptySet": false,
+				"nearest": "#080427",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#040325"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 10.085318091506245,
+				"emptySet": false,
+				"nearest": "#fde700",
+				"within": false
+			},
+			"entryId": "e588cd255e10e047",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.5470205995991401,
+				"emptySet": false,
+				"nearest": "#b7c0c9",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#bdc1ca"
+		},
+		{
+			"artworkSha256": "c5b20159f95c11e27525fc9fb7801045e60e5c7d44b8bb69c94e5e120bffafda",
+			"control": {
+				"barRatio": 4.2364846246529195,
+				"emptySet": false,
+				"nearest": "#ffe900",
+				"within": false
+			},
+			"entryId": "e588cd255e10e047",
+			"falsifies": false,
+			"imagePath": "images/artofficial.jpg",
+			"node": {
+				"barRatio": 0.6431981239956873,
+				"emptySet": false,
+				"nearest": "#fbf1ac",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fded9f"
+		},
+		{
+			"artworkSha256": "26b991b5d5b9c2a1a390bc5ec398a9b24231da0ce78e927e663aefd9ac1f5d9d",
+			"control": {
+				"barRatio": 0.7264796211585036,
+				"emptySet": false,
+				"nearest": "#101573",
+				"within": true
+			},
+			"entryId": "e7c4a10ab0187eb3",
+			"falsifies": false,
+			"imagePath": "images/birdsofprey.jpg",
+			"node": {
+				"barRatio": 0.7538288200769178,
+				"emptySet": false,
+				"nearest": "#171d71",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#141975"
+		},
+		{
+			"artworkSha256": "26b991b5d5b9c2a1a390bc5ec398a9b24231da0ce78e927e663aefd9ac1f5d9d",
+			"control": {
+				"barRatio": 0.3125798333962534,
+				"emptySet": false,
+				"nearest": "#47a529",
+				"within": true
+			},
+			"entryId": "e7c4a10ab0187eb3",
+			"falsifies": false,
+			"imagePath": "images/birdsofprey.jpg",
+			"node": {
+				"barRatio": 0.2484832369422477,
+				"emptySet": false,
+				"nearest": "#3fa528",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#3fa72a"
+		},
+		{
+			"artworkSha256": "26b991b5d5b9c2a1a390bc5ec398a9b24231da0ce78e927e663aefd9ac1f5d9d",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#030102",
+				"within": true
+			},
+			"entryId": "e7c4a10ab0187eb3",
+			"falsifies": false,
+			"imagePath": "images/birdsofprey.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#030102",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#030102"
+		},
+		{
+			"artworkSha256": "26b991b5d5b9c2a1a390bc5ec398a9b24231da0ce78e927e663aefd9ac1f5d9d",
+			"control": {
+				"barRatio": 5.77837557982228,
+				"emptySet": false,
+				"nearest": "#ed1c1f",
+				"within": false
+			},
+			"entryId": "e7c4a10ab0187eb3",
+			"falsifies": false,
+			"imagePath": "images/birdsofprey.jpg",
+			"node": {
+				"barRatio": 0.9326713105998903,
+				"emptySet": false,
+				"nearest": "#d5337c",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#d02981"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#74c044",
+				"within": true
+			},
+			"entryId": "0e3fc8a23ce052df",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#74c044",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#74c044"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c72690",
+				"within": true
+			},
+			"entryId": "0e3fc8a23ce052df",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c72690",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#c72690"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfdfc",
+				"within": true
+			},
+			"entryId": "0e3fc8a23ce052df",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfdfc",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfdfc"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#2199d6",
+				"within": true
+			},
+			"entryId": "0e3fc8a23ce052df",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#2199d6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#2199d6"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#74c044",
+				"within": true
+			},
+			"entryId": "24848fdf9233a94a",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#74c044",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#74c044"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f68121",
+				"within": true
+			},
+			"entryId": "24848fdf9233a94a",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f68121",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#f68121"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfdfc",
+				"within": true
+			},
+			"entryId": "24848fdf9233a94a",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfdfc",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfdfc"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c72690",
+				"within": true
+			},
+			"entryId": "24848fdf9233a94a",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c72690",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#c72690"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#74c044",
+				"within": true
+			},
+			"entryId": "3a5afc1335dbc396",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#74c044",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#74c044"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#2199d6",
+				"within": true
+			},
+			"entryId": "3a5afc1335dbc396",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#2199d6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#2199d6"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfdfc",
+				"within": true
+			},
+			"entryId": "3a5afc1335dbc396",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfdfc",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfdfc"
+		},
+		{
+			"artworkSha256": "8aeb184764d9bdb5d8273bba8bffb4a1da2eaf44606330fa1f847a71fb01563b",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c72690",
+				"within": true
+			},
+			"entryId": "3a5afc1335dbc396",
+			"falsifies": false,
+			"imagePath": "images/disney.avif",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c72690",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#c72690"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 0.1274648173245484,
+				"emptySet": false,
+				"nearest": "#fd75b3",
+				"within": true
+			},
+			"entryId": "a041a5a5ddee353b",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.24796702822432132,
+				"emptySet": false,
+				"nearest": "#fe73b7",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#fd75b5"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 0.1420977376364706,
+				"emptySet": false,
+				"nearest": "#fe3b87",
+				"within": true
+			},
+			"entryId": "a041a5a5ddee353b",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.23302855115398446,
+				"emptySet": false,
+				"nearest": "#fe3885",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#fd3d86"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 9.09712464363922,
+				"emptySet": false,
+				"nearest": "#ff9dcc",
+				"within": false
+			},
+			"entryId": "a041a5a5ddee353b",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.9137207226610556,
+				"emptySet": false,
+				"nearest": "#fefcfd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fff6fc"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 1.0816744828245108,
+				"emptySet": false,
+				"nearest": "#ff9dcc",
+				"within": false
+			},
+			"entryId": "a041a5a5ddee353b",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.4932856035409488,
+				"emptySet": false,
+				"nearest": "#f6a8d0",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fda8cf"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 0.1274648173245484,
+				"emptySet": false,
+				"nearest": "#fd75b3",
+				"within": true
+			},
+			"entryId": "fde7181e63d73e05",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.24796702822432132,
+				"emptySet": false,
+				"nearest": "#fe73b7",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#fd75b5"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 0.1420977376364706,
+				"emptySet": false,
+				"nearest": "#fe3b87",
+				"within": true
+			},
+			"entryId": "fde7181e63d73e05",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.23302855115398446,
+				"emptySet": false,
+				"nearest": "#fe3885",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#fd3d86"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 9.09712464363922,
+				"emptySet": false,
+				"nearest": "#ff9dcc",
+				"within": false
+			},
+			"entryId": "fde7181e63d73e05",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.9137207226610556,
+				"emptySet": false,
+				"nearest": "#fefcfd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fff6fc"
+		},
+		{
+			"artworkSha256": "6db5579b6d143c716ac1658937fe60587a47812251c13524fb8cd580512e54ef",
+			"control": {
+				"barRatio": 1.0816744828245108,
+				"emptySet": false,
+				"nearest": "#ff9dcc",
+				"within": false
+			},
+			"entryId": "fde7181e63d73e05",
+			"falsifies": false,
+			"imagePath": "images/doja.jpg",
+			"node": {
+				"barRatio": 0.4932856035409488,
+				"emptySet": false,
+				"nearest": "#f6a8d0",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fda8cf"
+		},
+		{
+			"artworkSha256": "cbff25964afd3e74e91506e47beeb855f41c602ac10556935eb3a95ec814954f",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#55919b",
+				"within": true
+			},
+			"entryId": "4fa4cbf550bfba0b",
+			"falsifies": false,
+			"imagePath": "images/elephunk.jpg",
+			"node": {
+				"barRatio": 0.06782561828636191,
+				"emptySet": false,
+				"nearest": "#55919c",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#55919b"
+		},
+		{
+			"artworkSha256": "cbff25964afd3e74e91506e47beeb855f41c602ac10556935eb3a95ec814954f",
+			"control": {
+				"barRatio": 0.25961288367772917,
+				"emptySet": false,
+				"nearest": "#002834",
+				"within": true
+			},
+			"entryId": "4fa4cbf550bfba0b",
+			"falsifies": false,
+			"imagePath": "images/elephunk.jpg",
+			"node": {
+				"barRatio": 0.5134020249032452,
+				"emptySet": false,
+				"nearest": "#012734",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#022833"
+		},
+		{
+			"artworkSha256": "cbff25964afd3e74e91506e47beeb855f41c602ac10556935eb3a95ec814954f",
+			"control": {
+				"barRatio": 0.14803880720229784,
+				"emptySet": false,
+				"nearest": "#fefdcf",
+				"within": true
+			},
+			"entryId": "4fa4cbf550bfba0b",
+			"falsifies": false,
+			"imagePath": "images/elephunk.jpg",
+			"node": {
+				"barRatio": 0.14803880720229784,
+				"emptySet": false,
+				"nearest": "#fefdcf",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fcfdd1"
+		},
+		{
+			"artworkSha256": "cbff25964afd3e74e91506e47beeb855f41c602ac10556935eb3a95ec814954f",
+			"control": {
+				"barRatio": 0.18264438847871717,
+				"emptySet": false,
+				"nearest": "#a3c7c7",
+				"within": true
+			},
+			"entryId": "4fa4cbf550bfba0b",
+			"falsifies": false,
+			"imagePath": "images/elephunk.jpg",
+			"node": {
+				"barRatio": 0.2875140935451508,
+				"emptySet": false,
+				"nearest": "#a4c6c5",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#a5c7c8"
+		},
+		{
+			"artworkSha256": "634d27eb2a703963e7da87b1b6ebfb2a68a7b23f2a8c7445fe8c88b5daec774e",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#020612",
+				"within": true
+			},
+			"entryId": "2c2861c94663ca9b",
+			"falsifies": false,
+			"imagePath": "images/franz.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#020612",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#020612"
+		},
+		{
+			"artworkSha256": "634d27eb2a703963e7da87b1b6ebfb2a68a7b23f2a8c7445fe8c88b5daec774e",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#020612",
+				"within": true
+			},
+			"entryId": "2c2861c94663ca9b",
+			"falsifies": false,
+			"imagePath": "images/franz.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#020612",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#020612"
+		},
+		{
+			"artworkSha256": "634d27eb2a703963e7da87b1b6ebfb2a68a7b23f2a8c7445fe8c88b5daec774e",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f9ebc4",
+				"within": true
+			},
+			"entryId": "2c2861c94663ca9b",
+			"falsifies": false,
+			"imagePath": "images/franz.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f9ebc4",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#f9ebc4"
+		},
+		{
+			"artworkSha256": "634d27eb2a703963e7da87b1b6ebfb2a68a7b23f2a8c7445fe8c88b5daec774e",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#da9925",
+				"within": true
+			},
+			"entryId": "2c2861c94663ca9b",
+			"falsifies": false,
+			"imagePath": "images/franz.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#da9925",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#da9925"
+		},
+		{
+			"artworkSha256": "082b0cbb95852a1d871360e0b3672d5acde9be62765a100c751f9482101f5853",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000211",
+				"within": true
+			},
+			"entryId": "a953f33e7fdf28e0",
+			"falsifies": false,
+			"imagePath": "images/greenday.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000211",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#000211"
+		},
+		{
+			"artworkSha256": "082b0cbb95852a1d871360e0b3672d5acde9be62765a100c751f9482101f5853",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000211",
+				"within": true
+			},
+			"entryId": "a953f33e7fdf28e0",
+			"falsifies": false,
+			"imagePath": "images/greenday.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000211",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#000211"
+		},
+		{
+			"artworkSha256": "082b0cbb95852a1d871360e0b3672d5acde9be62765a100c751f9482101f5853",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fefefe",
+				"within": true
+			},
+			"entryId": "a953f33e7fdf28e0",
+			"falsifies": false,
+			"imagePath": "images/greenday.jpg",
+			"node": {
+				"barRatio": 0.18284009334872958,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fefefe"
+		},
+		{
+			"artworkSha256": "082b0cbb95852a1d871360e0b3672d5acde9be62765a100c751f9482101f5853",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c13131",
+				"within": true
+			},
+			"entryId": "a953f33e7fdf28e0",
+			"falsifies": false,
+			"imagePath": "images/greenday.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#c13131",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#c13131"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#375c77",
+				"within": true
+			},
+			"entryId": "41645870f566defc",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.4691467048973513,
+				"emptySet": false,
+				"nearest": "#395e79",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#375c77"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0.7629555189421199,
+				"emptySet": false,
+				"nearest": "#283a4e",
+				"within": true
+			},
+			"entryId": "41645870f566defc",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.7243850049471563,
+				"emptySet": false,
+				"nearest": "#293950",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#243a51"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0.06419334903166206,
+				"emptySet": false,
+				"nearest": "#efd076",
+				"within": true
+			},
+			"entryId": "41645870f566defc",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.2115761712889003,
+				"emptySet": false,
+				"nearest": "#eece74",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#eed076"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0.10520181344703373,
+				"emptySet": false,
+				"nearest": "#ef645f",
+				"within": true
+			},
+			"entryId": "41645870f566defc",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.1324138701554145,
+				"emptySet": false,
+				"nearest": "#ef6460",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#ee655f"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#375c77",
+				"within": true
+			},
+			"entryId": "ff52d965cf3ceb3f",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.4691467048973513,
+				"emptySet": false,
+				"nearest": "#395e79",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#375c77"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0.7629555189421199,
+				"emptySet": false,
+				"nearest": "#283a4e",
+				"within": true
+			},
+			"entryId": "ff52d965cf3ceb3f",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.7243850049471563,
+				"emptySet": false,
+				"nearest": "#293950",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#243a51"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f1e9bb",
+				"within": true
+			},
+			"entryId": "ff52d965cf3ceb3f",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.11370284807153162,
+				"emptySet": false,
+				"nearest": "#f1e8bb",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#f1e9bb"
+		},
+		{
+			"artworkSha256": "1bb7af568a67cafdffddc9bf817a72ffb1e5dad739e23845d5c20c55c2acfdf8",
+			"control": {
+				"barRatio": 0.06419334903166206,
+				"emptySet": false,
+				"nearest": "#efd076",
+				"within": true
+			},
+			"entryId": "ff52d965cf3ceb3f",
+			"falsifies": false,
+			"imagePath": "images/havana.jpg",
+			"node": {
+				"barRatio": 0.2115761712889003,
+				"emptySet": false,
+				"nearest": "#eece74",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#eed076"
+		},
+		{
+			"artworkSha256": "3b32f2f95f2ce01af5ecd0ca8383b2b292ba160a874aac5f8480ae6e26634acb",
+			"control": {
+				"barRatio": 0.534490851363598,
+				"emptySet": false,
+				"nearest": "#b7713e",
+				"within": true
+			},
+			"entryId": "384b881c94850d47",
+			"falsifies": false,
+			"imagePath": "images/horsley.jpg",
+			"node": {
+				"barRatio": 0.9206733353340049,
+				"emptySet": false,
+				"nearest": "#b36d3c",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#bd7042"
+		},
+		{
+			"artworkSha256": "3b32f2f95f2ce01af5ecd0ca8383b2b292ba160a874aac5f8480ae6e26634acb",
+			"control": {
+				"barRatio": 0.06820370262408677,
+				"emptySet": false,
+				"nearest": "#d6a942",
+				"within": true
+			},
+			"entryId": "384b881c94850d47",
+			"falsifies": false,
+			"imagePath": "images/horsley.jpg",
+			"node": {
+				"barRatio": 0.540347677133155,
+				"emptySet": false,
+				"nearest": "#daad46",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#d6a944"
+		},
+		{
+			"artworkSha256": "3b32f2f95f2ce01af5ecd0ca8383b2b292ba160a874aac5f8480ae6e26634acb",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#0f0f0f",
+				"within": true
+			},
+			"entryId": "384b881c94850d47",
+			"falsifies": false,
+			"imagePath": "images/horsley.jpg",
+			"node": {
+				"barRatio": 0.4963716407839584,
+				"emptySet": false,
+				"nearest": "#101010",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#0f0f0f"
+		},
+		{
+			"artworkSha256": "3b32f2f95f2ce01af5ecd0ca8383b2b292ba160a874aac5f8480ae6e26634acb",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f2eec1",
+				"within": true
+			},
+			"entryId": "384b881c94850d47",
+			"falsifies": false,
+			"imagePath": "images/horsley.jpg",
+			"node": {
+				"barRatio": 0.1314723003592792,
+				"emptySet": false,
+				"nearest": "#f1edc0",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#f2eec1"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 0.20238492084043944,
+				"emptySet": false,
+				"nearest": "#2f398e",
+				"within": true
+			},
+			"entryId": "50f832655fd5b6fb",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.6764101656783832,
+				"emptySet": false,
+				"nearest": "#2f3887",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#30388d"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 0.29411548945442734,
+				"emptySet": false,
+				"nearest": "#26194e",
+				"within": true
+			},
+			"entryId": "50f832655fd5b6fb",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.6263733262874582,
+				"emptySet": false,
+				"nearest": "#1f1b4e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#241a4e"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 15.837708007891598,
+				"emptySet": false,
+				"nearest": "#2f398e",
+				"within": false
+			},
+			"entryId": "50f832655fd5b6fb",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.20113267409834162,
+				"emptySet": false,
+				"nearest": "#4eb8f6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#49b7f6"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 15.200930570447236,
+				"emptySet": false,
+				"nearest": "#353470",
+				"within": false
+			},
+			"entryId": "50f832655fd5b6fb",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.643836620563759,
+				"emptySet": false,
+				"nearest": "#e44645",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#e24852"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 0.29411548945442734,
+				"emptySet": false,
+				"nearest": "#26194e",
+				"within": true
+			},
+			"entryId": "b3301d99f087600f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.6263733262874582,
+				"emptySet": false,
+				"nearest": "#1f1b4e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#241a4e"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 2.2754169705243306,
+				"emptySet": false,
+				"nearest": "#2f398e",
+				"within": false
+			},
+			"entryId": "b3301d99f087600f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.37267788304215577,
+				"emptySet": false,
+				"nearest": "#2b42a0",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#2b439d"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 15.837708007891598,
+				"emptySet": false,
+				"nearest": "#2f398e",
+				"within": false
+			},
+			"entryId": "b3301d99f087600f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.20113267409834162,
+				"emptySet": false,
+				"nearest": "#4eb8f6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#49b7f6"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 15.200930570447236,
+				"emptySet": false,
+				"nearest": "#353470",
+				"within": false
+			},
+			"entryId": "b3301d99f087600f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.643836620563759,
+				"emptySet": false,
+				"nearest": "#e44645",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#e24852"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 0.20238492084043944,
+				"emptySet": false,
+				"nearest": "#2f398e",
+				"within": true
+			},
+			"entryId": "c1a2d4ac3a6bba4f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.6764101656783832,
+				"emptySet": false,
+				"nearest": "#2f3887",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#30388d"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 0.5758726016096019,
+				"emptySet": false,
+				"nearest": "#332759",
+				"within": true
+			},
+			"entryId": "c1a2d4ac3a6bba4f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.6274314168424835,
+				"emptySet": false,
+				"nearest": "#322658",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#2f2959"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 15.837708007891598,
+				"emptySet": false,
+				"nearest": "#2f398e",
+				"within": false
+			},
+			"entryId": "c1a2d4ac3a6bba4f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.20113267409834162,
+				"emptySet": false,
+				"nearest": "#4eb8f6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#49b7f6"
+		},
+		{
+			"artworkSha256": "32adb11856d3156c80defdaa3af4107fcc7cccb713d69d97f00bba1fc932bf44",
+			"control": {
+				"barRatio": 15.200930570447236,
+				"emptySet": false,
+				"nearest": "#353470",
+				"within": false
+			},
+			"entryId": "c1a2d4ac3a6bba4f",
+			"falsifies": false,
+			"imagePath": "images/infected.jpg",
+			"node": {
+				"barRatio": 0.643836620563759,
+				"emptySet": false,
+				"nearest": "#e44645",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#e24852"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#0d181c",
+				"within": true
+			},
+			"entryId": "96841f1c143dfe2a",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#0d181c",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#0d181c"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#315a92",
+				"within": true
+			},
+			"entryId": "96841f1c143dfe2a",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0.22884676007736574,
+				"emptySet": false,
+				"nearest": "#325b93",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#315a92"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0.9456102024886605,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"entryId": "96841f1c143dfe2a",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0.9240719156516815,
+				"emptySet": false,
+				"nearest": "#f1fcf6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#f7f8fa"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ff5a62",
+				"within": true
+			},
+			"entryId": "96841f1c143dfe2a",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ff5a62",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#ff5a62"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#0d181c",
+				"within": true
+			},
+			"entryId": "da9a645e05339c28",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#0d181c",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#0d181c"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#335c94",
+				"within": true
+			},
+			"entryId": "da9a645e05339c28",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0.22862421578208617,
+				"emptySet": false,
+				"nearest": "#325b93",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#335c94"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0.9456102024886605,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"entryId": "da9a645e05339c28",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0.9240719156516815,
+				"emptySet": false,
+				"nearest": "#f1fcf6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#f7f8fa"
+		},
+		{
+			"artworkSha256": "3c519a67314f999a0e52b005eef4b146a9e43ab70819ce00f6e197c62f01dac1",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ff5a62",
+				"within": true
+			},
+			"entryId": "da9a645e05339c28",
+			"falsifies": false,
+			"imagePath": "images/johns.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ff5a62",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#ff5a62"
+		},
+		{
+			"artworkSha256": "057be6b5a93708db128db9752b66b3d7631fec5d5611f3c5e318a03f6ee0c0d2",
+			"control": {
+				"barRatio": null,
+				"emptySet": true,
+				"nearest": null,
+				"within": false
+			},
+			"entryId": "6803c6dc44c787c9",
+			"falsifies": false,
+			"imagePath": "images/knuckles.jpg",
+			"node": {
+				"barRatio": 0.9001569415946651,
+				"emptySet": false,
+				"nearest": "#b5b1c2",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#beb2c6"
+		},
+		{
+			"artworkSha256": "057be6b5a93708db128db9752b66b3d7631fec5d5611f3c5e318a03f6ee0c0d2",
+			"control": {
+				"barRatio": null,
+				"emptySet": true,
+				"nearest": null,
+				"within": false
+			},
+			"entryId": "6803c6dc44c787c9",
+			"falsifies": false,
+			"imagePath": "images/knuckles.jpg",
+			"node": {
+				"barRatio": 0.34532801819305237,
+				"emptySet": false,
+				"nearest": "#767fa8",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#7b80a8"
+		},
+		{
+			"artworkSha256": "057be6b5a93708db128db9752b66b3d7631fec5d5611f3c5e318a03f6ee0c0d2",
+			"control": {
+				"barRatio": null,
+				"emptySet": true,
+				"nearest": null,
+				"within": false
+			},
+			"entryId": "6803c6dc44c787c9",
+			"falsifies": false,
+			"imagePath": "images/knuckles.jpg",
+			"node": {
+				"barRatio": 0.47675082486986575,
+				"emptySet": false,
+				"nearest": "#dbc9df",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#d8cbdd"
+		},
+		{
+			"artworkSha256": "057be6b5a93708db128db9752b66b3d7631fec5d5611f3c5e318a03f6ee0c0d2",
+			"control": {
+				"barRatio": null,
+				"emptySet": true,
+				"nearest": null,
+				"within": false
+			},
+			"entryId": "6803c6dc44c787c9",
+			"falsifies": false,
+			"imagePath": "images/knuckles.jpg",
+			"node": {
+				"barRatio": 1.0382747453932264,
+				"emptySet": false,
+				"nearest": "#54a3c2",
+				"within": false
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#60aac5"
+		},
+		{
+			"artworkSha256": "3afaf90cd911c134fe26708b3da3fdad181eb38cd8455a8a4538de88a4894091",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#050306",
+				"within": true
+			},
+			"entryId": "d7fd1e683b9e0aa7",
+			"falsifies": false,
+			"imagePath": "images/krafty.jpg",
+			"node": {
+				"barRatio": 0.9039694837628914,
+				"emptySet": false,
+				"nearest": "#040406",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#050306"
+		},
+		{
+			"artworkSha256": "3afaf90cd911c134fe26708b3da3fdad181eb38cd8455a8a4538de88a4894091",
+			"control": {
+				"barRatio": 0.21237305866043607,
+				"emptySet": false,
+				"nearest": "#680d39",
+				"within": true
+			},
+			"entryId": "d7fd1e683b9e0aa7",
+			"falsifies": false,
+			"imagePath": "images/krafty.jpg",
+			"node": {
+				"barRatio": 0.24397353086524567,
+				"emptySet": false,
+				"nearest": "#690c39",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#680b3a"
+		},
+		{
+			"artworkSha256": "3afaf90cd911c134fe26708b3da3fdad181eb38cd8455a8a4538de88a4894091",
+			"control": {
+				"barRatio": 14.327605721017473,
+				"emptySet": false,
+				"nearest": "#c01e74",
+				"within": false
+			},
+			"entryId": "d7fd1e683b9e0aa7",
+			"falsifies": false,
+			"imagePath": "images/krafty.jpg",
+			"node": {
+				"barRatio": 0.22201995438023256,
+				"emptySet": false,
+				"nearest": "#f9a01e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#f7a223"
+		},
+		{
+			"artworkSha256": "3afaf90cd911c134fe26708b3da3fdad181eb38cd8455a8a4538de88a4894091",
+			"control": {
+				"barRatio": 3.8621767979349246,
+				"emptySet": false,
+				"nearest": "#c01e74",
+				"within": false
+			},
+			"entryId": "d7fd1e683b9e0aa7",
+			"falsifies": false,
+			"imagePath": "images/krafty.jpg",
+			"node": {
+				"barRatio": 0.4570496102228318,
+				"emptySet": false,
+				"nearest": "#e60c87",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#eb0a8a"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 4.846369927907136,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": false
+			},
+			"entryId": "13d692cd730368d0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.8511085102812662,
+				"emptySet": false,
+				"nearest": "#fb730d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#fa7b34"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 1.7305934985130667,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "13d692cd730368d0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.7544245936533193,
+				"emptySet": false,
+				"nearest": "#ebdb7b",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#ebda8a"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 5.042007786517249,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "13d692cd730368d0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 1.22513276727409,
+				"emptySet": false,
+				"nearest": "#fae0e1",
+				"within": false
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fde5d9"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 6.095390114939109,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": false
+			},
+			"entryId": "13d692cd730368d0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.4522988454342451,
+				"emptySet": false,
+				"nearest": "#fd832e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fc8831"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 0.7646950926868307,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": true
+			},
+			"entryId": "274d09cfa9c412d7",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.419316376706963,
+				"emptySet": false,
+				"nearest": "#fd3f0d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#f84108"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 1.9285081138541753,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "274d09cfa9c412d7",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.6927588904300988,
+				"emptySet": false,
+				"nearest": "#ebdb7b",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#eede89"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 5.042007786517249,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "274d09cfa9c412d7",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 1.22513276727409,
+				"emptySet": false,
+				"nearest": "#fae0e1",
+				"within": false
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fde5d9"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 6.095390114939109,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": false
+			},
+			"entryId": "274d09cfa9c412d7",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.4522988454342451,
+				"emptySet": false,
+				"nearest": "#fd832e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fc8831"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 4.846369927907136,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": false
+			},
+			"entryId": "9e05a75cd6956ca0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.8511085102812662,
+				"emptySet": false,
+				"nearest": "#fb730d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#fa7b34"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 1.7305934985130667,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "9e05a75cd6956ca0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.7544245936533193,
+				"emptySet": false,
+				"nearest": "#ebdb7b",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#ebda8a"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 5.042007786517249,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "9e05a75cd6956ca0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 1.22513276727409,
+				"emptySet": false,
+				"nearest": "#fae0e1",
+				"within": false
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fde5d9"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 6.095390114939109,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": false
+			},
+			"entryId": "9e05a75cd6956ca0",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.4522988454342451,
+				"emptySet": false,
+				"nearest": "#fd832e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fc8831"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 4.846369927907136,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": false
+			},
+			"entryId": "a31da41f89f792ce",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.8511085102812662,
+				"emptySet": false,
+				"nearest": "#fb730d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#fa7b34"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 1.7305934985130667,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "a31da41f89f792ce",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.7544245936533193,
+				"emptySet": false,
+				"nearest": "#ebdb7b",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#ebda8a"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 5.042007786517249,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "a31da41f89f792ce",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 1.22513276727409,
+				"emptySet": false,
+				"nearest": "#fae0e1",
+				"within": false
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fde5d9"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 3.0094650077608516,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "a31da41f89f792ce",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.5792555614861429,
+				"emptySet": false,
+				"nearest": "#fcb654",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fab14a"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 4.846369927907136,
+				"emptySet": false,
+				"nearest": "#fe330b",
+				"within": false
+			},
+			"entryId": "b6b2d764b533e8a3",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.8511085102812662,
+				"emptySet": false,
+				"nearest": "#fb730d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#fa7b34"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 1.7305934985130667,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "b6b2d764b533e8a3",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.7544245936533193,
+				"emptySet": false,
+				"nearest": "#ebdb7b",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#ebda8a"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 5.042007786517249,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "b6b2d764b533e8a3",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 1.22513276727409,
+				"emptySet": false,
+				"nearest": "#fae0e1",
+				"within": false
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fde5d9"
+		},
+		{
+			"artworkSha256": "ac5784abcef2493024b69ce3d7295cd6c1d7e942386830c848e0b9243be629fa",
+			"control": {
+				"barRatio": 3.0094650077608516,
+				"emptySet": false,
+				"nearest": "#ffcd74",
+				"within": false
+			},
+			"entryId": "b6b2d764b533e8a3",
+			"falsifies": false,
+			"imagePath": "images/loups.jpg",
+			"node": {
+				"barRatio": 0.5792555614861429,
+				"emptySet": false,
+				"nearest": "#fcb654",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fab14a"
+		},
+		{
+			"artworkSha256": "26ab93c9c2e806f79e9930f060d39597b1f9ef9811aa19e7ee048903d7e7cb7f",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"entryId": "4a6994e9c4630fef",
+			"falsifies": false,
+			"imagePath": "images/meteora.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#000000"
+		},
+		{
+			"artworkSha256": "26ab93c9c2e806f79e9930f060d39597b1f9ef9811aa19e7ee048903d7e7cb7f",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"entryId": "4a6994e9c4630fef",
+			"falsifies": false,
+			"imagePath": "images/meteora.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#000000"
+		},
+		{
+			"artworkSha256": "26ab93c9c2e806f79e9930f060d39597b1f9ef9811aa19e7ee048903d7e7cb7f",
+			"control": {
+				"barRatio": 0.3666411390949409,
+				"emptySet": false,
+				"nearest": "#fcfcfc",
+				"within": true
+			},
+			"entryId": "4a6994e9c4630fef",
+			"falsifies": false,
+			"imagePath": "images/meteora.jpg",
+			"node": {
+				"barRatio": 0.5497548187781426,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fafafa"
+		},
+		{
+			"artworkSha256": "26ab93c9c2e806f79e9930f060d39597b1f9ef9811aa19e7ee048903d7e7cb7f",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#a59073",
+				"within": true
+			},
+			"entryId": "4a6994e9c4630fef",
+			"falsifies": false,
+			"imagePath": "images/meteora.jpg",
+			"node": {
+				"barRatio": 0.20137260828184284,
+				"emptySet": false,
+				"nearest": "#a69174",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#a59073"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"entryId": "07edbbb9479d0265",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#000000"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 0.5293021291149707,
+				"emptySet": false,
+				"nearest": "#0070af",
+				"within": true
+			},
+			"entryId": "07edbbb9479d0265",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.4354716767554429,
+				"emptySet": false,
+				"nearest": "#006fa6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#026faa"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 2.0421677331794696,
+				"emptySet": false,
+				"nearest": "#feffff",
+				"within": false
+			},
+			"entryId": "07edbbb9479d0265",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.18986811025946576,
+				"emptySet": false,
+				"nearest": "#ecf7fd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#edf6fb"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 2.62250182263383,
+				"emptySet": false,
+				"nearest": "#028fc7",
+				"within": false
+			},
+			"entryId": "07edbbb9479d0265",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.12186011305511381,
+				"emptySet": false,
+				"nearest": "#0aa5d5",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#10a4d4"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"entryId": "5721f4772a77a9f2",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#000000"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 0.5293021291149707,
+				"emptySet": false,
+				"nearest": "#0070af",
+				"within": true
+			},
+			"entryId": "5721f4772a77a9f2",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.4354716767554429,
+				"emptySet": false,
+				"nearest": "#006fa6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#026faa"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 2.0421677331794696,
+				"emptySet": false,
+				"nearest": "#feffff",
+				"within": false
+			},
+			"entryId": "5721f4772a77a9f2",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.18986811025946576,
+				"emptySet": false,
+				"nearest": "#ecf7fd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#edf6fb"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 8.67822018441511,
+				"emptySet": false,
+				"nearest": "#feffff",
+				"within": false
+			},
+			"entryId": "5721f4772a77a9f2",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.13357121576750744,
+				"emptySet": false,
+				"nearest": "#81d0ee",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#82d1ef"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"entryId": "8eb8704de97fed7c",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#000000"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 0.023779848338597497,
+				"emptySet": false,
+				"nearest": "#0081bb",
+				"within": true
+			},
+			"entryId": "8eb8704de97fed7c",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.16175209774478475,
+				"emptySet": false,
+				"nearest": "#0080bc",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#0381bb"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 2.0421677331794696,
+				"emptySet": false,
+				"nearest": "#feffff",
+				"within": false
+			},
+			"entryId": "8eb8704de97fed7c",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.18986811025946576,
+				"emptySet": false,
+				"nearest": "#ecf7fd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#edf6fb"
+		},
+		{
+			"artworkSha256": "c1ed7ef0e2d6254738ad265103e67ce018b01a68c06c2f24077df618fa3c0f35",
+			"control": {
+				"barRatio": 8.67822018441511,
+				"emptySet": false,
+				"nearest": "#feffff",
+				"within": false
+			},
+			"entryId": "8eb8704de97fed7c",
+			"falsifies": false,
+			"imagePath": "images/muse.jpg",
+			"node": {
+				"barRatio": 0.13357121576750744,
+				"emptySet": false,
+				"nearest": "#81d0ee",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#82d1ef"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f7ffff",
+				"within": true
+			},
+			"entryId": "1a1f30823d4e4c0c",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f7ffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#f7ffff"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 8.810195118165538,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "1a1f30823d4e4c0c",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.4421050880167491,
+				"emptySet": false,
+				"nearest": "#fbf208",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#f7f61f"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 33.81310525041976,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "1a1f30823d4e4c0c",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.5345116242644624,
+				"emptySet": false,
+				"nearest": "#a21b2a",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#a1162d"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 15.975391065521455,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "1a1f30823d4e4c0c",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.06802639866786121,
+				"emptySet": false,
+				"nearest": "#0495fc",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#0695fd"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f6ffff",
+				"within": true
+			},
+			"entryId": "9b1446a3ed59ea84",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.07856855948941181,
+				"emptySet": false,
+				"nearest": "#f7ffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#f6ffff"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f6ffff",
+				"within": true
+			},
+			"entryId": "9b1446a3ed59ea84",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.07856855948941181,
+				"emptySet": false,
+				"nearest": "#f7ffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#f6ffff"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 33.81310525041976,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "9b1446a3ed59ea84",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.5345116242644624,
+				"emptySet": false,
+				"nearest": "#a21b2a",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#a1162d"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 15.975391065521455,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "9b1446a3ed59ea84",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.06802639866786121,
+				"emptySet": false,
+				"nearest": "#0495fc",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#0695fd"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#f6ffff",
+				"within": true
+			},
+			"entryId": "b471059d406c9336",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.07856855948941181,
+				"emptySet": false,
+				"nearest": "#f7ffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#f6ffff"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 8.796631336725849,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "b471059d406c9336",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.6085176350458308,
+				"emptySet": false,
+				"nearest": "#f2fb18",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#f2f626"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 33.81310525041976,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "b471059d406c9336",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.5345116242644624,
+				"emptySet": false,
+				"nearest": "#a21b2a",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#a1162d"
+		},
+		{
+			"artworkSha256": "d0d5e570f961094da6d2a0744660bddd1811eb8116d176dcc0750c55651d723c",
+			"control": {
+				"barRatio": 15.975391065521455,
+				"emptySet": false,
+				"nearest": "#f1faf9",
+				"within": false
+			},
+			"entryId": "b471059d406c9336",
+			"falsifies": false,
+			"imagePath": "images/nobs.jpg",
+			"node": {
+				"barRatio": 0.06802639866786121,
+				"emptySet": false,
+				"nearest": "#0495fc",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#0695fd"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 0.19280644436795716,
+				"emptySet": false,
+				"nearest": "#817488",
+				"within": true
+			},
+			"entryId": "6b6cc194008d70fd",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.39072932318177633,
+				"emptySet": false,
+				"nearest": "#80748a",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#817486"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#dddde7",
+				"within": true
+			},
+			"entryId": "6b6cc194008d70fd",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.3780105022638312,
+				"emptySet": false,
+				"nearest": "#dbdbe7",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#dddde7"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 13.74019027062214,
+				"emptySet": false,
+				"nearest": "#796c80",
+				"within": false
+			},
+			"entryId": "6b6cc194008d70fd",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.4205139199363217,
+				"emptySet": false,
+				"nearest": "#3a2f3d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#3b303e"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 0.3487163333379622,
+				"emptySet": false,
+				"nearest": "#6c5f73",
+				"within": true
+			},
+			"entryId": "6b6cc194008d70fd",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.7277693424361481,
+				"emptySet": false,
+				"nearest": "#6b5d6e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#6c5f71"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 0.19280644436795716,
+				"emptySet": false,
+				"nearest": "#817488",
+				"within": true
+			},
+			"entryId": "b9985d18c36d1d76",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.39072932318177633,
+				"emptySet": false,
+				"nearest": "#80748a",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#817486"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#dddde7",
+				"within": true
+			},
+			"entryId": "b9985d18c36d1d76",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.3780105022638312,
+				"emptySet": false,
+				"nearest": "#dbdbe7",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#dddde7"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 13.74019027062214,
+				"emptySet": false,
+				"nearest": "#796c80",
+				"within": false
+			},
+			"entryId": "b9985d18c36d1d76",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.4205139199363217,
+				"emptySet": false,
+				"nearest": "#3a2f3d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#3b303e"
+		},
+		{
+			"artworkSha256": "26fb272d7128b9ed89ac19b8fc0c2810d10cae4ace1a06a37663b20b2bb61fc9",
+			"control": {
+				"barRatio": 0.3487163333379622,
+				"emptySet": false,
+				"nearest": "#6c5f73",
+				"within": true
+			},
+			"entryId": "b9985d18c36d1d76",
+			"falsifies": false,
+			"imagePath": "images/once.jpg",
+			"node": {
+				"barRatio": 0.7277693424361481,
+				"emptySet": false,
+				"nearest": "#6b5d6e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#6c5f71"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 0.14168073328280537,
+				"emptySet": false,
+				"nearest": "#162737",
+				"within": true
+			},
+			"entryId": "96d04825b0d3fcab",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.798154731894719,
+				"emptySet": false,
+				"nearest": "#182633",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#172737"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#0c1222",
+				"within": true
+			},
+			"entryId": "96d04825b0d3fcab",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.4745560997528022,
+				"emptySet": false,
+				"nearest": "#0d1323",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#0c1222"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 32.73447361147893,
+				"emptySet": false,
+				"nearest": "#324353",
+				"within": false
+			},
+			"entryId": "96d04825b0d3fcab",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.6984603694878845,
+				"emptySet": false,
+				"nearest": "#e9e2cf",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#e9dec8"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 14.243225398290434,
+				"emptySet": false,
+				"nearest": "#324353",
+				"within": false
+			},
+			"entryId": "96d04825b0d3fcab",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.37977254706549274,
+				"emptySet": false,
+				"nearest": "#6b5e56",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#6c5f57"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#293949",
+				"within": true
+			},
+			"entryId": "c3ce6af1485bd27b",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.3571528135196382,
+				"emptySet": false,
+				"nearest": "#293a4a",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#293949"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#0c1222",
+				"within": true
+			},
+			"entryId": "c3ce6af1485bd27b",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.4745560997528022,
+				"emptySet": false,
+				"nearest": "#0d1323",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#0c1222"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 32.73447361147893,
+				"emptySet": false,
+				"nearest": "#324353",
+				"within": false
+			},
+			"entryId": "c3ce6af1485bd27b",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.6984603694878845,
+				"emptySet": false,
+				"nearest": "#e9e2cf",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#e9dec8"
+		},
+		{
+			"artworkSha256": "2d2bb16bda633340d7b7ece3c98b04772d9f48d900d4535fd6ba448c7cdcd0f6",
+			"control": {
+				"barRatio": 14.243225398290434,
+				"emptySet": false,
+				"nearest": "#324353",
+				"within": false
+			},
+			"entryId": "c3ce6af1485bd27b",
+			"falsifies": false,
+			"imagePath": "images/orelsan.jpg",
+			"node": {
+				"barRatio": 0.37977254706549274,
+				"emptySet": false,
+				"nearest": "#6b5e56",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#6c5f57"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0.18911041901869002,
+				"emptySet": false,
+				"nearest": "#6b8b8a",
+				"within": true
+			},
+			"entryId": "88b6686c067aa8d8",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.6716403410915349,
+				"emptySet": false,
+				"nearest": "#6e8b91",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#6c8a8a"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#86a5aa",
+				"within": true
+			},
+			"entryId": "88b6686c067aa8d8",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.5843957979882207,
+				"emptySet": false,
+				"nearest": "#83a2a8",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#86a5aa"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 15.552746708907016,
+				"emptySet": false,
+				"nearest": "#90b2bc",
+				"within": false
+			},
+			"entryId": "88b6686c067aa8d8",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.18814762483015735,
+				"emptySet": false,
+				"nearest": "#fdfdfb",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfdfa"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 15.047502276807665,
+				"emptySet": false,
+				"nearest": "#5b7a7c",
+				"within": false
+			},
+			"entryId": "88b6686c067aa8d8",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.5232227379863951,
+				"emptySet": false,
+				"nearest": "#cd130e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#c91611"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0.18911041901869002,
+				"emptySet": false,
+				"nearest": "#6b8b8a",
+				"within": true
+			},
+			"entryId": "b12ae439766dc9c3",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.6716403410915349,
+				"emptySet": false,
+				"nearest": "#6e8b91",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#6c8a8a"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#86a5aa",
+				"within": true
+			},
+			"entryId": "b12ae439766dc9c3",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.5843957979882207,
+				"emptySet": false,
+				"nearest": "#83a2a8",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#86a5aa"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 15.552746708907016,
+				"emptySet": false,
+				"nearest": "#90b2bc",
+				"within": false
+			},
+			"entryId": "b12ae439766dc9c3",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.18814762483015735,
+				"emptySet": false,
+				"nearest": "#fdfdfb",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfdfa"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 15.047502276807665,
+				"emptySet": false,
+				"nearest": "#5b7a7c",
+				"within": false
+			},
+			"entryId": "b12ae439766dc9c3",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.5232227379863951,
+				"emptySet": false,
+				"nearest": "#cd130e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#c91611"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0.18911041901869002,
+				"emptySet": false,
+				"nearest": "#6b8b8a",
+				"within": true
+			},
+			"entryId": "c06573716f6fab72",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.6716403410915349,
+				"emptySet": false,
+				"nearest": "#6e8b91",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#6c8a8a"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#86a5aa",
+				"within": true
+			},
+			"entryId": "c06573716f6fab72",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.5843957979882207,
+				"emptySet": false,
+				"nearest": "#83a2a8",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#86a5aa"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 15.552746708907016,
+				"emptySet": false,
+				"nearest": "#90b2bc",
+				"within": false
+			},
+			"entryId": "c06573716f6fab72",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.18814762483015735,
+				"emptySet": false,
+				"nearest": "#fdfdfb",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfdfa"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#111312",
+				"within": true
+			},
+			"entryId": "c06573716f6fab72",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#111312",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#111312"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0.4281024086584671,
+				"emptySet": false,
+				"nearest": "#8caab2",
+				"within": true
+			},
+			"entryId": "db42e211eabfd900",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.6822090124140013,
+				"emptySet": false,
+				"nearest": "#8baeb6",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#8fabaf"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0.35421145591782055,
+				"emptySet": false,
+				"nearest": "#4c6b6d",
+				"within": true
+			},
+			"entryId": "db42e211eabfd900",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.5071561844524209,
+				"emptySet": false,
+				"nearest": "#4c6c6e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#4d6b6b"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 15.552746708907016,
+				"emptySet": false,
+				"nearest": "#90b2bc",
+				"within": false
+			},
+			"entryId": "db42e211eabfd900",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.18814762483015735,
+				"emptySet": false,
+				"nearest": "#fdfdfb",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfdfa"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#111312",
+				"within": true
+			},
+			"entryId": "db42e211eabfd900",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#111312",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#111312"
+		},
+		{
+			"artworkSha256": "5a45dc54f71a6064d3ee8920a4a2e4b9e27bbbd1ae4e661e836beabed4145905",
+			"control": {
+				"barRatio": 15.380648593575994,
+				"emptySet": false,
+				"nearest": "#5b7a7c",
+				"within": false
+			},
+			"entryId": "ec7533ffa77fde5a",
+			"falsifies": false,
+			"imagePath": "images/placebo.jpg",
+			"node": {
+				"barRatio": 0.45015611517117904,
+				"emptySet": false,
+				"nearest": "#cd130e",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#d01510"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"entryId": "6ee2e887fa312245",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#fdfdfd"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"entryId": "6ee2e887fa312245",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#fdfdfd"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0.19955230451859388,
+				"emptySet": false,
+				"nearest": "#5d753b",
+				"within": true
+			},
+			"entryId": "6ee2e887fa312245",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0.3463454664053857,
+				"emptySet": false,
+				"nearest": "#5d7539",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#5e753d"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0.6583385574238285,
+				"emptySet": false,
+				"nearest": "#bb7d4e",
+				"within": true
+			},
+			"entryId": "6ee2e887fa312245",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0.5145768878659205,
+				"emptySet": false,
+				"nearest": "#bd7d3d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#c27d44"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"entryId": "b9e2494938eff535",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0.3658166730661594,
+				"emptySet": false,
+				"nearest": "#fdfdfd",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#ffffff"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0.19268339766998385,
+				"emptySet": false,
+				"nearest": "#5d753b",
+				"within": true
+			},
+			"entryId": "b9e2494938eff535",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0.25615025892452253,
+				"emptySet": false,
+				"nearest": "#5d7539",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#5d763c"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000103",
+				"within": true
+			},
+			"entryId": "b9e2494938eff535",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000103",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#000103"
+		},
+		{
+			"artworkSha256": "0eb0e60d862f1703cbf6cf2b01e0d3edd14fe6ff0f7abf48eabf7fbb5863af3d",
+			"control": {
+				"barRatio": 0.5788233135190374,
+				"emptySet": false,
+				"nearest": "#bb7d4e",
+				"within": true
+			},
+			"entryId": "b9e2494938eff535",
+			"falsifies": false,
+			"imagePath": "images/skap.jpg",
+			"node": {
+				"barRatio": 0.644194443181521,
+				"emptySet": false,
+				"nearest": "#bd7d3d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#be814b"
+		},
+		{
+			"artworkSha256": "e44c8ebb6e50520d38ec0c62c5333708150c2116ddcd9d97aaa083dbcd864c3e",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#01040b",
+				"within": true
+			},
+			"entryId": "7246e1cdaed027fe",
+			"falsifies": false,
+			"imagePath": "images/slim.jpg",
+			"node": {
+				"barRatio": 0.8052194389993413,
+				"emptySet": false,
+				"nearest": "#01050d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#01040b"
+		},
+		{
+			"artworkSha256": "e44c8ebb6e50520d38ec0c62c5333708150c2116ddcd9d97aaa083dbcd864c3e",
+			"control": {
+				"barRatio": 2.391429452124307,
+				"emptySet": false,
+				"nearest": "#0d0c11",
+				"within": false
+			},
+			"entryId": "7246e1cdaed027fe",
+			"falsifies": false,
+			"imagePath": "images/slim.jpg",
+			"node": {
+				"barRatio": 1.0544148031350726,
+				"emptySet": false,
+				"nearest": "#180d19",
+				"within": false
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#140e18"
+		},
+		{
+			"artworkSha256": "e44c8ebb6e50520d38ec0c62c5333708150c2116ddcd9d97aaa083dbcd864c3e",
+			"control": {
+				"barRatio": 37.04559746529122,
+				"emptySet": false,
+				"nearest": "#0d0c11",
+				"within": false
+			},
+			"entryId": "7246e1cdaed027fe",
+			"falsifies": false,
+			"imagePath": "images/slim.jpg",
+			"node": {
+				"barRatio": 0.7155538621380032,
+				"emptySet": false,
+				"nearest": "#556672",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#56676f"
+		},
+		{
+			"artworkSha256": "e44c8ebb6e50520d38ec0c62c5333708150c2116ddcd9d97aaa083dbcd864c3e",
+			"control": {
+				"barRatio": 20.891094191162555,
+				"emptySet": false,
+				"nearest": "#0d0c11",
+				"within": false
+			},
+			"entryId": "7246e1cdaed027fe",
+			"falsifies": false,
+			"imagePath": "images/slim.jpg",
+			"node": {
+				"barRatio": 0.5822504415091468,
+				"emptySet": false,
+				"nearest": "#d83036",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#df2a33"
+		},
+		{
+			"artworkSha256": "8faff414922e52af414bbcf979694481597ebb67cf39dbbc22432172b3015899",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"entryId": "5cd3c20c508accc0",
+			"falsifies": false,
+			"imagePath": "images/slipknot.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#000000"
+		},
+		{
+			"artworkSha256": "8faff414922e52af414bbcf979694481597ebb67cf39dbbc22432172b3015899",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"entryId": "5cd3c20c508accc0",
+			"falsifies": false,
+			"imagePath": "images/slipknot.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#000000",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#000000"
+		},
+		{
+			"artworkSha256": "8faff414922e52af414bbcf979694481597ebb67cf39dbbc22432172b3015899",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfbfd",
+				"within": true
+			},
+			"entryId": "5cd3c20c508accc0",
+			"falsifies": false,
+			"imagePath": "images/slipknot.jpg",
+			"node": {
+				"barRatio": 0.5382146378213584,
+				"emptySet": false,
+				"nearest": "#fefeff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#fbfbfd"
+		},
+		{
+			"artworkSha256": "8faff414922e52af414bbcf979694481597ebb67cf39dbbc22432172b3015899",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#fbfbfd",
+				"within": true
+			},
+			"entryId": "5cd3c20c508accc0",
+			"falsifies": false,
+			"imagePath": "images/slipknot.jpg",
+			"node": {
+				"barRatio": 0.5382146378213584,
+				"emptySet": false,
+				"nearest": "#fefeff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#fbfbfd"
+		},
+		{
+			"artworkSha256": "b62f5cdd35099615d788a6548f62aa8edb0aea93661d336cb856f6c30ee9c9da",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#b59e8e",
+				"within": true
+			},
+			"entryId": "f3af1121b41fc5f0",
+			"falsifies": false,
+			"imagePath": "images/toxicity.jpg",
+			"node": {
+				"barRatio": 0.21425474562186422,
+				"emptySet": false,
+				"nearest": "#b39e8d",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#b59e8e"
+		},
+		{
+			"artworkSha256": "b62f5cdd35099615d788a6548f62aa8edb0aea93661d336cb856f6c30ee9c9da",
+			"control": {
+				"barRatio": 11.202839686060157,
+				"emptySet": false,
+				"nearest": "#a89382",
+				"within": false
+			},
+			"entryId": "f3af1121b41fc5f0",
+			"falsifies": false,
+			"imagePath": "images/toxicity.jpg",
+			"node": {
+				"barRatio": 0.545673437112591,
+				"emptySet": false,
+				"nearest": "#835c33",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#805a33"
+		},
+		{
+			"artworkSha256": "b62f5cdd35099615d788a6548f62aa8edb0aea93661d336cb856f6c30ee9c9da",
+			"control": {
+				"barRatio": 11.300016023428562,
+				"emptySet": false,
+				"nearest": "#c0aa9c",
+				"within": false
+			},
+			"entryId": "f3af1121b41fc5f0",
+			"falsifies": false,
+			"imagePath": "images/toxicity.jpg",
+			"node": {
+				"barRatio": 0.6892474804941431,
+				"emptySet": false,
+				"nearest": "#edeac9",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#edebd2"
+		},
+		{
+			"artworkSha256": "b62f5cdd35099615d788a6548f62aa8edb0aea93661d336cb856f6c30ee9c9da",
+			"control": {
+				"barRatio": 9.744664337334752,
+				"emptySet": false,
+				"nearest": "#a89382",
+				"within": false
+			},
+			"entryId": "f3af1121b41fc5f0",
+			"falsifies": false,
+			"imagePath": "images/toxicity.jpg",
+			"node": {
+				"barRatio": 0.5123362087285775,
+				"emptySet": false,
+				"nearest": "#e31033",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#dd1434"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"entryId": "62acec1791570db0",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#ffffff"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"entryId": "62acec1791570db0",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#ffffff"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#080808",
+				"within": true
+			},
+			"entryId": "62acec1791570db0",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#080808",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#080808"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 8.953519695561523,
+				"emptySet": false,
+				"nearest": "#fefff7",
+				"within": false
+			},
+			"entryId": "62acec1791570db0",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0.8803016274392785,
+				"emptySet": false,
+				"nearest": "#e0df15",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#e6e622"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#080808",
+				"within": true
+			},
+			"entryId": "9300c8b5b9845322",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#080808",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "background",
+			"target": "#080808"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 11.653506022468944,
+				"emptySet": false,
+				"nearest": "#282015",
+				"within": false
+			},
+			"entryId": "9300c8b5b9845322",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#584c1c",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "surface",
+			"target": "#584c1c"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"entryId": "9300c8b5b9845322",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0,
+				"emptySet": false,
+				"nearest": "#ffffff",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "foreground",
+			"target": "#ffffff"
+		},
+		{
+			"artworkSha256": "06c5954c94eb50d02b71f5895503e1729c019e390e190b6f603f42ff25a282e0",
+			"control": {
+				"barRatio": 8.953519695561523,
+				"emptySet": false,
+				"nearest": "#fefff7",
+				"within": false
+			},
+			"entryId": "9300c8b5b9845322",
+			"falsifies": false,
+			"imagePath": "images/vvbrown.jpg",
+			"node": {
+				"barRatio": 0.8803016274392785,
+				"emptySet": false,
+				"nearest": "#e0df15",
+				"within": true
+			},
+			"pipeline": "b-tree-first",
+			"role": "accent",
+			"target": "#e6e622"
 		}
 	],
 	"schemaVersion": "p2-falsifier-report-1",

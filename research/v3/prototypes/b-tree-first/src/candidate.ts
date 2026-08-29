@@ -102,7 +102,7 @@ export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnos
 	tick("pigments", started)
 
 	started = performance.now()
-	const canvas = findCanvas(lanes[0].tree)
+	const canvas = findCanvas(lanes[0].tree, retentions[0])
 	const field = readField(image, lanes[0].tree, canvas, pigments, pigmentOfPixel)
 	tick("field", started)
 

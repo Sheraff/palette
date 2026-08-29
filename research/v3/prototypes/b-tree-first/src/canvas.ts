@@ -13,6 +13,7 @@
 
 import { CANVAS_DESCENT_REQUIRES_ENCLOSURE, CANVAS_MAJORITY_FRACTION, CANVAS_MIN_AREA_FRACTION } from "./arm-constants.ts"
 import { childrenOf, type Children } from "./pipeline.ts"
+import type { Retention } from "./retention.ts"
 import type { ShapeTree } from "./tree.ts"
 
 export type DescentStep = Readonly<{ from: number; to: number; childShare: number; enclosed: boolean }>
@@ -26,13 +27,15 @@ export type Canvas = Readonly<{
 	floorBound: boolean
 	/** Whether the enclosure rule, not the majority test, is what stopped descent. */
 	enclosureBound: boolean
+	/** F3: whether descent stopped because the current node's retained patch is already a ground (own pixels ≥ CANVAS_MIN_AREA_FRACTION). */
+	groundBound: boolean
 	children: Children
 }>
 
 /** Nearness to the cut that counts as "on the cliff" in the diagnostics. `[UNCALIBRATED]` — a reporting window, decides nothing. */
 export const CLIFF_REPORT_WINDOW = 0.02
 
-export function findCanvas(tree: ShapeTree): Canvas {
+export function findCanvas(tree: ShapeTree, retention?: Retention): Canvas {
 	const children = childrenOf(tree)
 	const total = tree.width * tree.height
 	const steps: DescentStep[] = []
@@ -40,7 +43,21 @@ export function findCanvas(tree: ShapeTree): Canvas {
 	let stoppedAtShare = 0
 	let floorBound = false
 	let enclosureBound = false
+	let groundBound = false
+	// F3 (B-EDIT, pre-registered in STATE.md): the own pixels of the current node's *retained patch*.
+	// The raw root owns only the border-level band (measured 0.2–1.5% of pixels), so "is this already
+	// a ground" is asked of the retained node the pixel belongs to — a frame is a thin ring of own
+	// pixels, a ground is not. Descent continues only while that patch is below the field size.
+	let patchOwn: Int32Array | null = null
+	if (retention) {
+		patchOwn = new Int32Array(tree.nodeCount)
+		for (let pixel = 0; pixel < tree.nodeOfPixel.length; pixel += 1) patchOwn[retention.retainedAncestor[tree.nodeOfPixel[pixel]]] += 1
+	}
 	while (true) {
+		if (patchOwn !== null && patchOwn[retention!.retainedAncestor[node]] / total >= CANVAS_MIN_AREA_FRACTION) {
+			groundBound = true
+			break
+		}
 		let best = -1
 		for (let index = children.offsets[node]; index < children.offsets[node + 1]; index += 1) {
 			const child = children.ids[index]
@@ -66,5 +83,5 @@ export function findCanvas(tree: ShapeTree): Canvas {
 		steps.push({ from: node, to: best, childShare: share, enclosed })
 		node = best
 	}
-	return { node, steps, stoppedAtShare, floorBound, enclosureBound, children }
+	return { node, steps, stoppedAtShare, floorBound, enclosureBound, groundBound, children }
 }
