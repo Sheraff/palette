@@ -388,6 +388,19 @@ majority of the root), so its colour is a sliver, not a ground. Not wired into t
 v0.4.2 unchanged (byte-identical trivially). Four no-field ground attempts (pre-regs 2, 3, 4, 6)
 are now negative.
 
+## Pre-registration 7 — figure families over Arm B's pigments (written BEFORE the run)
+
+**Rule (`FAMILY_PARTITION = "pigments"`).** One figure family per Arm B pigment (tree of shapes on
+the ≤640 discovery decode, persistence-at-the-bar retention, patches, leader linkage into pigments —
+`src/tree-b/`, provenance `3991a6a4`); the family's support is the pigment's pixels, its colour the
+pigment's exact triple looked up at full resolution (else snapped), span/mass eligibility, ink and
+text evidence, election, floors and ladder all unchanged. The region path (`"regions"`, v0.4.2)
+stays behind the switch; **byte-identical with the switch on `regions`** is the guard.
+
+**Bar (the coordinator's), fixed now.** On 600 trials the foreground's moved share must drop
+**below 30%** (from 42.8) with hard mode still 220/220 on coverage-set-1 and the collapse counts
+(surface 53, accent 68 at v0.4.1) **not worse**. Adopt iff all three hold; otherwise off, recorded.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles

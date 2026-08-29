@@ -265,6 +265,64 @@ export function buildFamiliesFromPixels(
 	return out
 }
 
+// ---------------------------------------------------------------------------------------------
+// Pre-registration 7 — figure families over Arm B's pigments (`tree-b/`, provenance 3991a6a4).
+// B's pigment set churned on 5/100 covers under dither; P5's mark regions, which seed the region
+// partition, churn ~40%. One family per pigment; the family's support is the pigment's pixels on
+// B's discovery decode; representative = the pigment's exact triple, looked up at full resolution.
+// Election, floors and ladder unchanged.
+// ---------------------------------------------------------------------------------------------
+
+import { decodeImage as decodeImageB } from "./tree-b/pipeline.ts"
+import { buildLaneTrees } from "./tree-b/lanes.ts"
+import { retainByPersistence } from "./tree-b/retention.ts"
+import { buildPartition } from "./tree-b/patches.ts"
+import { buildPigments } from "./tree-b/pigments.ts"
+
+export async function buildFamiliesFromPigments(
+	imagePath: string,
+	maxEdge: number,
+	inventory: Inventory,
+	/** the arm's discovery raster and fit, used for the ink ground mask when the dimensions agree */
+	rasterD: DecodedRaster,
+	fitD: FieldFit,
+): Promise<Family[]> {
+	const image = await decodeImageB(imagePath, maxEdge)
+	const lanes = buildLaneTrees(image)
+	const retentions = lanes.map((lane) => retainByPersistence(image, lane.tree))
+	const partition = buildPartition(image, lanes, retentions)
+	const { pigments, pigmentOfPixel } = buildPigments(image, partition)
+	const { width, height } = image
+	const total = width * height
+	const sameDims = rasterD.width === width && rasterD.height === height
+	const ground = new Uint8Array(total)
+	if (sameDims) for (let i = 0; i < total; i++) if (fitD.weights[i] >= GROUND_WEIGHT) ground[i] = 1
+	const diagonal = Math.hypot(width, height)
+	const out: Family[] = []
+	for (const pig of pigments) {
+		const support = new Uint8Array(total)
+		let minX = width, minY = height, maxX = -1, maxY = -1, count = 0
+		for (let i = 0; i < total; i++) {
+			if (pigmentOfPixel[i] !== pig.id) continue
+			support[i] = 1; count++
+			const x = i % width, y = (i - x) / width
+			if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y
+		}
+		if (count === 0) continue
+		const packed = (pig.repr[0] << 16) | (pig.repr[1] << 8) | pig.repr[2]
+		let color: PaletteColor, lab: OkLab, offArtwork = false
+		if (inventory.has(packed)) { color = colorFromRgb(pig.repr); lab = pig.reprLab }
+		else { const snap = snapToArtwork(pig.reprLab, inventory, POOLED_SAME_COLOR_BAR); color = colorFromRgb(snap.rgb); lab = snap.lab; offArtwork = snap.offArtwork }
+		const mass = count / total
+		const span = Math.hypot(maxX - minX + 1, maxY - minY + 1) / diagonal
+		const eligibleByShape = !offArtwork && (span >= SPAN_MIN || mass >= MASS_MIN)
+		const ink = eligibleByShape ? inkStatistics(support, ground, width, height) : { closedPixels: 0, erosionMortality: 0, groundAdjacency: 0 }
+		const text = eligibleByShape ? textEvidence(support, width, height) : { components: 0, rows: 0, areaFraction: 0 }
+		out.push({ id: pig.id, color, lab, offArtwork, massFraction: mass, span, chroma: Math.hypot(lab[1], lab[2]), members: [], ink, inkLike: ink.erosionMortality >= COMPONENT_INK_MORTALITY, text, textLike: text.rows > 0, eligible: eligibleByShape })
+	}
+	return out
+}
+
 function minTextContrast(subject: PaletteColor, stops: readonly GradientStop[]): number {
 	const extremum = minRawContrastOverRamp(subject, stops)
 	return extremum === null ? 0 : Math.abs(extremum.raw)
