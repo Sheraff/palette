@@ -161,3 +161,21 @@ collapse → escape → P2 guide stop → hard-mode validation with source suppo
 - Robustness harness: still running (600 trials, 8 GB heap); per-arm/per-role move rates land
   in `measurements/robustness/` when it finishes.
 - **3000² @1024 re-timed after the marks fix: 8.3 s** (trees 2.2, patches 1.6, marks 2.2, validate 1.2), palette identical, 0 violations (`cost-3000-at-1024.v2.json`). Was 182 s.
+
+## What a frame IS in this tree (written before any frame mechanism; census in `measurements/frame-census.jsonl`)
+
+A frame is the shape the descent already sees and refuses: the **root's retained patch** (the
+border-level pixels and everything within a bar of them up the chain) is a **thin ring** — it
+touches all four image edges and owns less than `FIELD_AREA_FRACTION` (0.1) of the image — and
+the root's **largest child** holds a majority of the image and is **enclosed** (its bounding box
+touches no edge). Letterboxes (bars top and bottom only) are *not* this shape: their interior
+touches two edges. The census tool counts, per coverage-set-1 cover, the root patch's own share,
+which edges it touches, the largest child's share and enclosure, and whether the descent stopped
+on `groundBound` / `enclosureBound`. Arm A's negative result stands as context: thickness /
+reach / enclosure+girth over P5's component masks separated neither faces nor frames. The count
+comes first; a mechanism only if the shape is common enough to be worth one.
+
+- **T2 narrowed** (milestone 2): licensed foreground pigments = pigments of the text groups'
+  coherent member components, not every mark sharing the cluster colour. Demo-20: licensed
+  pigments per cover fell ~10× (e.g. 408→12, 736→120); foreground changed on 10/20; the
+  black-title cover still publishes `#070506`; 20/20 violation-free.
