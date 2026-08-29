@@ -1,7 +1,7 @@
 # Arm A — round 1 verdicts (batch `cal-027`, released 2026-08-29T16:53Z)
 
 **Decode.** Calibration round (one palette per item), so the join is by itemId. Verified: for all 8
-items the served `colorNames` hex set equals the role-colour set of `items.json` (v0.2.0 at `dd2c3ab7`).
+items the served `colorNames` hex set equals the role-colour set of `items.json` (item 5 additionally names its interior guide stop, which is also in `items.json`) (v0.2.0 at `dd2c3ab7`).
 
 | # | cover | role | published bg / sf / fg / ac | grade | note |
 |---|---|---|---|---|---|
