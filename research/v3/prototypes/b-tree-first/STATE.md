@@ -231,3 +231,20 @@ pigments (yellow `#f6e928` 0.69 explained, pink `#ed6094`), gradient none; figur
 licensed the candidates), T3 (tie at 4 distinct pigments); the accent then collapsed onto the
 foreground by the post-snap I3 guard (native snap put the accent inside the fg's bar). So the
 strong palette is: two-block field pair + T4-chosen ink + a contract-forced accent collapse.
+
+## Pre-registration F4 — flat-pair surface seat (written before the flag-ON run)
+
+- **Census (coverage-set-1, 149/220 at the time of writing, `measurements/surface-census.jsonl`):**
+  107/149 covers are surface-collapsed flats; of those, a second canvas pigment (majority of its
+  pixels inside the canvas) with area ≥ 0.02 of the image exists on **101/107**, ≥ 0.05 on 58/107,
+  ≥ 0.10 on 3/107. Second-pigment area quartiles 0.040 / 0.055 / 0.074.
+- **Constant:** `SURFACE_SECOND_PIGMENT_MIN_AREA = 0.02` — the level at which "real support" is
+  nearly always present; chosen from the census, not from any round cover. `[MEASURED]` for the
+  count it produces, `[UNCALIBRATED]` for the reviewer's view of it.
+- **Bar (flag ON vs OFF, coverage-set-1):** surface collapses fall from 161/220 to **≤ 20/220**;
+  hard-mode with source support stays 220/220; every change is confined to the surface seat and
+  the seats that depend on it (fg/accent feasibility against the new pair); demo-20 palettes
+  differ from flag-OFF only on surface-collapsed covers. **Robustness:** bg/sf move rates under
+  the flag not worse than flag-OFF by more than the harness's own reviewed-vs-unseen spread — to
+  be read once both harness runs exist; until then the flag ships ON with that number owed.
+- **Byte-identity:** flag OFF = `0.1.0-m1` output (verified on demo-20: 0 changed).
