@@ -14,7 +14,7 @@ PASS  no gradient carries a non-string geometry
 PASS  every item has both collapse booleans and required fields
 PASS  collapse flags agree with hex equality (surface~background, accent~foreground)
 PASS  items.json items carry exactly the 5 push keys
-PASS  fingerprint is uniform and names a-field-first-0.1.0 at eb51c72a, dirty false
+PASS  fingerprint is uniform and names a-field-first-0.2.0 at dd2c3ab7, dirty false
 PASS  render-data has one entry per itemId
 PASS  every render entry has 4 named roles in order
 PASS  render hexes and collapse flags match items.json verbatim
