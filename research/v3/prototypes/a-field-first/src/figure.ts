@@ -148,6 +148,90 @@ export function buildFamilies(
 	})
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// Milestone 4 — the pixel-population partition (fg-attribution-1: 84% of foreground moves were
+// the partition changing under region churn). Families are built from ALL residual pixels of the
+// discovery raster, binned in OKLab at half the pooled bar and leader-linked by bin mass at
+// `sameColorBar(pair)`; the representative is a statistic of the family's own pixels (most massive
+// exact triple inside the pooled bar of the family's per-channel median), never a region leader's.
+// ---------------------------------------------------------------------------------------------
+
+/** [HELD] milestone 4 — OKLab bin edge for the pixel partition: half the pooled bar. */
+export const PIXEL_BIN = POOLED_SAME_COLOR_BAR / 2
+/** [HELD] milestone 4 — a family below this share of the residual population is dropped before evidence. */
+export const PIXEL_FAMILY_MIN_SHARE = 0.001
+
+export function buildFamiliesFromPixels(
+	raster: DecodedRaster,
+	fit: FieldFit,
+	inventory: Inventory,
+): Family[] {
+	const { width, height } = raster
+	const total = width * height
+	const ground = new Uint8Array(total)
+	for (let i = 0; i < total; i++) if (fit.weights[i] >= GROUND_WEIGHT) ground[i] = 1
+	// The residual population: every pixel the fit does not hold as field.
+	const bins = new Map<string, { sum: [number, number, number]; pixels: number[] }>()
+	let residual = 0
+	for (let i = 0; i < total; i++) {
+		if (ground[i] === 1) continue
+		residual += 1
+		const L = raster.lab[i * 3], a = raster.lab[i * 3 + 1], b = raster.lab[i * 3 + 2]
+		const key = `${Math.floor(L / PIXEL_BIN)},${Math.floor(a / PIXEL_BIN)},${Math.floor(b / PIXEL_BIN)}`
+		let bin = bins.get(key)
+		if (!bin) { bin = { sum: [0, 0, 0], pixels: [] }; bins.set(key, bin) }
+		bin.sum[0] += L; bin.sum[1] += a; bin.sum[2] += b; bin.pixels.push(i)
+	}
+	const ordered = [...bins.values()].sort((x, y) => y.pixels.length - x.pixels.length)
+	const leaders: { lab: OkLab; color: PaletteColor; pixels: number[] }[] = []
+	for (const bin of ordered) {
+		const n = bin.pixels.length
+		const lab: OkLab = [bin.sum[0] / n, bin.sum[1] / n, bin.sum[2] / n]
+		const color = colorFromRgb(unpackRgb(raster.packed[bin.pixels[0]]))
+		const leader = leaders.find((l) => okLabDistance(l.lab, lab) < sameColorBar(l.color, color))
+		if (leader) for (const p of bin.pixels) leader.pixels.push(p)
+		else leaders.push({ lab, color, pixels: bin.pixels.slice() })
+	}
+	const diagonal = Math.hypot(width, height)
+	const out: Family[] = []
+	let id = 0
+	for (const l of leaders) {
+		if (l.pixels.length < PIXEL_FAMILY_MIN_SHARE * residual) continue
+		// Population representative: per-channel median, then the most massive exact triple inside the pooled bar of it.
+		const Ls: number[] = [], As: number[] = [], Bs: number[] = []
+		for (const p of l.pixels) { Ls.push(raster.lab[p * 3]); As.push(raster.lab[p * 3 + 1]); Bs.push(raster.lab[p * 3 + 2]) }
+		const med = (v: number[]) => { const s = v.slice().sort((x, y) => x - y); return s[Math.floor((s.length - 1) / 2)] }
+		const centre: OkLab = [med(Ls), med(As), med(Bs)]
+		const counts = new Map<number, number>()
+		for (const p of l.pixels) {
+			const lab: OkLab = [raster.lab[p * 3], raster.lab[p * 3 + 1], raster.lab[p * 3 + 2]]
+			if (okLabDistance(lab, centre) < POOLED_SAME_COLOR_BAR) counts.set(raster.packed[p], (counts.get(raster.packed[p]) ?? 0) + 1)
+		}
+		let best = -1, bestCount = -1
+		for (const [k, c] of counts) if (c > bestCount || (c === bestCount && k < best)) { best = k; bestCount = c }
+		let color: PaletteColor
+		let lab: OkLab
+		let offArtwork = false
+		if (best >= 0 && inventory.has(best)) { color = colorFromRgb(unpackRgb(best)); lab = centre }
+		else { const snap = snapToArtwork(centre, inventory, POOLED_SAME_COLOR_BAR); color = colorFromRgb(snap.rgb); lab = snap.lab; offArtwork = snap.offArtwork }
+		const support = new Uint8Array(total)
+		let minX = width, minY = height, maxX = -1, maxY = -1
+		for (const p of l.pixels) { support[p] = 1; const x = p % width, y = (p - x) / width; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y }
+		const mass = l.pixels.length / total
+		const span = Math.hypot(maxX - minX + 1, maxY - minY + 1) / diagonal
+		const chroma = Math.hypot(lab[1], lab[2])
+		const eligibleByShape = !offArtwork && (span >= SPAN_MIN || mass >= MASS_MIN)
+		const ink = eligibleByShape ? inkStatistics(support, ground, width, height) : { closedPixels: 0, erosionMortality: 0, groundAdjacency: 0 }
+		const text = eligibleByShape ? textEvidence(support, width, height) : { components: 0, rows: 0, areaFraction: 0 }
+		out.push({
+			id: id++, color, lab, offArtwork, massFraction: mass, span, chroma, members: [],
+			ink, inkLike: ink.erosionMortality >= COMPONENT_INK_MORTALITY, text, textLike: text.rows > 0, eligible: eligibleByShape,
+		})
+	}
+	return out
+}
+
 function minTextContrast(subject: PaletteColor, stops: readonly GradientStop[]): number {
 	const extremum = minRawContrastOverRamp(subject, stops)
 	return extremum === null ? 0 : Math.abs(extremum.raw)

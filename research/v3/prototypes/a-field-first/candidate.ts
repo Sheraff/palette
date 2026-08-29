@@ -197,7 +197,7 @@ import {
 } from "./src/overlay.ts"
 import type { ComponentCandidateReport } from "./src/overlay.ts"
 import { readMarks } from "./src/marks.ts"
-import { buildFamilies, electFigure } from "./src/figure.ts"
+import { buildFamilies, buildFamiliesFromPixels, electFigure } from "./src/figure.ts"
 import type { Family, FigureChoice } from "./src/figure.ts"
 import { retreatByGeometry } from "./src/retreat.ts"
 import type { RetreatCandidate, RetreatChoice } from "./src/retreat.ts"
@@ -241,7 +241,9 @@ export const candidateId = "a-field-first" // v0.0: P5 v0.9.2 substrate ported v
  * round-4 silent STRONGs are byte-identical. What the gate does **not** move is `9646be9b20`: it is
  * not a pool gate, so round 4's identity ask stays open (`tests/assignment.test.ts`).
  */
-export const ALGORITHM_VERSION = "a-field-first-0.2.0" // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
+export const ALGORITHM_VERSION = "a-field-first-0.3.0"
+/** Milestone 4 switch: "pixels" (new) | "regions" (v0.2.0 path; byte-identity guarded). */
+export const FAMILY_PARTITION: "pixels" | "regions" = (process.env.A_FAMILY_PARTITION as "pixels" | "regions") || "pixels" // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
 /** [HELD] Arm A — long edge of the discovery raster (marks/families/retreat). P5 measured its mark read at 0.66 s here. */
 export const DISCOVERY_MAX_EDGE = 640
 /** Pre-registration 2 switch: geometry-first retreat (true) vs P5's mass retreat (false). Set by the experiment's branch. */
@@ -643,8 +645,12 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 	const overlayFitD = rasterD === raster
 		? overlayFit
 		: readingD !== null && readingD.components.length > 0 ? compositeFieldFit(readingD, rasterD, fitD) : fitD
-	const marks = readMarks(rasterD, overlayFitD, readingD)
-	const families = buildFamilies(marks, rasterD, fitD, inventory)
+	// Milestone 4: the pixel-population partition replaces the region-leader partition. The mark
+	// read is still needed for the retreat and for the "regions" partition; it is skipped otherwise.
+	const marks = FAMILY_PARTITION === "regions" || declaredRetreat ? readMarks(rasterD, overlayFitD, readingD) : null
+	const families = FAMILY_PARTITION === "pixels"
+		? buildFamiliesFromPixels(rasterD, overlayFitD, inventory)
+		: buildFamilies(marks!, rasterD, fitD, inventory)
 
 	const assemble = (state: "as-decided" | "flat" | "surface-collapsed", fgColor: PaletteColor, acColor: PaletteColor | null) => {
 		const stateSurface = state === "surface-collapsed" ? background : surface
