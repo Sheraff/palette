@@ -213,3 +213,21 @@ comes first; a mechanism only if the shape is common enough to be worth one.
   the arm's central open finding for the design (T3 inert, T4/T5 tie often).
 - Descent runaways before F3: 5/220 (steps 227, 103, 101, 43, 27); after F3 (census): 1/220.
 - Cost under load: median 6.4 s, p90 22.9 s, max 85 s per cover (mixed 300–1500 px, contention).
+
+## Correction of record (2026-08-29, main-tier finding) — version string
+
+`algorithmVersion` / `variantId` stayed `b-tree-first-0.1.0-m1` from `bc5ce47e` (round 1) to
+`ca6f84a3` (round 2) while the F3 descent fix, the marks clustering change (rule-identical but
+shipped in the same span) and the post-snap collapse guard changed published palettes on the
+returning covers. Wrong: the version string must change whenever published output can change.
+From here every commit that can alter a palette bumps `ALGORITHM_VERSION`; the round-2 payload's
+fingerprint is only identifiable by its `gitCommit` (`ca6f84a3`). Next version: `0.2.0`.
+
+## cal-030 item 8 — Phase 3's first strong: how it was seated
+
+`21bebfd3…` (1500², discovery at 1024): field form **two-block** from the canvas's two extensive
+pigments (yellow `#f6e928` 0.69 explained, pink `#ed6094`), gradient none; figure seats decided at
+**T4 (min persistence)** among the feasible pairs after T1 (both figure), T2 (no text group
+licensed the candidates), T3 (tie at 4 distinct pigments); the accent then collapsed onto the
+foreground by the post-snap I3 guard (native snap put the accent inside the fg's bar). So the
+strong palette is: two-block field pair + T4-chosen ink + a contract-forced accent collapse.

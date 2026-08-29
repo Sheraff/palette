@@ -13,7 +13,7 @@ import { POOLED_SAME_COLOR_BAR } from "../../../src/contract/constants.ts"
 import { FIELD_AREA_FRACTION } from "./constants.ts"
 
 /** What this candidate calls itself. `[UNCALIBRATED]` — a label. */
-export const ALGORITHM_VERSION = "b-tree-first-0.1.0-m1"
+export const ALGORITHM_VERSION = "b-tree-first-0.2.0"
 
 /**
  * `[INHERITED]` — `sharp` 0.33.5, native resolution, no resampling (`PHASE_0_DECISIONS.md` §1).
