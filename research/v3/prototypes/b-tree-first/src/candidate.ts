@@ -7,7 +7,8 @@
  */
 
 import { CONTRACT_VERSION } from "../../../src/contract/constants.ts"
-import { colorFromRgb } from "../../../src/contract/color.ts"
+import { colorFromRgb, okLabDistance, rgbToOkLab, sameColorBar } from "../../../src/contract/color.ts"
+import { FOREGROUND_ACCENT_SEPARATION_DISTANCE } from "../../../src/contract/constants.ts"
 import { DEFAULT_CONTRAST_PARAMETERS, resolveContrastParameters, validatePalette } from "../../../src/contract/invariants.ts"
 import type { GradientStop, Palette, PixelAccessor, Rgb8, Violation } from "../../../src/contract/types.ts"
 import { hashFileBytes } from "../../../src/devloop/code-version.ts"
@@ -141,9 +142,22 @@ export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnos
 	// Publication snaps every seat to the native raster (identity without a downscale). A collapsed
 	// seat snaps to the same pigment as its partner, so exact equality survives.
 	const bgRgb = snapToNative(image, pigmentOfPixel, s.backgroundPigment, s.background)
-	const sfRgb = s.surfaceCollapsed ? bgRgb : snapToNative(image, pigmentOfPixel, s.surfacePigment, s.surface)
+	let sfRgb = s.surfaceCollapsed ? bgRgb : snapToNative(image, pigmentOfPixel, s.surfacePigment, s.surface)
 	const fgRgb = s.escape ? s.foreground : snapToNative(image, pigmentOfPixel, s.foregroundPigment, s.foreground)
-	const acRgb = s.accentCollapsed ? fgRgb : snapToNative(image, pigmentOfPixel, s.accentPigment, s.accent)
+	let acRgb = s.accentCollapsed ? fgRgb : snapToNative(image, pigmentOfPixel, s.accentPigment, s.accent)
+	// Snapping reads each seat from its own native cloud; two seats distinct at discovery can land
+	// within the bar natively (measured once on coverage-set-1: fg #050500 / accent #040600). The
+	// contract's only legal answer to a pair inside the bar is the sanctioned collapse, declared.
+	let surfaceCollapsed = s.surfaceCollapsed
+	let accentCollapsed = s.accentCollapsed
+	if (!surfaceCollapsed && okLabDistance(rgbToOkLab(sfRgb), rgbToOkLab(bgRgb)) < sameColorBar(colorFromRgb(sfRgb), colorFromRgb(bgRgb))) {
+		sfRgb = bgRgb
+		surfaceCollapsed = true
+	}
+	if (!accentCollapsed && okLabDistance(rgbToOkLab(acRgb), rgbToOkLab(fgRgb)) < Math.max(sameColorBar(colorFromRgb(acRgb), colorFromRgb(fgRgb)), FOREGROUND_ACCENT_SEPARATION_DISTANCE)) {
+		acRgb = fgRgb
+		accentCollapsed = true
+	}
 	if (image.full) {
 		stops = stops.map((stop, index) =>
 			index === 0 ? { color: colorFromRgb(bgRgb), position: 0 } : index === stops.length - 1 ? { color: colorFromRgb(sfRgb), position: 1 } : { color: colorFromRgb(snapToNative(image, pigmentOfPixel, guideStopPigment.get(stop.color.hex) ?? -1, stop.color.rgb)), position: stop.position },
@@ -156,8 +170,8 @@ export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnos
 	const palette: Palette = {
 		contractVersion: CONTRACT_VERSION,
 		roles: { background, surface, foreground, accent },
-		gradient: publishesRamp ? { stops: stops as unknown as readonly [GradientStop, GradientStop, ...GradientStop[]] } : null,
-		collapse: { surfaceCollapsed: s.surfaceCollapsed, accentCollapsed: s.accentCollapsed },
+		gradient: publishesRamp && !surfaceCollapsed ? { stops: stops as unknown as readonly [GradientStop, GradientStop, ...GradientStop[]] } : null,
+		collapse: { surfaceCollapsed, accentCollapsed },
 		escape: s.escape ? { role: s.escape.role, color: s.escape.color as never } : null,
 		contrast: resolveContrastParameters(DEFAULT_CONTRAST_PARAMETERS),
 		metadata: {

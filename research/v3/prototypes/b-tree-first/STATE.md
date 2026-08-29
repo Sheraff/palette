@@ -199,3 +199,17 @@ comes first; a mechanism only if the shape is common enough to be worth one.
 - **F3 part 2 (coverage-set-1, no cover > 3 steps): FAILED on 1/220** — `12/…378a6071`
   descended 27 steps (root patch share 0.025); 219/220 descend ≤ 1 step. The runaway class is
   reduced from "any nested shading" to one cover; that cover is the next F3 probe.
+
+## Coverage-set-1 sweep (220 covers, code as of `cccbc1df` = pre-F3 descent; `measurements/coverage-set-1.sweep.jsonl`)
+
+- 220/220 ran, 0 errors; hard-mode with source support **219/220** pass. The one violation
+  (`I3.collapse-not-sanctioned`, `21bebfd3…`: fg `#050500` / accent `#040600`) was native
+  snapping moving two seats distinct at discovery to within the bar. Fixed: after snapping, a
+  pair inside the bar (or the fg↔accent separation) publishes as the sanctioned collapse,
+  declared — the contract's only legal answer. Re-run: accent collapsed, 0 violations.
+- Forms 157 flat / 32 two-block / 31 ramp; surface collapsed on 161/220; accent on 2/220.
+- decidedBy: T6 113 / T5 83 / T4 24 / T3 0 / T2 0 — **the packed-RGB tie-break decides the
+  majority of covers**, i.e. the seating's tests are indifferent on most of the corpus. This is
+  the arm's central open finding for the design (T3 inert, T4/T5 tie often).
+- Descent runaways before F3: 5/220 (steps 227, 103, 101, 43, 27); after F3 (census): 1/220.
+- Cost under load: median 6.4 s, p90 22.9 s, max 85 s per cover (mixed 300–1500 px, contention).
