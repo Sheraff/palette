@@ -1,0 +1,100 @@
+{
+ "image": "1024x1024",
+ "roles": {
+  "bg": "#727272",
+  "sf": "#727272",
+  "fg": "#252525",
+  "ac": "#000000"
+ },
+ "gradient": null,
+ "collapse": {
+  "surfaceCollapsed": true,
+  "accentCollapsed": false
+ },
+ "violations": [],
+ "trees": [
+  "L:638087n/951ms",
+  "a:1n/845ms",
+  "b:1n/887ms"
+ ],
+ "retained": [
+  335006,
+  1,
+  1
+ ],
+ "patches": 335008,
+ "pigments": 48,
+ "canvas": {
+  "node": 0,
+  "steps": 0,
+  "stoppedAt": "0.624",
+  "floor": false,
+  "enclosure": true
+ },
+ "field": {
+  "form": "flat",
+  "forms": [
+   "flat"
+  ],
+  "order": 1,
+  "explainedFraction": 0.3864631652832031,
+  "marginBars": 1.030148197606532,
+  "spanBars": 16.056838960329674,
+  "middleBandMass": null,
+  "canvasFraction": 1
+ },
+ "seating": {
+  "feasibleCount": 1388,
+  "relaxations": [],
+  "decidedBy": "T5",
+  "textPigments": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "figurePigments": 37
+ },
+ "guide": null,
+ "timings": {
+  "decode": 317,
+  "trees": 2694,
+  "retention": 60,
+  "patches": 1594,
+  "pigments": 393,
+  "field": 349,
+  "text": 175118,
+  "seating": 40,
+  "guide-stop": 0,
+  "validate": 1329
+ }
+}

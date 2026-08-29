@@ -275,13 +275,8 @@ export function seat(
 
 import { rgbToOkLab } from "../../../src/contract/color.ts"
 import type { OkLab } from "../../../src/contract/types.ts"
-const labCache = new Map<number, OkLab>()
+// No module-level cache: the robustness harness runs ~1,200 covers in one process and an unbounded
+// per-colour Map ran it out of heap. Two calls per field form is nothing.
 function rgbLab(rgb: Rgb8): OkLab {
-	const key = packedOf(rgb)
-	let lab = labCache.get(key)
-	if (lab === undefined) {
-		lab = rgbToOkLab(rgb)
-		labCache.set(key, lab)
-	}
-	return lab
+	return rgbToOkLab(rgb)
 }

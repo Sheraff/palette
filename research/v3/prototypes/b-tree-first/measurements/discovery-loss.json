@@ -1,0 +1,302 @@
+[
+ {
+  "640": {
+   "pigments": 436,
+   "roles": {
+    "bg": "#fefcd6",
+    "sf": "#f5bad6",
+    "fg": "#000000",
+    "ac": "#7a563c"
+   },
+   "form": "two-block",
+   "violations": [],
+   "ms": {
+    "decode": 42,
+    "trees": 537,
+    "retention": 10,
+    "patches": 1514,
+    "pigments": 610,
+    "field": 191,
+    "text": 965,
+    "seating": 55,
+    "guide-stop": 0,
+    "validate": 300
+   },
+   "rolesSame": false
+  },
+  "1024": {
+   "pigments": 526,
+   "roles": {
+    "bg": "#fefcd6",
+    "sf": "#f5bad6",
+    "fg": "#000204",
+    "ac": "#000000"
+   },
+   "form": "two-block",
+   "violations": [],
+   "ms": {
+    "decode": 57,
+    "trees": 1536,
+    "retention": 19,
+    "patches": 4233,
+    "pigments": 1908,
+    "field": 288,
+    "text": 3027,
+    "seating": 82,
+    "guide-stop": 0,
+    "validate": 292
+   },
+   "rolesSame": false
+  },
+  "cover": "music-artworks/d/d/d/ddd8a0e7961edcf8e95b771ae0d9b8c5.jpg",
+  "native": {
+   "pigments": 622,
+   "roles": {
+    "bg": "#fefcd6",
+    "sf": "#f5bad6",
+    "fg": "#000000",
+    "ac": "#120f16"
+   },
+   "ms": {
+    "decode": 40,
+    "trees": 2235,
+    "retention": 28,
+    "patches": 3035,
+    "pigments": 1093,
+    "field": 340,
+    "text": 3132,
+    "seating": 101,
+    "guide-stop": 0,
+    "validate": 291
+   },
+   "form": "two-block",
+   "violations": []
+  }
+ },
+ {
+  "640": {
+   "pigments": 1158,
+   "roles": {
+    "bg": "#00050d",
+    "sf": "#00050d",
+    "fg": "#40515b",
+    "ac": "#48677c"
+   },
+   "form": "flat",
+   "violations": [],
+   "ms": {
+    "decode": 52,
+    "trees": 680,
+    "retention": 18,
+    "patches": 3462,
+    "pigments": 1872,
+    "field": 236,
+    "text": 8858,
+    "seating": 1387,
+    "guide-stop": 0,
+    "validate": 264
+   },
+   "rolesSame": false
+  },
+  "1024": {
+   "pigments": 1340,
+   "roles": {
+    "bg": "#00050d",
+    "sf": "#00050d",
+    "fg": "#404a4b",
+    "ac": "#5e777b"
+   },
+   "form": "flat",
+   "violations": [],
+   "ms": {
+    "decode": 77,
+    "trees": 1864,
+    "retention": 40,
+    "patches": 7545,
+    "pigments": 6151,
+    "field": 332,
+    "text": 33367,
+    "seating": 2091,
+    "guide-stop": 1,
+    "validate": 264
+   },
+   "rolesSame": false
+  },
+  "cover": "images/slim.jpg",
+  "native": {
+   "pigments": 1392,
+   "roles": {
+    "bg": "#00040c",
+    "sf": "#00040c",
+    "fg": "#535959",
+    "ac": "#70848b"
+   },
+   "ms": {
+    "decode": 54,
+    "trees": 2459,
+    "retention": 49,
+    "patches": 4430,
+    "pigments": 1978,
+    "field": 452,
+    "text": 42120,
+    "seating": 2154,
+    "guide-stop": 1,
+    "validate": 265
+   },
+   "form": "flat",
+   "violations": []
+  }
+ },
+ {
+  "640": {
+   "pigments": 225,
+   "roles": {
+    "bg": "#f6e928",
+    "sf": "#ed6094",
+    "fg": "#101101",
+    "ac": "#151803"
+   },
+   "form": "two-block",
+   "violations": [
+    "I3.foreground-accent-not-separated"
+   ],
+   "ms": {
+    "decode": 85,
+    "trees": 567,
+    "retention": 13,
+    "patches": 2499,
+    "pigments": 2381,
+    "field": 149,
+    "text": 773,
+    "seating": 21,
+    "guide-stop": 0,
+    "validate": 347
+   },
+   "rolesSame": false
+  },
+  "1024": {
+   "pigments": 271,
+   "roles": {
+    "bg": "#f6e928",
+    "sf": "#ed6094",
+    "fg": "#050500",
+    "ac": "#040600"
+   },
+   "form": "two-block",
+   "violations": [
+    "I3.collapse-not-sanctioned"
+   ],
+   "ms": {
+    "decode": 95,
+    "trees": 1749,
+    "retention": 21,
+    "patches": 5678,
+    "pigments": 3809,
+    "field": 260,
+    "text": 2319,
+    "seating": 45,
+    "guide-stop": 0,
+    "validate": 409
+   },
+   "rolesSame": false
+  },
+  "cover": "music-artworks/2/1/b/21bebfd319e1d7a27648b317a5c09139.png",
+  "native": {
+   "pigments": 324,
+   "roles": {
+    "bg": "#f6e928",
+    "sf": "#ed6094",
+    "fg": "#040600",
+    "ac": "#010000"
+   },
+   "ms": {
+    "decode": 59,
+    "trees": 2735,
+    "retention": 36,
+    "patches": 5737,
+    "pigments": 2037,
+    "field": 427,
+    "text": 4303,
+    "seating": 63,
+    "guide-stop": 0,
+    "validate": 424
+   },
+   "form": "two-block",
+   "violations": []
+  }
+ },
+ {
+  "640": {
+   "pigments": 364,
+   "roles": {
+    "bg": "#fffdf6",
+    "sf": "#fffdf6",
+    "fg": "#000000",
+    "ac": "#2b1e15"
+   },
+   "form": "flat",
+   "violations": [],
+   "ms": {
+    "decode": 106,
+    "trees": 622,
+    "retention": 15,
+    "patches": 708,
+    "pigments": 331,
+    "field": 211,
+    "text": 2132,
+    "seating": 23,
+    "guide-stop": 0,
+    "validate": 315
+   },
+   "rolesSame": false
+  },
+  "1024": {
+   "pigments": 579,
+   "roles": {
+    "bg": "#fffdf6",
+    "sf": "#fffdf6",
+    "fg": "#000000",
+    "ac": "#0b0200"
+   },
+   "form": "flat",
+   "violations": [],
+   "ms": {
+    "decode": 125,
+    "trees": 1820,
+    "retention": 38,
+    "patches": 1672,
+    "pigments": 912,
+    "field": 321,
+    "text": 11566,
+    "seating": 41,
+    "guide-stop": 0,
+    "validate": 325
+   },
+   "rolesSame": false
+  },
+  "cover": "music-artworks/2/c/e/2ce31cb74501ca05c417ba63b26d6a89.png",
+  "native": {
+   "pigments": 834,
+   "roles": {
+    "bg": "#fffcf3",
+    "sf": "#fffcf3",
+    "fg": "#000000",
+    "ac": "#050100"
+   },
+   "ms": {
+    "decode": 79,
+    "trees": 3520,
+    "retention": 62,
+    "patches": 2345,
+    "pigments": 512,
+    "field": 518,
+    "text": 27473,
+    "seating": 62,
+    "guide-stop": 0,
+    "validate": 323
+   },
+   "form": "flat",
+   "violations": []
+  }
+ }
+]
