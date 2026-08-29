@@ -241,7 +241,7 @@ export const candidateId = "a-field-first" // v0.0: P5 v0.9.2 substrate ported v
  * round-4 silent STRONGs are byte-identical. What the gate does **not** move is `9646be9b20`: it is
  * not a pool gate, so round 4's identity ask stays open (`tests/assignment.test.ts`).
  */
-export const ALGORITHM_VERSION = "a-field-first-0.3.1"
+export const ALGORITHM_VERSION = "a-field-first-0.4.0"
 /** Milestone 4 switch: "pixels" (new) | "regions" (v0.2.0 path; byte-identity guarded). */
 export const FAMILY_PARTITION: "pixels" | "regions" = (process.env.A_FAMILY_PARTITION as "pixels" | "regions") || "regions" // v0.3.1: "pixels" measured WORSE on 600 trials (robustness-v0.3.json); default back to the v0.2.0 path // P5 v0.9.2 substrate + Arm A figure stage, bounded discovery, geometric retreat
 /** [HELD] Arm A — long edge of the discovery raster (marks/families/retreat). P5 measured its mark read at 0.66 s here. */
@@ -652,8 +652,8 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 		? buildFamiliesFromPixels(rasterD, overlayFitD, inventory)
 		: buildFamilies(marks!, rasterD, fitD, inventory)
 
-	const assemble = (state: "as-decided" | "flat" | "surface-collapsed", fgColor: PaletteColor, acColor: PaletteColor | null) => {
-		const stateSurface = state === "surface-collapsed" ? background : surface
+	const assemble = (state: "as-decided" | "flat" | "surface-from-family" | "surface-collapsed", fgColor: PaletteColor, acColor: PaletteColor | null, surfaceOverride: PaletteColor | null = null) => {
+		const stateSurface = state === "surface-collapsed" ? background : state === "surface-from-family" ? (surfaceOverride ?? background) : surface
 		const stateGradient = state === "as-decided" && publishGradient && stateSurface.hex !== background.hex
 		const stateStops: GradientStop[] = stateGradient ? stops : [{ color: background, position: 0 }, { color: stateSurface, position: 1 }]
 		const ac = acColor === null || sameColor(fgColor, acColor) ? fgColor : acColor
@@ -694,7 +694,9 @@ export async function analyzeImage(imagePath: string): Promise<Analysis> {
 		}
 	}
 	// The relaxation state the election settled on rewrites the field half, field first.
-	const relaxedSurface = choice.state === "surface-collapsed" || choice.state === "escape" ? background : surface
+	const relaxedSurface = choice.state === "surface-collapsed" || choice.state === "escape"
+		? background
+		: choice.state === "surface-from-family" ? (choice.surface?.color ?? background) : surface
 	const relaxedGradient = choice.state === "as-decided" && publishGradient && relaxedSurface.hex !== background.hex
 	const relaxedStops: GradientStop[] = relaxedGradient ? stops : [{ color: background, position: 0 }, { color: relaxedSurface, position: 1 }]
 	const accentCollapses = accentCandidate === null || sameColor(foreground, accentCandidate)

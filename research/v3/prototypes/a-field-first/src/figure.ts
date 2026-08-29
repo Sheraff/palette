@@ -46,6 +46,12 @@ import type { TextEvidence } from "./text.ts"
 export const SPAN_MIN = 0.20
 /** [HELD] — a family holding this fraction of the image's pixels is eligible regardless of span. */
 export const MASS_MIN = 0.003
+/** Milestone 5 switch: a mark family may take the surface seat (flat) before the surface collapses. */
+export const SURFACE_FROM_FAMILY = (process.env.A_SURFACE_FROM_FAMILY ?? "on") !== "off"
+/** [HELD] milestone 5 — a family must hold this share of the image to be offered the surface seat (a field is large). */
+export const SURFACE_FAMILY_MIN_MASS = 0.02
+/** Milestone 5 (partition candidate ii): family representative from the population of its members' pixels, not the leader region's. */
+export const POPULATION_REPRESENTATIVE = (process.env.A_POPULATION_REPRESENTATIVE ?? "on") !== "off"
 /** [HELD] — field membership for the ink statistic's ground mask: IRLS weight at or above this. */
 const GROUND_WEIGHT = 0.5
 
@@ -66,16 +72,20 @@ export type Family = Readonly<{
 	eligible: boolean
 }>
 
-export type RelaxationState = "as-decided" | "flat" | "surface-collapsed" | "escape"
+export type RelaxationState = "as-decided" | "flat" | "surface-from-family" | "surface-collapsed" | "escape"
 
 export type FigureChoice = Readonly<{
 	state: RelaxationState
 	foreground: Family | null
 	accent: Family | null
+	/** milestone 5: the family seated as surface under "surface-from-family", else null */
+	surface: Family | null
 	families: readonly Family[]
 	feasibleForegrounds: number
 	/** validator refusals seen while enumerating, by violation code (diagnostic) */
 	refusals: Record<string, number>
+	/** per relaxation state: how many eligible families cleared the text floor, and the refusal codes seen (diagnostic) */
+	trace: Record<string, { clearedFloor: number; refusals: Record<string, number> }>
 }>
 
 export function buildFamilies(
@@ -123,7 +133,30 @@ export function buildFamilies(
 			chroma = Math.max(chroma, m.chroma)
 		}
 		const span = maxX < 0 ? 0 : Math.hypot(maxX - minX + 1, maxY - minY + 1) / diagonal
-		const eligibleByShape = !l.offArtwork && (span >= SPAN_MIN || mass >= MASS_MIN)
+		let color = l.color
+		let lab = l.lab
+		let offArtwork = l.offArtwork
+		if (POPULATION_REPRESENTATIVE) {
+			// Per-channel median over every member pixel, then the most massive exact triple inside the
+			// pooled bar of it, looked up in the full-resolution inventory (else snapped).
+			const Ls: number[] = [], As: number[] = [], Bs: number[] = []
+			for (let i = 0; i < support.length; i++) if (support[i] === 1) { Ls.push(raster.lab[i * 3]); As.push(raster.lab[i * 3 + 1]); Bs.push(raster.lab[i * 3 + 2]) }
+			if (Ls.length > 0) {
+				const med = (v: number[]) => { const t = v.slice().sort((x, y) => x - y); return t[Math.floor((t.length - 1) / 2)] }
+				const centre: OkLab = [med(Ls), med(As), med(Bs)]
+				const counts = new Map<number, number>()
+				for (let i = 0; i < support.length; i++) {
+					if (support[i] !== 1) continue
+					const pl: OkLab = [raster.lab[i * 3], raster.lab[i * 3 + 1], raster.lab[i * 3 + 2]]
+					if (okLabDistance(pl, centre) < POOLED_SAME_COLOR_BAR) counts.set(raster.packed[i], (counts.get(raster.packed[i]) ?? 0) + 1)
+				}
+				let best = -1, bestCount = -1
+				for (const [k, c] of counts) if (c > bestCount || (c === bestCount && k < best)) { best = k; bestCount = c }
+				if (best >= 0 && inventory.has(best)) { color = colorFromRgb(unpackRgb(best)); lab = centre; offArtwork = false }
+				else { const snap = snapToArtwork(centre, inventory, POOLED_SAME_COLOR_BAR); color = colorFromRgb(snap.rgb); lab = snap.lab; offArtwork = snap.offArtwork }
+			}
+		}
+		const eligibleByShape = !offArtwork && (span >= SPAN_MIN || mass >= MASS_MIN)
 		// Evidence is computed only for eligible families: an ineligible family never reaches a
 		// seat, and hundreds of one-pixel families each cost a full-raster pass otherwise.
 		const ink = eligibleByShape ? inkStatistics(support, ground, width, height) : { closedPixels: 0, erosionMortality: 0, groundAdjacency: 0 }
@@ -132,9 +165,9 @@ export function buildFamilies(
 		const textLike = text.rows > 0
 		return {
 			id,
-			color: l.color,
-			lab: l.lab,
-			offArtwork: l.offArtwork,
+			color,
+			lab,
+			offArtwork,
 			massFraction: mass,
 			span,
 			chroma,
@@ -245,6 +278,8 @@ export type Assemble = (
 	state: Exclude<RelaxationState, "escape">,
 	foreground: PaletteColor,
 	accent: PaletteColor | null,
+	/** milestone 5: the family colour that takes the surface seat under "surface-from-family" */
+	surfaceOverride?: PaletteColor | null,
 ) => { palette: Palette; stops: readonly GradientStop[] }
 
 /**
@@ -258,16 +293,27 @@ export function electFigure(
 	surfaceAlreadyCollapsed: boolean,
 ): FigureChoice {
 	const eligible = families.filter((f) => f.eligible)
+	// Milestone 5: when the field stage found no surface (collapsed upstream), a mark family with
+	// real support may take the surface seat, flat, before the surface is given up.
 	const states: Exclude<RelaxationState, "escape">[] = surfaceAlreadyCollapsed
-		? ["surface-collapsed"]
-		: ["as-decided", "flat", "surface-collapsed"]
+		? (SURFACE_FROM_FAMILY ? ["surface-from-family", "surface-collapsed"] : ["surface-collapsed"])
+		: (SURFACE_FROM_FAMILY ? ["as-decided", "flat", "surface-from-family", "surface-collapsed"] : ["as-decided", "flat", "surface-collapsed"])
 	const textFloor = floors.minTextContrast.effectiveRawMagnitude
 	const accentFloor = floors.minAccentContrast.effectiveRawMagnitude
 	const refusals: Record<string, number> = {}
+	const trace: Record<string, { clearedFloor: number; refusals: Record<string, number> }> = {}
 
 	for (const state of states) {
+		// Surface candidates for "surface-from-family": eligible families by mass, largest first; the
+		// validator decides distinctness from the background. Other states: one pass with no override.
+		let feasibleForegrounds = 0
+		const surfaceOptions: (Family | null)[] = state === "surface-from-family"
+			? eligible.filter((f) => f.massFraction >= SURFACE_FAMILY_MIN_MASS).sort((a, b) => b.massFraction - a.massFraction)
+			: [null]
+		for (const surfaceFamily of surfaceOptions) {
+		const surfaceColor = surfaceFamily?.color ?? null
 		// Foreground candidates, ordered: ink → legibility → mass → chroma.
-		const probe = assemble(state, eligible[0]?.color ?? colorFromRgb([0, 0, 0]), null).stops
+		const probe = assemble(state, eligible[0]?.color ?? colorFromRgb([0, 0, 0]), null, surfaceColor).stops
 		const scored = eligible
 			.map((f) => ({ f, contrast: minTextContrast(f.color, probe) }))
 			.filter((s) => s.contrast >= textFloor)
@@ -277,24 +323,30 @@ export function electFigure(
 				b.contrast - a.contrast ||
 				b.f.massFraction - a.f.massFraction ||
 				b.f.chroma - a.f.chroma)
-		let feasibleForegrounds = 0
+		trace[state] = { clearedFloor: scored.length, refusals: {} }
 		// The accent conjunction is a property of (family, ramp): computed once per state, not per pair.
 		const visibleAccents = eligible
 			.filter((a) => accentVisible(a.color, probe, accentFloor))
 			.sort((a, b) => b.massFraction - a.massFraction || b.chroma - a.chroma)
 		for (const { f: fg } of scored) {
+			if (surfaceFamily !== null && fg.id === surfaceFamily.id) continue
 			// Accent candidates for this foreground: mass → chroma among visible families other than it.
-			const accents = visibleAccents.filter((a) => a.id !== fg.id)
+			const accents = visibleAccents.filter((a) => a.id !== fg.id && (surfaceFamily === null || a.id !== surfaceFamily.id))
 			for (const accent of [...accents, null]) {
-				const { palette } = assemble(state, fg.color, accent?.color ?? null)
+				const { palette } = assemble(state, fg.color, accent?.color ?? null, surfaceColor)
 				const verdict = validatePalette(palette)
 				if (verdict.valid) {
-					return { state, foreground: fg, accent, families, feasibleForegrounds: feasibleForegrounds + 1, refusals }
+					return { state, foreground: fg, accent, surface: surfaceFamily, families, feasibleForegrounds: feasibleForegrounds + 1, refusals, trace }
 				}
-				for (const v of verdict.violations) refusals[(v as any).code ?? String(v)] = (refusals[(v as any).code ?? String(v)] ?? 0) + 1
+				for (const v of verdict.violations) {
+					const code = (v as any).code ?? String(v)
+					refusals[code] = (refusals[code] ?? 0) + 1
+					trace[state].refusals[code] = (trace[state].refusals[code] ?? 0) + 1
+				}
 			}
+		}
 		}
 		if (feasibleForegrounds > 0) break
 	}
-	return { state: "escape", foreground: null, accent: null, families, feasibleForegrounds: 0, refusals }
+	return { state: "escape", foreground: null, accent: null, surface: null, families, feasibleForegrounds: 0, refusals, trace }
 }
