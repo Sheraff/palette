@@ -227,6 +227,25 @@ collapses come from the relaxation ladder's `surface-collapsed` state (election 
 the as-decided field, most plausibly distinctness against the surface/stops, and the ladder gave up
 the surface rather than the foreground candidate. Recorded; the plausible cause is untested.
 
+## Results — milestone 4: the pixel-population partition is WORSE; reverted (v0.3.1)
+
+`measurements/robustness-v0.3.json` (600 trials, % moved) v0.3.0 vs v0.2.0: pairs **82.5** (77.0) ·
+q92 **61** (32) · q85 **72** (55) · q75 **80** (59) · dither **72** (36); roles bg 20.3 (20.3) · sf 22.0
+(20.7) · **fg 55.2 (42.7)** · **accent 52.2 (43.2)**; ratio 1.02. Every perturbation arm roughly
+doubled. Reading: binning *all* residual pixels at half the pooled bar makes every JPEG/dither
+noise pixel a family member, and leader linkage by bin mass is itself order-sensitive, so the
+partition is re-seeded by noise even more than by region churn. The attribution was right about
+*where* the instability is; this was the wrong fix. v0.3.1 puts the default back on the v0.2.0
+region path (byte-identical on demo-20, 20/20); the pixel path stays behind `A_FAMILY_PARTITION=pixels`
+as a measured negative. Next candidates for the partition, not built: (i) bins at a coarser edge
+with a mass floor per bin before linkage (noise pixels never seed), (ii) linkage over mark
+regions but with the family representative as a population statistic (the other half of the
+attribution's prescription, untested on its own).
+
+**Cost, quiet machine (load 2.0–2.9), single worker, v0.3.1:** demo-20 (300²) median **222 ms**,
+p95 526 ms; 640² stages decode 70 / fit 50 / components 376 / marks 627 ms; **1500² 2.5 s; 3000²
+6.7 s.** The milestone-3 "3–5 s at 300²" was contention, not the detector.
+
 ## Open items (v0.2.0)
 
 - Robustness v0.2.0 (600 trials, % moved): pairs 77.0 · q92 32 · q85 55 · q75 59 · dither 36; roles
