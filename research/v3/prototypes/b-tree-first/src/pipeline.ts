@@ -28,6 +28,12 @@ export type DecodedImage = Readonly<{
 	levels: Int32Array
 	/** OKLab per pixel (L, a, b interleaved), float32, raster order. B-EDIT: shared table, no per-stage caches. */
 	lab: Float32Array
+	/**
+	 * B-EDIT (bounded discovery): when the decode was downscaled for structure discovery, the native
+	 * raster and, per native pixel, the index of the discovery pixel it maps to. Publication snaps to
+	 * these pixels; nothing above them is ever published. Absent when no downscale happened.
+	 */
+	full?: Readonly<{ width: number; height: number; packed: Int32Array; toDiscovery: Int32Array }>
 }>
 
 /** Unpack a colour packed as `r << 16 | g << 8 | b`. */
@@ -47,19 +53,28 @@ export function unpack(packed: number): Rgb8 {
  * colour, rather than per pixel: covers repeat colours heavily and the cube roots are the expensive
  * part of the pass.
  */
-export async function decodeImage(imagePath: string): Promise<DecodedImage> {
+export async function decodeImage(imagePath: string, discoveryMaxEdge: number = Number.POSITIVE_INFINITY): Promise<DecodedImage> {
 	const image = sharp(imagePath)
 	const metadata = await image.metadata()
 	if (metadata.width === undefined || metadata.height === undefined) {
 		throw new TosCandidateError(`no header dimensions for ${imagePath}`)
 	}
 
-	const { data, info } = await image.toColourspace("srgb").raw().toBuffer({ resolveWithObject: true })
+	// B-EDIT (bounded discovery): the native raster is always decoded (it is what gets published and
+	// what invariant 2 checks); when its long edge exceeds `discoveryMaxEdge` a downscaled copy is
+	// decoded beside it and every stage below runs on the copy. Scale-free statistics make the copy a
+	// legitimate place to read *structure*; colours are never read from it for publication.
+	const nativeRaw = await sharp(imagePath).toColourspace("srgb").raw().toBuffer({ resolveWithObject: true })
+	const longEdge = Math.max(metadata.width, metadata.height)
+	const downscaled = longEdge > discoveryMaxEdge
+	const { data, info } = downscaled
+		? await sharp(imagePath).resize({ width: metadata.width >= metadata.height ? discoveryMaxEdge : undefined, height: metadata.height > metadata.width ? discoveryMaxEdge : undefined, fit: "inside", kernel: "lanczos3" }).toColourspace("srgb").raw().toBuffer({ resolveWithObject: true })
+		: nativeRaw
 	const channels = info.channels
 	if (channels !== 3 && channels !== 4) {
 		throw new TosCandidateError(`unsupported channel count ${channels} for ${imagePath}`)
 	}
-	if (info.width !== metadata.width || info.height !== metadata.height) {
+	if (!downscaled && (info.width !== metadata.width || info.height !== metadata.height)) {
 		throw new TosCandidateError(
 			`decoder returned ${info.width}x${info.height} for ${imagePath} but the header says ${metadata.width}x${metadata.height}`,
 		)
@@ -111,7 +126,34 @@ export async function decodeImage(imagePath: string): Promise<DecodedImage> {
 		levels[pixel] = Math.round(clamped * (L_LEVEL_COUNT - 1))
 	}
 
-	return { width: info.width, height: info.height, format: metadata.format ?? "unknown", packed, levels, lab }
+	if (!downscaled) return { width: info.width, height: info.height, format: metadata.format ?? "unknown", packed, levels, lab }
+
+	// Native view: exact pixels, transparency refused, plus the map onto the discovery raster.
+	const nativeChannels = nativeRaw.info.channels
+	const nativeCount = nativeRaw.info.width * nativeRaw.info.height
+	const nativePacked = new Int32Array(nativeCount)
+	const toDiscovery = new Int32Array(nativeCount)
+	const sx = info.width / nativeRaw.info.width
+	const sy = info.height / nativeRaw.info.height
+	for (let y = 0, pixel = 0, offset = 0; y < nativeRaw.info.height; y += 1) {
+		const dy = Math.min(info.height - 1, Math.floor((y + 0.5) * sy))
+		for (let x = 0; x < nativeRaw.info.width; x += 1, pixel += 1, offset += nativeChannels) {
+			if (nativeChannels === 4 && nativeRaw.data[offset + 3] !== 255) {
+				throw new TosCandidateError(`${imagePath} has at least one transparent pixel; the contract refuses transparent input`)
+			}
+			nativePacked[pixel] = (nativeRaw.data[offset] << 16) | (nativeRaw.data[offset + 1] << 8) | nativeRaw.data[offset + 2]
+			toDiscovery[pixel] = dy * info.width + Math.min(info.width - 1, Math.floor((x + 0.5) * sx))
+		}
+	}
+	return {
+		width: info.width,
+		height: info.height,
+		format: metadata.format ?? "unknown",
+		packed,
+		levels,
+		lab,
+		full: { width: nativeRaw.info.width, height: nativeRaw.info.height, packed: nativePacked, toDiscovery },
+	}
 }
 
 // ---------------------------------------------------------------------------------------------

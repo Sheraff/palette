@@ -12,7 +12,8 @@ import { DEFAULT_CONTRAST_PARAMETERS, resolveContrastParameters, validatePalette
 import type { GradientStop, Palette, PixelAccessor, Rgb8, Violation } from "../../../src/contract/types.ts"
 import { hashFileBytes } from "../../../src/devloop/code-version.ts"
 import type { CandidatePalette } from "../../../src/devloop/types.ts"
-import { ALGORITHM_VERSION, PREPROCESSING_VERSION } from "./arm-constants.ts"
+import { ALGORITHM_VERSION, DISCOVERY_MAX_EDGE, PREPROCESSING_VERSION } from "./arm-constants.ts"
+import { cloudFromCounts, representativeColor } from "./pipeline.ts"
 import { findCanvas, type Canvas } from "./canvas.ts"
 import { readField, type FieldReading } from "./field.ts"
 import { type GuideStopReport, guideStop } from "./gradient/guide-stop.ts"
@@ -48,11 +49,29 @@ export type Diagnostics = Readonly<{
 }>
 
 function accessorOf(image: DecodedImage): PixelAccessor {
+	const view = image.full ?? image
 	return {
-		width: image.width,
-		height: image.height,
-		getPixel: (x, y) => unpack(image.packed[y * image.width + x]),
+		width: view.width,
+		height: view.height,
+		getPixel: (x, y) => unpack(view.packed[y * view.width + x]),
 	}
+}
+
+/**
+ * B-EDIT (bounded discovery): the exact native triple a pigment publishes — the bar-density
+ * representative of the native pixels mapping onto the pigment's discovery pixels. Identity when no
+ * downscale happened. Falls back to the discovery colour only if it is itself a native pixel.
+ */
+function snapToNative(image: DecodedImage, pigmentOfPixel: Int32Array, pigment: number, fallback: Rgb8): Rgb8 {
+	if (!image.full || pigment < 0) return fallback
+	const counts = new Map<number, number>()
+	const { packed, toDiscovery } = image.full
+	for (let pixel = 0; pixel < packed.length; pixel += 1) {
+		if (pigmentOfPixel[toDiscovery[pixel]] !== pigment) continue
+		counts.set(packed[pixel], (counts.get(packed[pixel]) ?? 0) + 1)
+	}
+	if (counts.size === 0) return fallback
+	return representativeColor(cloudFromCounts(counts))
 }
 
 export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnostics> {
@@ -62,7 +81,7 @@ export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnos
 	}
 
 	let started = performance.now()
-	const image = await decodeImage(imagePath)
+	const image = await decodeImage(imagePath, DISCOVERY_MAX_EDGE)
 	const inputContentHash = await hashFileBytes(imagePath)
 	tick("decode", started)
 
@@ -104,6 +123,8 @@ export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnos
 	started = performance.now()
 	let stops: GradientStop[] = seating.seating.stops.slice()
 	let guide: GuideStopReport | null = null
+	const guideStopPigment = new Map<string, number>()
+	for (const pigment of pigments) guideStopPigment.set(colorFromRgb(pigment.repr).hex, pigment.id)
 	const publishesRamp = seating.seating.form === "ramp" && !seating.seating.surfaceCollapsed
 	if (publishesRamp) {
 		const candidates = pigments
@@ -116,23 +137,35 @@ export async function paletteWithDiagnostics(imagePath: string): Promise<Diagnos
 	tick("guide-stop", started)
 
 	const s = seating.seating
-	const background = colorFromRgb(s.background)
-	const surface = colorFromRgb(s.surface)
-	const foreground = colorFromRgb(s.foreground)
-	const accent = colorFromRgb(s.accent)
+	// Publication snaps every seat to the native raster (identity without a downscale). A collapsed
+	// seat snaps to the same pigment as its partner, so exact equality survives.
+	const bgRgb = snapToNative(image, pigmentOfPixel, s.backgroundPigment, s.background)
+	const sfRgb = s.surfaceCollapsed ? bgRgb : snapToNative(image, pigmentOfPixel, s.surfacePigment, s.surface)
+	const fgRgb = s.escape ? s.foreground : snapToNative(image, pigmentOfPixel, s.foregroundPigment, s.foreground)
+	const acRgb = s.accentCollapsed ? fgRgb : snapToNative(image, pigmentOfPixel, s.accentPigment, s.accent)
+	if (image.full) {
+		stops = stops.map((stop, index) =>
+			index === 0 ? { color: colorFromRgb(bgRgb), position: 0 } : index === stops.length - 1 ? { color: colorFromRgb(sfRgb), position: 1 } : { color: colorFromRgb(snapToNative(image, pigmentOfPixel, guideStopPigment.get(stop.color.hex) ?? -1, stop.color.rgb)), position: stop.position },
+		)
+	}
+	const background = colorFromRgb(bgRgb)
+	const surface = colorFromRgb(sfRgb)
+	const foreground = colorFromRgb(fgRgb)
+	const accent = colorFromRgb(acRgb)
 	const palette: Palette = {
 		contractVersion: CONTRACT_VERSION,
 		roles: { background, surface, foreground, accent },
 		gradient: publishesRamp ? { stops: stops as unknown as readonly [GradientStop, GradientStop, ...GradientStop[]] } : null,
-		collapse: { surfaceCollapsed: surface.hex === background.hex, accentCollapsed: accent.hex === foreground.hex },
+		collapse: { surfaceCollapsed: s.surfaceCollapsed, accentCollapsed: s.accentCollapsed },
 		escape: s.escape ? { role: s.escape.role, color: s.escape.color as never } : null,
 		contrast: resolveContrastParameters(DEFAULT_CONTRAST_PARAMETERS),
 		metadata: {
 			algorithmVersion: ALGORITHM_VERSION,
 			preprocessingVersion: PREPROCESSING_VERSION,
 			inputContentHash,
-			sourceRendition: { path: imagePath, width: image.width, height: image.height, format: image.format },
-			processedSize: { width: image.width, height: image.height },
+			sourceRendition: { path: imagePath, width: (image.full ?? image).width, height: (image.full ?? image).height, format: image.format },
+			// The native size: discovery ran on a bounded copy, but every published pixel is native.
+			processedSize: { width: (image.full ?? image).width, height: (image.full ?? image).height },
 		},
 	}
 

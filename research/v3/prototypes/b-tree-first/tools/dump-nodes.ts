@@ -9,7 +9,7 @@
  * the falsifier's control is the same set of exact triples P2's run was judged against and the two
  * reachability numbers are comparable. This arm's own retention has no area floor.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs"
 import { dirname, isAbsolute, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { rgbToHex } from "../../../src/contract/color.ts"
@@ -22,26 +22,27 @@ const args = process.argv.slice(2)
 const setPath = args[args.indexOf("--set") + 1]
 const outPath = args[args.indexOf("--out") + 1]
 const lines = readFileSync(resolve(setPath), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
-const out: string[] = []
+// Appended per line and resumable, so a killed run loses nothing.
+mkdirSync(dirname(resolve(outPath)), { recursive: true })
+const done = new Set(existsSync(resolve(outPath)) ? readFileSync(resolve(outPath), "utf8").split("\n").filter(Boolean).map((l) => (JSON.parse(l) as { imagePath: string }).imagePath) : [])
+let written = done.size
 for (const line of lines) {
+	if (done.has(line)) continue
 	const path = isAbsolute(line) ? line : resolve(REPO, line)
 	try {
 		const d = await paletteWithDiagnostics(path)
-		out.push(
-			JSON.stringify({
+		appendFileSync(resolve(outPath), JSON.stringify({
 				imagePath: line,
 				pipeline: "b-tree-first",
 				width: d.image.width,
 				height: d.image.height,
 				areaFloor: MIN_NODE_AREA_FRACTION,
 				nodes: d.pigments.map((pigment) => ({ id: pigment.id, parent: null, areaFraction: pigment.areaFraction, depth: null, repr: rgbToHex(pigment.repr) })),
-			}),
-		)
+			}) + "\n")
+		written += 1
 	} catch (error) {
 		process.stderr.write(`\n${line}: ${(error as Error).message}\n`)
 	}
 	process.stderr.write(".")
 }
-mkdirSync(dirname(resolve(outPath)), { recursive: true })
-writeFileSync(resolve(outPath), out.join("\n") + "\n")
-console.log(`\n${out.length} lines → ${outPath}`)
+console.log(`\n${written} lines → ${outPath}`)

@@ -15,7 +15,7 @@
  *
  *     node --experimental-strip-types tools/churn.ts [--limit N] --out <file.json>
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { okLabDistance } from "../../../src/contract/color.ts"
@@ -36,9 +36,15 @@ const cacheDir = resolve(V3, "data/robustness/cache")
 const arm = armByName("dither-lsb1")
 
 type Row = { artworkId: string; pigments: [number, number]; unmatchedLarge: number; matchedAreaFraction: number; canvasSame: boolean; churn: boolean }
-const rows: Row[] = []
+// Rows are appended to a sidecar JSONL as they land and resumed from it, so a killed run loses
+// nothing and re-running never recomputes a cover.
+const sidecar = resolve(outPath).replace(/\.json$/, ".rows.jsonl")
+mkdirSync(dirname(sidecar), { recursive: true })
+const rows: Row[] = existsSync(sidecar) ? readFileSync(sidecar, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line) as Row) : []
+const done = new Set(rows.map((row) => row.artworkId))
 const covers = [...set.covers].sort((a, b) => a.artworkId.localeCompare(b.artworkId)).slice(0, limit)
 for (const cover of covers) {
+	if (done.has(cover.artworkId)) continue
 	const files = await materializeArm(resolve(REPO, cover.path), cover.sha256, arm, cacheDir)
 	const a = await paletteWithDiagnostics(files.baselinePath)
 	const b = await paletteWithDiagnostics(files.perturbedPath)
@@ -78,6 +84,7 @@ for (const cover of covers) {
 		la.nodeMaxX[a.canvas.node] === lb.nodeMaxX[b.canvas.node] &&
 		la.nodeMaxY[a.canvas.node] === lb.nodeMaxY[b.canvas.node]
 	rows.push({ artworkId: cover.artworkId, pigments: [a.pigments.length, b.pigments.length], unmatchedLarge, matchedAreaFraction, canvasSame, churn: unmatchedLarge > 0 })
+	appendFileSync(sidecar, JSON.stringify(rows[rows.length - 1]) + "\n")
 	process.stderr.write(rows[rows.length - 1].churn ? "X" : ".")
 }
 const churned = rows.filter((row) => row.churn).length

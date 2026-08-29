@@ -135,3 +135,14 @@ export const PATCH_DISTANCE_TRANSFORM_BUDGET = 8
  * at the loosest bar). `[DERIVED]`.
  */
 export const PIGMENT_GRID_CELL_IS_LARGEST_BAR = true
+
+/**
+ * **Bounded discovery.** Structure (trees, retention, patches, pigments, canvas, field, marks,
+ * seating) is read from a copy whose long edge is at most this many pixels; every published colour
+ * is then snapped to the exact native pixels that map onto its pigment, and validation runs on the
+ * native raster. `[MEASURED]` — the native three-lane tree at 3000² did not complete in 62 minutes
+ * at 14.7 GB (`measurements/cost-3000.txt`); the population lost against the native build is
+ * measured in `measurements/discovery-loss.json` for 640 and 1024. Override for measurement with
+ * `B_DISCOVERY_MAX_EDGE`.
+ */
+export const DISCOVERY_MAX_EDGE = Number(process.env.B_DISCOVERY_MAX_EDGE ?? 1024)

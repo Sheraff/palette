@@ -82,3 +82,22 @@ collapse → escape → P2 guide stop → hard-mode validation with source suppo
 - Text groups on 20/20 demo covers needs a precision check against P2's 16/20.
 - Two-block vs figure-on-field distinction rests on `FIELD_AREA_FRACTION` (0.1, `[UNCALIBRATED]`).
 - F1 and F2 results: below, once run.
+
+## Results landed by the milestone-1 report (2026-08-29, evening)
+
+- **F1 pigment churn (partial, n=34 of 100, run still going, resumable):** 1/34 covers churned
+  (2.9%) against the 10% bar; matched-area < 0.95 on 6/34 (diagnostic); canvas node bbox moved
+  0/34. Not fired at n=34; final n=100 in `measurements/churn-dither.json` when it lands.
+- **F2 reachability (partial, 79 of 173 endorsed artworks, dump still going):** 629/639 endorsed
+  slots reachable from pigments = **98.4%** [97.1–99.1] vs P2's 91.9%; falsifier rate 0/639;
+  control at the same 0.0005 floor 48.8%. NOT FALSIFIED. `measurements/reachability-partial.json`.
+- **3000² native: NOT COMPLETED** — killed after 62 min wall at 14.7 GB RSS (the build review's
+  60–90 s was optimistic by ~50×). Datum in `measurements/cost-3000.txt`. **Mitigation built:**
+  bounded discovery (`DISCOVERY_MAX_EDGE`, default 1024): structure on a ≤N-px copy, every
+  published colour snapped to the exact native pixels mapping onto its pigment, validation on the
+  native raster. Smoke test at 640 on the 1280² cover: bg/sf/fg identical to native, accent
+  differs (`#7a563c` vs `#120f16`), 0 violations. Population-loss measurement (native vs 640 vs
+  1024, four ≥1000-px covers) and the 3000² cover at 1024 are running detached →
+  `measurements/discovery-loss.json`, `cost-3000-at-1024.json`.
+- Tree tests (P2's brute-force / reconstruction / determinism): 6/6 pass on the copied tree.
+- Demo-20 palettes byte-identical before/after every cost refactor (sweep diff 0).
