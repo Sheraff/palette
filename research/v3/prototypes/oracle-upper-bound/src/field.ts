@@ -217,33 +217,39 @@ function packedOf(rgb: Rgb8): number {
 
 export function readField(
 	image: DecodedImage,
-	/** O-EDIT: the canvas is the oracle's **ground** — the image minus subject ∪ text ∪ badge ∪ frame. */
-	groundMask: Uint8Array,
+	/**
+	 * O-EDIT: the canvas is the oracle's **residual** — the image minus subject ∪ text ∪ badge.
+	 * It is a field-enriched population, **not** a background (`RESIDUAL_PURITY_VERDICT.md`: R-3 not
+	 * adopted, 0.40–0.56 pure against a 0.75 bar). Everything below is Arm B's field reader, and it
+	 * is the thing under test: with the figure removed, does the existing reader find the ground?
+	 * The Tukey IRLS fit is what has to survive the caption the subtraction missed.
+	 */
+	residualMask: Uint8Array,
 	pigments: Pigment[],
 	pigmentOfPixel: Int32Array,
 ): FieldReading {
 	const { width, height } = image
 	const pixelCount = width * height
 	// O-EDIT: Arm B walks a tree of shapes to a canvas node by majority descent, then reads the field
-	// on that node's shape. This arm is given the ground and does not have to find it — that
-	// substitution *is* the experiment. Everything below is Arm B's file, verbatim.
-	const canvasMask = groundMask
+	// on that node's shape. This arm substitutes the oracle's residual for that node and changes
+	// nothing else — that substitution *is* the experiment.
+	const canvasMask = residualMask
 	let canvasCount = 0
-	let groundMinX = width
-	let groundMaxX = -1
-	let groundMinY = height
-	let groundMaxY = -1
+	let residualMinX = width
+	let residualMaxX = -1
+	let residualMinY = height
+	let residualMaxY = -1
 	for (let y = 0; y < height; y += 1) {
 		for (let x = 0; x < width; x += 1) {
 			if (canvasMask[y * width + x] === 0) continue
 			canvasCount += 1
-			if (x < groundMinX) groundMinX = x
-			if (x > groundMaxX) groundMaxX = x
-			if (y < groundMinY) groundMinY = y
-			if (y > groundMaxY) groundMaxY = y
+			if (x < residualMinX) residualMinX = x
+			if (x > residualMaxX) residualMaxX = x
+			if (y < residualMinY) residualMinY = y
+			if (y > residualMaxY) residualMaxY = y
 		}
 	}
-	if (canvasCount === 0) throw new Error("the ground is empty; readRegions must relax before readField is called")
+	if (canvasCount === 0) throw new Error("the residual is empty; readRegions must relax before readField is called")
 
 	// Pixel OKLab from the shared table.
 	const lab = (pixel: number): OkLab => [image.lab[pixel * 3], image.lab[pixel * 3 + 1], image.lab[pixel * 3 + 2]]
@@ -290,11 +296,11 @@ export function readField(
 	const barScale = sameColorBar(bgColorForBar, bgColorForBar) // regional bar of a reference colour; only scales diagnostics
 	const marginBars = (rms0 - rms1) / barScale
 
-	// Span across the ground bbox corners (O-EDIT: the ground, not a tree node).
-	const minX = nx(groundMinX)
-	const maxX = nx(groundMaxX)
-	const minY = ny(groundMinY)
-	const maxY = ny(groundMaxY)
+	// Span across the residual bbox corners (O-EDIT: the residual, not a tree node).
+	const minX = nx(residualMinX)
+	const maxX = nx(residualMaxX)
+	const minY = ny(residualMinY)
+	const maxY = ny(residualMaxY)
 	const corners: OkLab[] = [fieldAt(order1, minX, minY), fieldAt(order1, maxX, minY), fieldAt(order1, minX, maxY), fieldAt(order1, maxX, maxY)]
 	let span = 0
 	for (let i = 0; i < 4; i += 1) for (let j = i + 1; j < 4; j += 1) span = Math.max(span, okLabDistance(corners[i], corners[j]))

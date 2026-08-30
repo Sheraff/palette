@@ -1,29 +1,39 @@
 /**
- * **Concept → role evidence.** The SAM run names 25 concepts, 8 of them fixed
- * (`letter`, `lettering`, `words`, `display-text`, `person`, `face`, `emblem`, `sticker`) and the
- * rest dynamic tags (`dyn-noun-1..8`, `dyn-animal`, `dyn-vehicle`, `dyn-building`, `dyn-object`,
- * `dyn-watermark`) standing for one of **289 distinct VLM nouns** measured across the 142 covers.
- * This file is the whole of the arm's interpretation of that vocabulary.
+ * **Concept → role evidence.** The SAM run names 24 concepts that survive its own calibrated cut,
+ * some fixed (`letter`, `lettering`, `words`, `display-text`, `person`, `face`, `emblem`, `sticker`,
+ * `parental-advisory`, `barcode`, `kanji`, `cjk-script`) and the rest dynamic tags (`dyn-noun-1..8`,
+ * `dyn-animal`, `dyn-vehicle`, `dyn-building`, `dyn-object`, `dyn-watermark`) standing for one of
+ * **207 distinct VLM nouns** measured across the 142 masked covers.
  *
- * Five groups, and each one is a role rule from the brief:
+ * Four groups. Each is a role rule, and each carries the Phase 0 SAM record that set it:
  *
- *  - `text` — foreground evidence, and removed from the ground.
- *  - `badge` — a label logo, a watermark, a parental-advisory mark, a barcode. Removed from the
- *    ground **and barred from the accent**: the Phase 2 complaint the arm is built against is
- *    *"neither Firebrick (accent) nor Eggshell (surface) … are only present in the very small label
- *    logo at the bottom"*.
- *  - `frame` — a frame or a border. Removed from the ground, per the brief; not accent evidence.
- *  - `subject` — a person, a face, a depicted thing. Removed from the ground and **accent-eligible**.
+ *  - `text` — foreground evidence, and removed from the residual. **Leaks:** the text arm is known to
+ *    lose masks below the calibrated cut (`RESIDUAL_PURITY_VERDICT.md`, "the `text_below_cut` leak
+ *    is still undone"), so "no text mask fired" is a common, expected state and the foreground rule
+ *    must have a fallback. `candidate.ts` counts how often it fires.
+ *  - `badge` — a label logo, an emblem, a sticker, a watermark, a parental-advisory mark, a barcode.
+ *    Removed from the residual and **ineligible for every seat**, foreground included. The Phase 2
+ *    complaint is *"neither Firebrick (accent) nor Eggshell (surface) … are only present in the very
+ *    small label logo at the bottom"*, and the reviewer's SAM mask review says the same of stickers:
+ *    *"sometimes 'logo' could be part of the artwork itself, or some sort of added branding"* —
+ *    unresolved, so this arm publishes neither.
+ *  - `subject` — a person, a face, a depicted thing. Removed from the residual and accent-eligible.
  *  - `scene` — sky, wall, floor, water … The VLM lists these among the artwork's nouns, but they are
- *    what the ground *is*. Removing them would leave no ground at all, so they **stay** in it.
+ *    what the field *is*. Removing them would leave no residual at all, so they **stay** in it.
  *
- * `[UNCALIBRATED] — the two watchlists below are this author's reading of the 289-noun vocabulary,
+ * **There is no `frame` group, deliberately.** SAM sees things, and a frame is not a thing: `frame`
+ * appears as a VLM noun on 3 of 142 covers in the raw run and **zero** of those regions clear the
+ * calibrated score cut. A concept that never fires is not evidence, and code that never runs is not
+ * a tested rule. **The frame-steals-the-ground class stays an algorithmic problem** for the
+ * plain-code arms; this experiment says nothing about it.
+ *
+ * `[UNCALIBRATED] — the noun watchlists below are this author's reading of the 207-noun vocabulary,
  * not a reviewed taxonomy.* No round has judged them. The scene list is the load-bearing one: it is
- * what keeps a photographic cover from having its whole field classified as figure. The area guard
- * in `regions.ts` is its safety net.
+ * what keeps a photographic cover from having its whole field classified as figure. The
+ * residual-area guard in `regions.ts` is its safety net.
  */
 
-export type ConceptGroup = "text" | "badge" | "frame" | "subject" | "scene"
+export type ConceptGroup = "text" | "badge" | "subject" | "scene"
 
 /** Fixed concepts, straight from the run's static concept set. */
 const FIXED: Readonly<Record<string, ConceptGroup>> = {
@@ -36,9 +46,9 @@ const FIXED: Readonly<Record<string, ConceptGroup>> = {
 	"cjk-script": "text",
 	emblem: "badge",
 	logo: "badge",
+	sticker: "badge",
 	"parental-advisory": "badge",
 	barcode: "badge",
-	sticker: "subject",
 	person: "subject",
 	face: "subject",
 }
@@ -52,7 +62,7 @@ const DYNAMIC_TAGS: Readonly<Record<string, ConceptGroup>> = {
 	"dyn-object": "subject",
 }
 
-/** VLM nouns that name a **field**, not a figure: these stay inside the ground. */
+/** VLM nouns that name a **field**, not a figure: these stay inside the residual. */
 const SCENE_NOUNS: ReadonlySet<string> = new Set([
 	"sky", "cloud", "fog", "smoke", "wall", "floor", "ceiling", "ground", "land", "surface",
 	"water", "ocean", "sea", "wave", "liquid", "beach", "sand", "coastline", "pool", "horizon",
@@ -61,11 +71,8 @@ const SCENE_NOUNS: ReadonlySet<string> = new Set([
 	"tunnel", "basketball court", "sheet", "curtain", "wood", "paper", "gold", "paint", "light",
 ])
 
-/** VLM nouns that name a frame or a border. */
-const FRAME_NOUNS: ReadonlySet<string> = new Set(["frame", "border", "picture frame"])
-
 /** VLM nouns that name added-on branding rather than the artwork. */
-const BADGE_NOUNS: ReadonlySet<string> = new Set(["watermark", "logo", "dc logo", "tag", "barcode"])
+const BADGE_NOUNS: ReadonlySet<string> = new Set(["watermark", "logo", "dc logo", "tag", "barcode", "sticker"])
 
 /** VLM nouns that are text by another name. */
 const TEXT_NOUNS: ReadonlySet<string> = new Set(["name", "number", "graffiti", "digital display", "sign", "banner", "neon_sign"])
@@ -78,20 +85,27 @@ export function groupOf(concept: string, label: string): ConceptGroup {
 	const noun = label.toLowerCase()
 	if (TEXT_NOUNS.has(noun)) return "text"
 	if (BADGE_NOUNS.has(noun)) return "badge"
-	if (FRAME_NOUNS.has(noun)) return "frame"
 	if (SCENE_NOUNS.has(noun)) return "scene"
 	return "subject"
 }
 
-/** Groups whose pixels are cut out of the ground. `scene` is deliberately absent. */
-export const GROUND_EXCLUDED: readonly ConceptGroup[] = ["text", "badge", "frame", "subject"]
+/** Groups whose pixels are cut out of the residual before the field reader runs. `scene` is deliberately absent. */
+export const RESIDUAL_EXCLUDED: readonly ConceptGroup[] = ["text", "badge", "subject"]
 
-/** Groups whose colours may take the accent seat. `badge` and `frame` are deliberately absent. */
+/** Groups whose colours may take the accent seat. */
 export const ACCENT_ELIGIBLE: readonly ConceptGroup[] = ["subject"]
+
+/**
+ * Groups whose colours may take **no** seat at all. A badge colour is added-on branding, not the
+ * artwork's own colour, and publishing one is a recorded reviewer complaint in both directions
+ * (accent and surface). Barring it from the foreground too closes the fallback path that let one
+ * through in the first version of this arm.
+ */
+export const NEVER_PUBLISHED: readonly ConceptGroup[] = ["badge"]
 
 /**
  * Per-pixel precedence when masks overlap: the most specific claim wins. A letter drawn on a face is
  * text, not skin; a logo on a jacket is a badge, not the subject.
  * `[UNCALIBRATED]` — an ordering, not a threshold; no round has judged it.
  */
-export const GROUP_PRECEDENCE: readonly ConceptGroup[] = ["text", "badge", "frame", "subject", "scene"]
+export const GROUP_PRECEDENCE: readonly ConceptGroup[] = ["text", "badge", "subject", "scene"]

@@ -1,8 +1,33 @@
 # `oracle-upper-bound` — STATE
 
-**Written 2026-08-30.** Design source: the Phase 3 upper-bound brief. Contract source:
+**Written 2026-08-30; corrected the same day** against the Phase 0 SAM record
+(`oracle/sam/RESIDUAL_PURITY_VERDICT.md`, `oracle/premise/GROUND_FREETEXT_SYNTHESIS.md`) — see
+"Corrections" below. Design source: the Phase 3 upper-bound brief. Contract source:
 `research/v3/PHASE_0_DECISIONS.md` §2/§4. Machinery source: Arm B at `8bd84622`
-(`.worktrees/b-tree-first`), copied with `PROVENANCE:` headers.
+(`.worktrees/b-tree-first`), copied with `PROVENANCE:` headers. Version `oracle-upper-bound-0.2.0`.
+
+## Corrections applied (0.1.0 → 0.2.0)
+
+1. **The claim changed, because the old one was already measured and not adopted.** "Ground = image
+   minus masks, read its colour" is **R-3**: pure-field 0.24 (round 1) and 0.40–0.56 (round 2)
+   against a pre-registered 0.75 bar, in both cases *"mostly field with a flame/caption left in
+   it"*. The arm now runs **Arm B's field reader on the residual pixels only** and lets that
+   machinery decide flat/two-block/ramp and bg/surface. Nothing asserts a residual pixel is field:
+   `figureFraction` is written by the fit, and `isFigure` is Arm B's `figureFraction > 0.5` again.
+   The new claim: **with the figure removed, does the existing field reader find the ground?**
+   Measured on the 30-cover set: the fit explains a mean **50.7%** of the residual.
+2. **`frame` dropped from the design.** SAM cannot see non-things; `frame` clears the cut on zero of
+   142 covers. **The frame class stays algorithmic** — this experiment says nothing about it.
+3. **The badge→foreground defect is fixed.** `emblem`, `sticker`, `parental-advisory`, `barcode` and
+   watermarks are one `badge` group, **ineligible for every seat**. In 0.1.0 two covers published a
+   badge colour as the foreground; in 0.2.0, none do.
+4. **The text leak is counted, not hidden.** Foreground source over the 30 covers: **21 text-mask,
+   7 fallback-no-text-pigment, 2 fallback-text-infeasible** — the fallback to Arm B's rule fires on
+   **9 of 30 (30%)**. 5 of 30 covers have **zero** text masks above the run's cut.
+
+**What the corrections moved:** the background and surface are **unchanged on all 30 covers**
+(the field reader was already Arm B's, and the frame group never fired). Three covers moved in the
+figure seats — all three are correction 3 — and they are listed in `measurements/corrections-diff.md`.
 
 **This is a dev-time experiment. Nothing in it ships and nothing in it is a candidate.**
 
@@ -23,8 +48,8 @@
   (`ab67616d00001e020000269ead63cf2376a6b67d`). The three covers carrying the *face-as-field* and
   *label-logo* complaints — `…46be9b20`, `…90bed1b2`, `…3bebdb3152` — do **not**.
 - **No cover has a `frame` mask after the cut.** `frame` appears as a VLM noun on 3 covers in the
-  raw run and none of those regions clears the calibrated score cut. **The frame class is untested
-  by this experiment**, and the frame rule in `concepts.ts` is code that never fired.
+  raw run and none of those regions clears the calibrated score cut. The concept is **dropped from
+  the design** (correction 2), not left as dead code. **The frame class stays algorithmic.**
 
 Consequence, stated plainly: the brief's bar — *"oracle side preferred on ≥ 2/3 of items where Arm B
 was weak/unacceptable in rounds 1–2"* — **cannot be evaluated as written**, because no round-1/2
@@ -55,10 +80,10 @@ The full 34-cover list of commented-but-unmasked covers is in
 
 ## Deviations from Arm B, recorded rather than argued
 
-1. **A pigment never spans two groups.** The same hex inside a text mask and inside the ground is two
-   pigments here. Provenance decides the role, so provenance cannot be summed away.
+1. **A pigment never spans two groups.** The same hex inside a text mask and inside the residual is
+   two pigments here. Provenance decides the role, so provenance cannot be summed away.
 2. **No persistence, no ink.** Both are tree statistics; there is no tree. `persistenceBars` carries
-   a stand-in (distance to the ground's dominant colour, in bar units) and `inkFraction` is 0, so
+   a stand-in (distance to the residual's largest colour, in bar units) and `inkFraction` is 0, so
    Arm B's T5 degenerates to area.
 3. **Leader linkage in descending count order** builds the per-group colour clusters. This is the
    order-dependence the build review flagged in Arm B's proposal and Arm B fixed with sorted-edge
@@ -66,8 +91,8 @@ The full 34-cover list of commented-but-unmasked covers is in
    robustness, and its churn has never been measured. **Do not carry this file into a shipping arm.**
 4. **The seating's choice sequence is O1–O3 then Arm B's T3–T6.** O1 text / O2 largest-text-first /
    O3 accent salience replace Arm B's T1 stratum and T2 ink.
-5. **The accent seat is reachable only from a `subject` mask.** `badge` and `frame` colours are
-   barred outright rather than down-ranked.
+5. **The accent seat is reachable only from a `subject` mask**, and `badge` colours take no seat at
+   all — barred outright rather than down-ranked.
 
 ## Measurements
 
@@ -79,7 +104,6 @@ The full 34-cover list of commented-but-unmasked covers is in
 
 ## Open items
 
-- The `frame` rule has never fired (no masked cover has a frame region above the cut).
 - The `scene`-noun watchlist in `concepts.ts` is `[UNCALIBRATED]` and load-bearing on photographic
   covers; only the ground-area guard stands behind it.
 - The ground relaxation ladder ("subject returned to the ground", "whole image") is per-cover

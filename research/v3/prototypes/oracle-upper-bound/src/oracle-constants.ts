@@ -8,7 +8,7 @@
  */
 
 /** What this candidate calls itself. `[UNCALIBRATED]` — a label. */
-export const ALGORITHM_VERSION = "oracle-upper-bound-0.1.0"
+export const ALGORITHM_VERSION = "oracle-upper-bound-0.2.0"
 
 /** `[INHERITED]` — `sharp` 0.33.5, native resolution, no resampling (`PHASE_0_DECISIONS.md` §1). */
 export const PREPROCESSING_VERSION = "sharp-0.33.5/srgb/no-resample"
@@ -17,15 +17,14 @@ export const PREPROCESSING_VERSION = "sharp-0.33.5/srgb/no-resample"
 export const MASK_RUN_PATH = "data/sam/sam-eval-142-v5-allnouns.jsonl"
 
 /**
- * How little ground the mask cut-out may leave before the arm hands the subject back.
+ * How few pixels the subtraction may leave before the arm hands the subject back.
  *
- * `[UNCALIBRATED]` — a guard, not a threshold. A cover whose subject fills the frame has no field
- * *behind* the subject, and the contract still needs a background. Two levels: give the subject back
- * to the ground; then, if that is still not enough, read the whole image as ground. Both are
- * reported per cover so a palette produced under a relaxation is never mistaken for one produced
- * with a real ground.
+ * `[UNCALIBRATED]` — a guard, not a threshold. A cover whose subject fills the frame leaves nothing
+ * behind it, and the field reader still needs a population to fit. Two levels: give the subject
+ * back; then, if that is still not enough, fit the whole image. Both are reported per cover, so a
+ * palette produced under a relaxation is never read as one produced from a real residual.
  */
-export const GROUND_MIN_FRACTION = 0.05
+export const RESIDUAL_MIN_FRACTION = 0.05
 
 /**
  * The smallest colour cluster that becomes a pigment, as a fraction of the image.

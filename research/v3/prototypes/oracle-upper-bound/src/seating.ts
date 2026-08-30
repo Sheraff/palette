@@ -18,6 +18,8 @@
  * **The choice within Σ is a fixed non-compensatory sequence** — each test eliminates or is
  * indifferent, a test that would empty the set is skipped, no test can overturn one above it:
  *
+ * **O-EDIT — `badge` colours are barred from every seat before any test runs** (`isPublishable`).
+ *
  * **O-EDIT — the choice sequence is the oracle's, not Arm B's.** Arm B's T1 (prefer figure
  * pigments) and T2 (prefer a pigment carrying a text group) are replaced by three tests that read
  * the masks directly; T3–T6 are Arm B's, verbatim, and decide only what the oracle leaves open.
@@ -57,7 +59,7 @@ const COARSE_RAMP_SAMPLES = 64
 const COARSE_MARGIN_RAW = 1.0
 import type { GradientStop, Rgb8 } from "../../../src/contract/types.ts"
 import type { FieldForm, FieldReading } from "./field.ts"
-import { ACCENT_ELIGIBLE } from "./concepts.ts"
+import { ACCENT_ELIGIBLE, NEVER_PUBLISHED } from "./concepts.ts"
 import type { Pigment } from "./regions.ts"
 
 export type Seating = Readonly<{
@@ -108,16 +110,26 @@ function packedOf(rgb: Rgb8): number {
 }
 
 /**
- * O-EDIT: the oracle *knows* which pixels are figure — every pigment outside the ground is one.
- * Arm B had to infer this from what its fit rejected.
+ * Arm B's rule, restored: a pigment is figure when the majority of its pixels is what the fit
+ * rejected. It is **not** "outside the residual" — R-3 is not adopted, so mask membership is not a
+ * figure/field verdict and the fit's own residuals are.
  */
 export function isFigure(pigment: Pigment): boolean {
-	return pigment.group !== "ground"
+	return pigment.figureFraction > 0.5
 }
 
-/** O-EDIT: `badge` and `frame` colours are barred from the accent seat; only subject colours qualify. */
+/** O-EDIT: only `subject` colours may take the accent seat. */
 export function isAccentEligible(pigment: Pigment): boolean {
 	return (ACCENT_ELIGIBLE as readonly string[]).includes(pigment.group)
+}
+
+/**
+ * O-EDIT: a `badge` colour — label logo, emblem, sticker, watermark, parental-advisory mark,
+ * barcode — takes **no** seat at all. It is added-on branding, not the artwork's colour, and the
+ * reviewer has complained about one reaching both the accent and the surface.
+ */
+export function isPublishable(pigment: Pigment): boolean {
+	return !(NEVER_PUBLISHED as readonly string[]).includes(pigment.group)
 }
 
 function fieldOf(reading: FieldReading, form: FieldForm): { background: Rgb8; surface: Rgb8; backgroundPigment: number; surfacePigment: number; collapsed: boolean } {
@@ -154,6 +166,7 @@ export function seat(
 		const acOk: boolean[] = new Array(pigments.length).fill(false)
 		const coarse = sampleRamp(stops, COARSE_RAMP_SAMPLES)
 		const measure = (pigment: Pigment): void => {
+			if (!isPublishable(pigment)) return
 			const color = colorFromRgb(pigment.repr)
 			const distinctFromField =
 				okLabDistance(pigment.reprLab, rgbLab(field.background)) >= sameColorBar(color, bgColor) &&
@@ -185,7 +198,7 @@ export function seat(
 		const salienceOf = (pigment: Pigment): number =>
 			pigment.areaFraction * (okLabDistance(pigment.reprLab, backgroundLab) / sameColorBar(colorFromRgb(pigment.repr), bgColor))
 		for (const fg of pigments) {
-			if (!fgOk[fg.id]) continue
+			if (!fgOk[fg.id] || !isPublishable(fg)) continue
 			const fgColor = colorFromRgb(fg.repr)
 			const fgSeats = [field.backgroundPigment, field.surfacePigment, fg.id]
 			const push = (accent: Pigment | null): void => {
@@ -207,7 +220,7 @@ export function seat(
 				// only in a label logo, a watermark, a parental-advisory badge or a frame is not an
 				// accent — that is the Phase 2 complaint this arm is built against — and a colour that
 				// lives only in the ground is a field colour, not an accent.
-				if (!isAccentEligible(accent)) continue
+				if (!isAccentEligible(accent) || !isPublishable(accent)) continue
 				if (okLabDistance(accent.reprLab, fg.reprLab) < Math.max(FOREGROUND_ACCENT_SEPARATION_DISTANCE, sameColorBar(colorFromRgb(accent.repr), fgColor))) continue
 				push(accent)
 			}

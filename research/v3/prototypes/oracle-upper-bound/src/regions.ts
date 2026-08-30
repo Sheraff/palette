@@ -1,32 +1,42 @@
 /**
  * **Regions and pigments, from the masks.**
  *
- * One pass turns the oracle's masks into (a) the *ground* — the image minus subject, text, badge and
- * frame — and (b) the arm's unit of decision, a **pigment**: one exact artwork triple with the pixels
- * that carry it, tagged with the concept group it came from.
+ * One pass turns the oracle's masks into (a) the **residual** — the image minus subject, text and
+ * badge pixels — and (b) the arm's unit of decision, a **pigment**: one exact artwork triple with
+ * the pixels that carry it, tagged with the concept group it came from.
+ *
+ * **The residual is not the background.** `oracle/sam/RESIDUAL_PURITY_VERDICT.md` measured exactly
+ * that claim (R-3) and did not adopt it, twice: stratum-reweighted pure-field 0.24 in round 1 and
+ * 0.40–0.56 in round 2 against a pre-registered 0.75 bar, with the reviewer describing typical
+ * residuals as *"mostly field with a flame/caption left in it"*. So this file does **not** hand the
+ * seating a background; it hands the field reader a **field-enriched pixel population** and lets
+ * Arm B's own machinery decide flat / two-block / ramp and which colours are bg and surface. In
+ * particular this file no longer asserts that a residual pigment is field: `figureFraction` and
+ * `canvasFraction` are left at 0 here and **written by `field.ts` from the fit's own residuals**, so
+ * a caption the subtraction missed is still figure to the machinery that has to publish.
  *
  * Two O-EDITs against Arm B's pigment, both recorded rather than argued:
  *
  *  1. **A pigment never spans two groups.** Arm B's pigment is one colour anywhere in the image;
- *     here the same hex inside a text mask and inside the ground is two pigments. The whole point of
+ *     here the same hex inside a text mask and inside the residual is two pigments. The whole point of
  *     the experiment is that the *provenance* of a colour decides its role, so provenance cannot be
  *     summed away.
  *  2. **No persistence, no ink.** Both are tree statistics and there is no tree. `persistenceBars`
- *     carries a stand-in — the pigment's OKLab distance to the ground's own dominant colour, in bar
+ *     carries a stand-in — the pigment's OKLab distance to the residual's largest colour, in bar
  *     units, which is what "this colour stands apart from what surrounds it" means without a tree —
  *     and `inkFraction` is 0, so Arm B's T5 prominence degenerates to area. Recorded in `STATE.md`.
  */
 
 import { colorFromRgb, okLabDistance, rgbToOkLab, sameColorBar } from "../../../src/contract/color.ts"
 import type { OkLab, Rgb8 } from "../../../src/contract/types.ts"
-import { GROUP_PRECEDENCE, GROUND_EXCLUDED, groupOf, type ConceptGroup } from "./concepts.ts"
+import { GROUP_PRECEDENCE, RESIDUAL_EXCLUDED, groupOf, type ConceptGroup } from "./concepts.ts"
 import { LARGEST_SAME_COLOR_BAR } from "./constants.ts"
 import { regionBarOfLab } from "./fast-bar.ts"
 import { decodeMask, passesCut, type MaskedCover, type MaskRegion } from "./masks.ts"
 import { cloudFromCounts, packOf, representativeColor, unpack, type DecodedImage } from "./pipeline.ts"
-import { GROUND_MIN_FRACTION, MAX_CLOUD_COLORS, MAX_PIGMENTS_PER_GROUP, MIN_PIGMENT_AREA_FRACTION } from "./oracle-constants.ts"
+import { RESIDUAL_MIN_FRACTION, MAX_CLOUD_COLORS, MAX_PIGMENTS_PER_GROUP, MIN_PIGMENT_AREA_FRACTION } from "./oracle-constants.ts"
 
-export type PigmentGroup = ConceptGroup | "ground"
+export type PigmentGroup = ConceptGroup | "residual"
 
 export type Pigment = {
 	readonly id: number
@@ -37,7 +47,7 @@ export type Pigment = {
 	areaFraction: number
 	/** O-EDIT: always 0 — this arm has no shapes, so Arm B's ink term is absent, not estimated. */
 	readonly inkFraction: number
-	/** O-EDIT: distance to the ground's dominant colour in bar units, standing in for persistence. */
+	/** O-EDIT: distance to the residual's largest colour in bar units, standing in for persistence. */
 	persistenceBars: number
 	readonly hasInterior: boolean
 	/** Set by `field.ts`. */
@@ -52,24 +62,25 @@ export type Pigment = {
 }
 
 export type RegionReading = Readonly<{
-	/** Per pixel, 1 when the pixel is ground (image minus subject ∪ text ∪ badge ∪ frame). */
-	groundMask: Uint8Array
-	groundFraction: number
-	/** Per pixel, the concept group that owns it (`scene` and unclaimed pixels read as ground). */
+	/** Per pixel, 1 when the pixel survives the subtraction (image minus subject ∪ text ∪ badge). */
+	residualMask: Uint8Array
+	residualFraction: number
+	/** Per pixel, the concept group that owns it (`scene` and unclaimed pixels fall to the residual). */
 	groupOfPixel: Uint8Array
 	pigments: Pigment[]
 	pigmentOfPixel: Int32Array
 	diagnostics: Readonly<{
 		regionsUsed: number
 		regionsDropped: number
-		groundRelaxation: "none" | "subject-returned-to-ground" | "whole-image"
+		residualRelaxation: "none" | "subject-returned" | "whole-image"
+		textMasksFired: number
 		areaByGroup: Readonly<Record<string, number>>
 		labelsByGroup: Readonly<Record<string, string[]>>
 	}>
 }>
 
-const GROUP_INDEX: Readonly<Record<PigmentGroup, number>> = { text: 0, badge: 1, frame: 2, subject: 3, scene: 4, ground: 5 }
-const GROUND_INDEX = GROUP_INDEX.ground
+const GROUP_INDEX: Readonly<Record<PigmentGroup, number>> = { text: 0, badge: 1, subject: 2, scene: 3, residual: 4 }
+const RESIDUAL_INDEX = GROUP_INDEX.residual
 
 /** Leader linkage over distinct triples, visited in descending pixel count (ties: lower packed). */
 function clusterColors(counts: Map<number, number>): Map<number, number> {
@@ -139,7 +150,7 @@ export function readRegions(image: DecodedImage, cover: MaskedCover): RegionRead
 	}
 
 	// Per-pixel group by precedence, and per-pixel largest owning mask area.
-	const groupOfPixel = new Uint8Array(pixelCount).fill(GROUND_INDEX)
+	const groupOfPixel = new Uint8Array(pixelCount).fill(RESIDUAL_INDEX)
 	const textArea = new Uint8Array(pixelCount)
 	const maskArea = new Float32Array(pixelCount)
 	const labelsByGroup = new Map<string, Set<string>>()
@@ -161,9 +172,9 @@ export function readRegions(image: DecodedImage, cover: MaskedCover): RegionRead
 		}
 	}
 
-	// The ground: everything the excluded groups do not claim. `scene` pixels are ground.
-	const excluded = new Set(GROUND_EXCLUDED.map((group) => GROUP_INDEX[group]))
-	const buildGround = (drop: ReadonlySet<number>): { mask: Uint8Array; count: number } => {
+	// The residual: everything the excluded groups do not claim. `scene` pixels stay in it.
+	const excluded = new Set(RESIDUAL_EXCLUDED.map((group) => GROUP_INDEX[group]))
+	const buildResidual = (drop: ReadonlySet<number>): { mask: Uint8Array; count: number } => {
 		const mask = new Uint8Array(pixelCount)
 		let count = 0
 		for (let pixel = 0; pixel < pixelCount; pixel += 1) {
@@ -173,25 +184,25 @@ export function readRegions(image: DecodedImage, cover: MaskedCover): RegionRead
 		}
 		return { mask, count }
 	}
-	let relaxation: RegionReading["diagnostics"]["groundRelaxation"] = "none"
-	let ground = buildGround(excluded)
-	if (ground.count < GROUND_MIN_FRACTION * pixelCount) {
-		// Relaxation 1: hand the subject back to the ground. A cover whose subject fills the frame
-		// (a face crop) has no ground *behind* the subject, and the contract still needs a field.
-		relaxation = "subject-returned-to-ground"
+	let relaxation: RegionReading["diagnostics"]["residualRelaxation"] = "none"
+	let residual = buildResidual(excluded)
+	if (residual.count < RESIDUAL_MIN_FRACTION * pixelCount) {
+		// Relaxation 1: hand the subject back. A cover whose subject fills the frame (a face crop)
+		// leaves nothing behind it, and the field reader still needs a population to fit.
+		relaxation = "subject-returned"
 		const smaller = new Set([...excluded].filter((index) => index !== GROUP_INDEX.subject))
-		ground = buildGround(smaller)
+		residual = buildResidual(smaller)
 	}
-	if (ground.count < GROUND_MIN_FRACTION * pixelCount) {
+	if (residual.count < RESIDUAL_MIN_FRACTION * pixelCount) {
 		relaxation = "whole-image"
-		ground = buildGround(new Set<number>())
+		residual = buildResidual(new Set<number>())
 	}
 
 	// Pigments, per group, over that group's own pixels.
 	const countsByGroup = new Map<number, Map<number, number>>()
 	const groupSlotOfPixel = new Int32Array(pixelCount)
 	for (let pixel = 0; pixel < pixelCount; pixel += 1) {
-		const slot = ground.mask[pixel] === 1 ? GROUND_INDEX : groupOfPixel[pixel]
+		const slot = residual.mask[pixel] === 1 ? RESIDUAL_INDEX : groupOfPixel[pixel]
 		groupSlotOfPixel[pixel] = slot
 		let counts = countsByGroup.get(slot)
 		if (counts === undefined) {
@@ -237,8 +248,10 @@ export function readRegions(image: DecodedImage, cover: MaskedCover): RegionRead
 				inkFraction: 0,
 				persistenceBars: 0,
 				hasInterior: false,
-				figureFraction: slot === GROUND_INDEX ? 0 : 1,
-				canvasFraction: slot === GROUND_INDEX ? 1 : 0,
+				// Written by `field.ts` from the fit's own residuals — never asserted here. R-3 is
+				// not adopted, so "in the residual" is not a claim that a pigment is field.
+				figureFraction: 0,
+				canvasFraction: 0,
 				textAreaFraction: 0,
 				largestMaskAreaFraction: 0,
 				labels: [...(labelsByGroup.get(groupName(slot)) ?? new Set<string>())].sort(),
@@ -269,9 +282,10 @@ export function readRegions(image: DecodedImage, cover: MaskedCover): RegionRead
 		}
 	}
 
-	// The ground's dominant colour anchors the persistence stand-in.
-	const groundPigments = pigments.filter((pigment) => pigment.group === "ground")
-	const anchor = groundPigments.sort((first, second) => second.areaFraction - first.areaFraction || first.id - second.id)[0]
+	// The residual's largest colour anchors the persistence stand-in. It is an anchor for a distance,
+	// not a published colour and not a claim about the background.
+	const residualPigments = pigments.filter((pigment) => pigment.group === "residual")
+	const anchor = residualPigments.sort((first, second) => second.areaFraction - first.areaFraction || first.id - second.id)[0]
 	const rebuilt: Pigment[] = pigments.map((pigment) => ({
 		...pigment,
 		hasInterior: interior[pigment.id] === 1,
@@ -288,13 +302,15 @@ export function readRegions(image: DecodedImage, cover: MaskedCover): RegionRead
 	const labelsOut: Record<string, string[]> = {}
 	for (const [group, set] of labelsByGroup) labelsOut[group] = [...set].sort()
 
+	const textMasksFired = used.filter((region) => groupOf(region.concept, region.label) === "text").length
+
 	return {
-		groundMask: ground.mask,
-		groundFraction: ground.count / pixelCount,
+		residualMask: residual.mask,
+		residualFraction: residual.count / pixelCount,
 		groupOfPixel,
 		pigments: rebuilt,
 		pigmentOfPixel,
-		diagnostics: { regionsUsed: used.length, regionsDropped: dropped, groundRelaxation: relaxation, areaByGroup, labelsByGroup: labelsOut },
+		diagnostics: { regionsUsed: used.length, regionsDropped: dropped, residualRelaxation: relaxation, textMasksFired, areaByGroup, labelsByGroup: labelsOut },
 	}
 }
 

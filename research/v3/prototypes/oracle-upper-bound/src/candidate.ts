@@ -7,11 +7,19 @@
  * stealing the ground, a label-logo colour published, title text not seated as foreground — and the
  * hypothesis under test is that the missing piece is object perception, not colour statistics.
  *
- * Pipeline: decode (native) → masks → regions and pigments → **ground = image − (subject ∪ text ∪
- * badge ∪ frame)** → field form on the ground only (Arm B's `field.ts`, canvas replaced by the
- * ground) → seating over the contract-feasible set with the oracle's choice sequence (Arm B's
- * `seating.ts`, T1/T2 replaced by O1–O3) → guide stop → contract validation, hard mode, source
- * support included.
+ * Pipeline: decode (native) → masks → regions and pigments → **residual = image − (subject ∪ text ∪
+ * badge)** → **Arm B's field reader run on the residual pixels only** → seating over the
+ * contract-feasible set with the oracle's choice sequence (Arm B's `seating.ts`, T1/T2 replaced by
+ * O1–O3, badge colours barred from every seat) → guide stop → contract validation, hard mode,
+ * source support included.
+ *
+ * **The claim under test, corrected 2026-08-30.** The first version of this arm assumed the residual
+ * *was* the background and read its colour. That is ruling R-3, and `RESIDUAL_PURITY_VERDICT.md`
+ * measured it and did not adopt it, twice (pure-field 0.24 then 0.40–0.56 against a 0.75 bar; the
+ * reviewer's own words: *"mostly field with a flame/caption left in it"*). The claim is now the
+ * narrower and genuinely new one: **with the figure removed, does the existing field reader find the
+ * ground?** Nothing asserts that a residual pixel is field; `field.ts`'s robust fit decides, and its
+ * rejections are what `isFigure` reads.
  *
  * Everything about the *contract* — feasibility, the relaxation ladder, exact-pixel publication,
  * validation — is Arm B's, copied with provenance, so a difference between the two arms' palettes on
@@ -51,6 +59,8 @@ export type Diagnostics = Readonly<{
 	seating: SeatingResult
 	guideStop: GuideStopReport | null
 	why: readonly WhyLine[]
+	/** How the foreground seat was reached — the text-leak fallback counter. */
+	foregroundSource: "text-mask" | "fallback-no-text-pigment" | "fallback-text-infeasible" | "escape"
 	masksUsed: readonly { concept: string; label: string; group: string; areaFraction: number }[]
 	timings: Timings
 }>
@@ -90,7 +100,7 @@ export async function paletteWithDiagnostics(imagePath: string, imageId?: string
 	tick("regions", started)
 
 	started = performance.now()
-	const field = readField(image, regions.groundMask, regions.pigments, regions.pigmentOfPixel)
+	const field = readField(image, regions.residualMask, regions.pigments, regions.pigmentOfPixel)
 	tick("field", started)
 
 	started = performance.now()
@@ -105,7 +115,7 @@ export async function paletteWithDiagnostics(imagePath: string, imageId?: string
 	let guide: GuideStopReport | null = null
 	const publishesRamp = seating.seating.form === "ramp" && !seating.seating.surfaceCollapsed
 	if (publishesRamp) {
-		const candidates = regions.pigments.filter((pigment) => pigment.group === "ground").map((pigment) => ({ nodeId: pigment.id, rgb: pigment.repr }))
+		const candidates = regions.pigments.filter((pigment) => pigment.group === "residual").map((pigment) => ({ nodeId: pigment.id, rgb: pigment.repr }))
 		const guided = guideStop({ stops: [stops[0], stops[1]], occupancy: occupancyOf(image.packed), candidates })
 		stops = guided.stops
 		guide = guided.report
@@ -161,16 +171,33 @@ export async function paletteWithDiagnostics(imagePath: string, imageId?: string
 		const pigment = byId.get(id)
 		return { role, group: pigment?.group ?? "—", labels: pigment?.labels ?? [], areaFraction: pigment?.areaFraction ?? 0, note }
 	}
+	// How the foreground seat was actually reached — the number the text leak makes worth counting.
+	const foregroundGroup = byId.get(s.foregroundPigment)?.group ?? "—"
+	const textPigmentCount = regions.pigments.filter((pigment) => pigment.group === "text").length
+	const foregroundSource: "text-mask" | "fallback-no-text-pigment" | "fallback-text-infeasible" | "escape" = s.escape
+		? "escape"
+		: foregroundGroup === "text"
+			? "text-mask"
+			: textPigmentCount === 0
+				? "fallback-no-text-pigment"
+				: "fallback-text-infeasible"
+	const fallbackNote: Readonly<Record<typeof foregroundSource, string>> = {
+		"text-mask": "dominant colour of the text masks, largest text first",
+		"fallback-no-text-pigment": `no text colour survived to be a candidate — ${regions.diagnostics.textMasksFired} text mask(s) cleared the run's cut and none carried a colour above the pigment area floor (the known text-below-cut leak) — Arm B's rule chose the seat`,
+		"fallback-text-infeasible": `${textPigmentCount} text colour(s) present but none contract-feasible against this field — Arm B's rule chose the seat`,
+		escape: "escape literal (nothing else was feasible)",
+	}
+	const rejected = 1 - field.diagnostics.explainedFraction
 	const why: WhyLine[] = [
-		line("background", s.backgroundPigment, `ground (${(regions.groundFraction * 100).toFixed(1)}% of the cover after cut-out, relaxation ${regions.diagnostics.groundRelaxation}), field form ${s.form}`),
-		line("surface", s.surfacePigment, surfaceCollapsed ? "collapsed onto the background" : `second field colour, form ${s.form}`),
-		line("foreground", s.foregroundPigment, s.escape ? "escape literal" : seating.diagnostics.decidedBy === "O1" || byId.get(s.foregroundPigment)?.group === "text" ? "dominant colour of the text masks, largest text first" : "no text colour was contract-feasible; fell back to the best feasible figure colour"),
-		line("accent", s.accentPigment, accentCollapsed ? "collapsed: no subject-mask colour was both distinct and contract-feasible" : "most salient subject-mask colour (area × distance from background); badge and frame colours barred"),
+		line("background", s.backgroundPigment, `field reader on the residual (${(regions.residualFraction * 100).toFixed(1)}% of the cover survived subtraction, relaxation ${regions.diagnostics.residualRelaxation}); the fit explained ${(field.diagnostics.explainedFraction * 100).toFixed(1)}% of it and rejected ${(rejected * 100).toFixed(1)}% as leftover figure; form ${s.form}`),
+		line("surface", s.surfacePigment, surfaceCollapsed ? "collapsed onto the background" : `second field colour from the same fit, form ${s.form}`),
+		line("foreground", s.foregroundPigment, fallbackNote[foregroundSource]),
+		line("accent", s.accentPigment, accentCollapsed ? "collapsed: no subject-mask colour was both distinct and contract-feasible" : "most salient subject-mask colour (area × distance from background); badge colours barred from every seat"),
 	]
 
 	const masksUsed = cover.regions.map((region) => ({ concept: region.concept, label: region.label, group: "", areaFraction: region.areaFraction }))
 
-	return { palette, violations: validation.violations, image, cover, regions, field, seating, guideStop: guide, why, masksUsed, timings }
+	return { palette, violations: validation.violations, image, cover, regions, field, seating, guideStop: guide, why, foregroundSource, masksUsed, timings }
 }
 
 export const paletteOf: CandidatePalette = async (imagePath) => (await paletteWithDiagnostics(imagePath)).palette
