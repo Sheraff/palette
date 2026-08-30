@@ -6,7 +6,7 @@ the face-as-field and label-logo complaints. Masks: `data/sam/sam-phase3-1-allno
 concept-set hash `d49a63c4…`, same calibrated cut as `eval-142`).
 
 Sides, claim, machinery and the reading of every column are identical to `../pair-031/ROUND.md` —
-read that file first. `oracle-upper-bound-0.2.0` at `79e91d1a` (dirty) vs `b-tree-first-0.2.0` at
+read that file first. `oracle-upper-bound-0.2.0` at `fc55719a` vs `b-tree-first-0.2.0` at
 `8bd84622` (dirty: `data/honesty/*` and `measurements/surface-census.jsonl` only).
 
 ## Why this batch matters more than `pair-031`..`pair-033`
