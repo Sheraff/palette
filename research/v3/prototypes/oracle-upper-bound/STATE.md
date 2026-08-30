@@ -56,13 +56,27 @@ was weak/unacceptable in rounds 1–2"* — **cannot be evaluated as written**, 
 cover can be in the set. The round it stages asks the class-analogue question instead, and the
 "needs masks" list below is what would make the literal bar answerable.
 
-`tools/stage-034.ts` stages the fourth batch from those covers the moment
-`data/sam/sam-phase3-1-allnouns.jsonl` lands; it exits 2 and writes nothing until then. It orders the
-batch **failing covers first** — the round-1/2 covers both arms were graded unacceptable or weak on,
-then the two face-as-field complaint covers, then the label-logo one. `pair-034` is the batch where
-the brief's original bar becomes answerable.
+### Closed 2026-08-30: the second SAM run landed
 
-### Needs masks (for the orchestrator; not run here)
+`data/sam/sam-phase3-1-allnouns.jsonl` — **42 covers**, native RLE, concept-set hash `d49a63c4…`,
+the same calibrated cut as `eval-142`, `dynamic_derivation` present on all 42. It carries **all 14**
+of the covers listed below as "needs masks" — the whole round-1/round-2 list plus the label-logo
+cover. The file lives in the main checkout, not this worktree's `data/sam/` (that directory belongs
+to the oracle SAM workstream); `tools/stage-034.ts` finds it through `git rev-parse --git-common-dir`
+and reads it without copying or committing it.
+
+`pair-034` (10) and `pair-035` (10) are staged from it, failing covers first. **`pair-034` is the
+batch where the brief's original bar is answerable** — every item is a cover Arm B was graded weak
+or unacceptable on in rounds 1–2. 22 of the 42 covers remain unstaged; they are Phase 2 covers with
+standing written complaints and are available for a later round.
+
+Results over the 20 staged: **0 contract violations**, oracle side. The ground (bg **and** surface)
+differs from Arm B on **15 of 20** — and on **10 of the 14** round-1/2 + complaint covers, which is
+the number the field claim turns on. Foreground source over the 20: 10 text-mask, 6
+fallback-no-text-pigment, 4 fallback-text-infeasible — the text leak costs the foreground rule
+**half** of these covers, against 9/30 on `eval-142`.
+
+### Needed masks (list closed by the run above; kept for the record)
 
 Round-1 / round-2 covers, all 13:
 

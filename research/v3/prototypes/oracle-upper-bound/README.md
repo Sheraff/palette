@@ -76,7 +76,7 @@ node --experimental-strip-types research/v3/prototypes/oracle-upper-bound/tools/
 node --experimental-strip-types research/v3/prototypes/oracle-upper-bound/tools/run-arm-b.ts
 node --experimental-strip-types research/v3/prototypes/oracle-upper-bound/tools/compare.ts
 node --experimental-strip-types research/v3/prototypes/oracle-upper-bound/tools/stage-round.ts
-node --experimental-strip-types research/v3/prototypes/oracle-upper-bound/tools/stage-034.ts   # exits 2 until the second SAM run exists
+node --experimental-strip-types research/v3/prototypes/oracle-upper-bound/tools/stage-034.ts   # pair-034 + pair-035, from the second SAM run
 ```
 
 One process at a time. `run-arm-b.ts` shells out to Arm B's own `tools/run-one.ts` in Arm B's
