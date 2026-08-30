@@ -56,6 +56,12 @@ was weak/unacceptable in rounds 1–2"* — **cannot be evaluated as written**, 
 cover can be in the set. The round it stages asks the class-analogue question instead, and the
 "needs masks" list below is what would make the literal bar answerable.
 
+`tools/stage-034.ts` stages the fourth batch from those covers the moment
+`data/sam/sam-phase3-1-allnouns.jsonl` lands; it exits 2 and writes nothing until then. It orders the
+batch **failing covers first** — the round-1/2 covers both arms were graded unacceptable or weak on,
+then the two face-as-field complaint covers, then the label-logo one. `pair-034` is the batch where
+the brief's original bar becomes answerable.
+
 ### Needs masks (for the orchestrator; not run here)
 
 Round-1 / round-2 covers, all 13:

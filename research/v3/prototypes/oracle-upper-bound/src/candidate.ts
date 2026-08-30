@@ -66,10 +66,23 @@ export type Diagnostics = Readonly<{
 }>
 
 let cachedRun: Map<string, MaskedCover> | null = null
+let cachedPath: string | null = null
+
+/**
+ * Point the arm at a different SAM run (a second production pass over the covers eval-142 misses).
+ * Resets the cache; call before the first `paletteWithDiagnostics`. Path is relative to `research/v3`.
+ */
+export function useMaskRun(runPath: string): void {
+	cachedRun = null
+	cachedPath = runPath
+}
 
 /** The mask run, loaded once per process. `runPath` is relative to `research/v3`. */
-export function maskRun(runPath: string = MASK_RUN_PATH): Map<string, MaskedCover> {
-	if (cachedRun === null) cachedRun = loadMaskRun(resolve(V3_ROOT, runPath))
+export function maskRun(runPath: string = cachedPath ?? MASK_RUN_PATH): Map<string, MaskedCover> {
+	if (cachedRun === null) {
+		cachedRun = loadMaskRun(resolve(V3_ROOT, runPath))
+		cachedPath = runPath
+	}
 	return cachedRun
 }
 
