@@ -1,0 +1,437 @@
+{
+	"batch": "pair-034",
+	"batchComplete": "bc-mtfksy0c-ec7e5844",
+	"batchCompleteNote": "",
+	"recordCensus": {
+		"verdict": 48,
+		"distinctItems": 10,
+		"amendment": 0,
+		"note": 0,
+		"veto": 0,
+		"endorsedSample": 0
+	},
+	"decodeVerified": true,
+	"blindingSalt": "4975cbdb4a9510a4852ab363a7006734b0c2c756ab67c0b9fffcb363e2f67da8",
+	"items": [
+		{
+			"itemId": "ab67616d0000b27300094a786a28459646be9b20",
+			"oracleWasServedAs": "A",
+			"oracleGrade": "unacceptable",
+			"armBGrade": "unacceptable",
+			"preferenceRaw": "b",
+			"preferredSide": "arm-b",
+			"preferenceSource": "explicit",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "A is unreadable\nboth use light blue as the background, which it is not (light blue is the main typography, and the frame around the artwork)\n\nfrom the 24 extracted swatches, we could do something like:\nbackground Snow — #ffffff\nsurface Matt Purple — #9b6bfd\nforeground Capri — #01bdfd\naccent Pink Frosting — #f38dd6\n\nthough the pink accent is just a fallback because some of the artwork's colors are missing in the swatches (yellow, red, neon pink, orange)",
+			"verdictId": "v-mtfk1ji4-db1e040d",
+			"draftsWritten": 25,
+			"oraclePalette": {
+				"background": "#00bdfd",
+				"surface": "#00bdfd",
+				"foreground": "#06cafc",
+				"accent": "#fde9d0",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#00bdfd",
+				"surface": "#00bdfd",
+				"foreground": "#000000",
+				"accent": "#000400",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#000000": "Pitch Black",
+				"#000400": "Cosmic Bit Flip",
+				"#00bdfd": "Capri",
+				"#06cafc": "Kite Festival",
+				"#fde9d0": "Sushi Rice"
+			}
+		},
+		{
+			"itemId": "ab67616d00001e02000f9ddb5dfe0c2590bed1b2",
+			"oracleWasServedAs": "B",
+			"oracleGrade": "acceptable",
+			"armBGrade": "weak",
+			"preferenceRaw": "b",
+			"preferredSide": "oracle",
+			"preferenceSource": "prefilled",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfk1x7b-fb9b7035",
+			"draftsWritten": 1,
+			"oraclePalette": {
+				"background": "#009534",
+				"surface": "#009534",
+				"foreground": "#fefefe",
+				"accent": "#cca4af",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#01913a",
+				"surface": "#01913a",
+				"foreground": "#71ceb3",
+				"accent": "#080000",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#009534": "Clover",
+				"#01913a": "Rice Terrace",
+				"#080000": "Soot",
+				"#71ceb3": "Cool Mint",
+				"#cca4af": "Dusty Pink",
+				"#fefefe": "Snow"
+			}
+		},
+		{
+			"itemId": "ab67616d0000b273000131a334d00155369bb7b9",
+			"oracleWasServedAs": "B",
+			"oracleGrade": "unacceptable",
+			"armBGrade": "weak",
+			"preferenceRaw": "a",
+			"preferredSide": "arm-b",
+			"preferenceSource": "prefilled",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfk3rlo-79b1c76b",
+			"draftsWritten": 1,
+			"oraclePalette": {
+				"background": "#000000",
+				"surface": "#000000",
+				"foreground": "#202731",
+				"accent": "#161614",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#000000",
+				"surface": "#000000",
+				"foreground": "#4c5051",
+				"accent": "#e2dbc9",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#000000": "Pitch Black",
+				"#161614": "Iron Black",
+				"#202731": "Starling",
+				"#4c5051": "Storm Grey",
+				"#e2dbc9": "Rice Paper"
+			}
+		},
+		{
+			"itemId": "ab67616d0000b273000146db0ad7d43bebdb3152",
+			"oracleWasServedAs": "A",
+			"oracleGrade": "weak",
+			"armBGrade": "acceptable",
+			"preferenceRaw": "b",
+			"preferredSide": "arm-b",
+			"preferenceSource": "prefilled",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfk84z0-2133a2ef",
+			"draftsWritten": 1,
+			"oraclePalette": {
+				"background": "#fefdfb",
+				"surface": "#fefdfb",
+				"foreground": "#8a817c",
+				"accent": "#ddcac3",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#fdfcfa",
+				"surface": "#fdfcfa",
+				"foreground": "#000000",
+				"accent": "#141414",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#000000": "Pitch Black",
+				"#141414": "Iron Black",
+				"#8a817c": "Laurel",
+				"#ddcac3": "Beige",
+				"#fdfcfa": "Snow",
+				"#fefdfb": "Snow"
+			}
+		},
+		{
+			"itemId": "ddd8a0e7961edcf8e95b771ae0d9b8c5",
+			"oracleWasServedAs": "A",
+			"oracleGrade": "weak",
+			"armBGrade": "weak",
+			"preferenceRaw": "b",
+			"preferredSide": "arm-b",
+			"preferenceSource": "explicit",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfka1x9-d80dbc6d",
+			"draftsWritten": 1,
+			"oraclePalette": {
+				"background": "#fefcd6",
+				"surface": "#f5bad6",
+				"foreground": "#6ac7bc",
+				"accent": "#6ac7bc",
+				"gradient": null,
+				"surfaceCollapsed": false,
+				"accentCollapsed": true
+			},
+			"armBPalette": {
+				"background": "#fefcd6",
+				"surface": "#f5bad6",
+				"foreground": "#010200",
+				"accent": "#000000",
+				"gradient": null,
+				"surfaceCollapsed": false,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#000000": "Pitch Black",
+				"#010200": "Melanite",
+				"#6ac7bc": "Vintage Fridge",
+				"#f5bad6": "Cupid",
+				"#fefcd6": "Moonbeam"
+			}
+		},
+		{
+			"itemId": "ab67616d00001e0200001073a73e3a949021f65e",
+			"oracleWasServedAs": "B",
+			"oracleGrade": "unacceptable",
+			"armBGrade": "weak",
+			"preferenceRaw": "a",
+			"preferredSide": "arm-b",
+			"preferenceSource": "prefilled",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfkbgtn-8870d962",
+			"draftsWritten": 1,
+			"oraclePalette": {
+				"background": "#fce4e2",
+				"surface": "#eccccd",
+				"foreground": "#fff1ee",
+				"accent": "#dbc5ae",
+				"gradient": {
+					"stops": [
+						{
+							"color": "#fce4e2",
+							"position": 0
+						},
+						{
+							"color": "#eccccd",
+							"position": 1
+						}
+					]
+				},
+				"surfaceCollapsed": false,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#fce4e2",
+				"surface": "#eecccd",
+				"foreground": "#757279",
+				"accent": "#221c1c",
+				"gradient": {
+					"stops": [
+						{
+							"color": "#fce4e2",
+							"position": 0
+						},
+						{
+							"color": "#eecccd",
+							"position": 1
+						}
+					]
+				},
+				"surfaceCollapsed": false,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#221c1c": "Umbra",
+				"#757279": "Rum",
+				"#dbc5ae": "Sandy Beige",
+				"#eccccd": "Sugared Almond",
+				"#eecccd": "Sugared Almond",
+				"#fce4e2": "Eggshell",
+				"#fff1ee": "White"
+			}
+		},
+		{
+			"itemId": "ab67616d00001e02000bb7843b5e4572ce89fe0c",
+			"oracleWasServedAs": "A",
+			"oracleGrade": "acceptable",
+			"armBGrade": "acceptable",
+			"preferenceRaw": "a",
+			"preferredSide": "oracle",
+			"preferenceSource": "explicit",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfkeo22-3e7f200a",
+			"draftsWritten": 1,
+			"oraclePalette": {
+				"background": "#ccc6c6",
+				"surface": "#ccc6c6",
+				"foreground": "#9a8e90",
+				"accent": "#7d6d70",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#d3cdcf",
+				"surface": "#d3cdcf",
+				"foreground": "#381f25",
+				"accent": "#4b343a",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#381f25": "Havana",
+				"#4b343a": "Void Wellness Coach",
+				"#7d6d70": "Rum",
+				"#9a8e90": "Grey",
+				"#ccc6c6": "Dim",
+				"#d3cdcf": "Pearl"
+			}
+		},
+		{
+			"itemId": "ab67616d00001e020010fe367a0d2ff504efb995",
+			"oracleWasServedAs": "B",
+			"oracleGrade": "acceptable",
+			"armBGrade": "weak",
+			"preferenceRaw": "b",
+			"preferredSide": "oracle",
+			"preferenceSource": "prefilled",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfkiv3c-d8422483",
+			"draftsWritten": 1,
+			"oraclePalette": {
+				"background": "#060606",
+				"surface": "#060606",
+				"foreground": "#818181",
+				"accent": "#c7c7c7",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#050505",
+				"surface": "#050505",
+				"foreground": "#3f3f3f",
+				"accent": "#626262",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#050505": "Blackout",
+				"#060606": "Blackout",
+				"#3f3f3f": "Graphite",
+				"#626262": "Morel",
+				"#818181": "Sleepy Koala",
+				"#c7c7c7": "Dim"
+			}
+		},
+		{
+			"itemId": "ab67616d0000b27300096a633744f98a17e8f81f",
+			"oracleWasServedAs": "A",
+			"oracleGrade": "weak",
+			"armBGrade": "unacceptable",
+			"preferenceRaw": "a",
+			"preferredSide": "oracle",
+			"preferenceSource": "prefilled",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "Side A is almost good, but having only 2 colors for an artwork that depicts a very rich sunset is really missing too much of the artwork's identity. At least the accent should use some of the rich pink or orange\n\nin the \"compose a palette\" i'm also proposing a full reversal, where we use the full sunset colors as a 3-point background gradient, and then black and white as the foreground/accent",
+			"verdictId": "v-mtfkp6n2-5bf5040b",
+			"draftsWritten": 14,
+			"oraclePalette": {
+				"background": "#121212",
+				"surface": "#121212",
+				"foreground": "#9775bf",
+				"accent": "#9775bf",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": true
+			},
+			"armBPalette": {
+				"background": "#131112",
+				"surface": "#161417",
+				"foreground": "#fffeff",
+				"accent": "#2a302c",
+				"gradient": null,
+				"surfaceCollapsed": false,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#121212": "Iron Black",
+				"#131112": "Iron Black",
+				"#161417": "Iron Black",
+				"#2a302c": "Blackboard",
+				"#9775bf": "Magic Carpet",
+				"#fffeff": "Snow"
+			}
+		},
+		{
+			"itemId": "ab67616d00001e020012f9db24c5203787b17bb1",
+			"oracleWasServedAs": "A",
+			"oracleGrade": "weak",
+			"armBGrade": "unacceptable",
+			"preferenceRaw": "a",
+			"preferredSide": "oracle",
+			"preferenceSource": "prefilled",
+			"confound": false,
+			"confoundNote": null,
+			"comment": "",
+			"verdictId": "v-mtfkq3rj-bc0d36d7",
+			"draftsWritten": 2,
+			"oraclePalette": {
+				"background": "#373c36",
+				"surface": "#373c36",
+				"foreground": "#e6dcd0",
+				"accent": "#ab9caf",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"armBPalette": {
+				"background": "#373c35",
+				"surface": "#373c35",
+				"foreground": "#7e887d",
+				"accent": "#434a43",
+				"gradient": null,
+				"surfaceCollapsed": true,
+				"accentCollapsed": false
+			},
+			"servedColorNames": {
+				"#373c35": "Thicket",
+				"#373c36": "Thicket",
+				"#434a43": "Tuna",
+				"#7e887d": "Laurel",
+				"#ab9caf": "Shiitake",
+				"#e6dcd0": "Ivory"
+			}
+		}
+	]
+}

@@ -122,6 +122,24 @@ The full 34-cover list of commented-but-unmasked covers is in
 - `measurements/arm-b-set.jsonl` — Arm B's HEAD default on the same covers.
 - `measurements/staging-summary.json` — the two fingerprints the round stages.
 
+## `pair-034` released — what it returned
+
+`review-rounds/pair-034/VERDICTS.md` + `verdicts.json`, decode verified against the batch log
+(20/20 side-comparisons, 0 mismatches). **5–5**: the original bar FAILS (5/10 < 2/3), the falsifier
+does NOT fire (5/10 is not < 1/2), the foreground bar FAILS (2/5), the field bar PASSES (5/6). The
+branch that fires is the mirror of the one pre-registered: the field improves, the foreground does
+not.
+
+**No `endorsed-sample` record exists for the batch**, contrary to the hand-off description; the one
+composed palette lives inside a verdict comment and a second composition was never persisted.
+
+**The frame is back, from the reviewer's own words.** On `…46be9b20` the note reads: *"both use
+light blue as the background, which it is not (light blue is the main typography, and the frame
+around the artwork)"*. Correction 2 dropped the `frame` concept because SAM clears no frame region
+above the cut — and this is the cover where a frame colour was published as the ground **by both
+arms**. The class is confirmed as algorithmic and unaddressed, exactly as `concepts.ts` predicted,
+and it is now the round's single most legible defect.
+
 ## Open items
 
 - The `scene`-noun watchlist in `concepts.ts` is `[UNCALIBRATED]` and load-bearing on photographic
