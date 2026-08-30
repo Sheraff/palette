@@ -1,0 +1,41 @@
+{
+	"oracleCommit": "1927b988",
+	"oracleDirty": true,
+	"armBCommit": "8bd84622",
+	"armBDirty": true,
+	"dropped": [
+		"images/artofficial"
+	],
+	"batches": [
+		{
+			"batchId": "pair-031",
+			"items": 10,
+			"classes": {
+				"flat-graphic": 3,
+				"mixed": 2,
+				"photo-subject": 3,
+				"text-dominant": 2
+			}
+		},
+		{
+			"batchId": "pair-032",
+			"items": 10,
+			"classes": {
+				"flat-graphic": 3,
+				"mixed": 2,
+				"photo-subject": 3,
+				"text-dominant": 2
+			}
+		},
+		{
+			"batchId": "pair-033",
+			"items": 9,
+			"classes": {
+				"flat-graphic": 2,
+				"mixed": 2,
+				"photo-subject": 4,
+				"text-dominant": 1
+			}
+		}
+	]
+}

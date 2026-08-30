@@ -1,0 +1,412 @@
+{
+	"batchId": "pair-033",
+	"purpose": "mechanism",
+	"fundedBy": [
+		"v-msp1who6-06e3dd29",
+		"v-msp1ib2f-de9a78d4",
+		"v-msp1tg8s-537e231c",
+		"v-msonpddy-bb37fdb4"
+	],
+	"items": [
+		{
+			"itemId": "ab67616d00001e02000f0a78a1791248aec707e3",
+			"imagePath": "0f/ab67616d00001e02000f0a78a1791248aec707e3",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#f3eb7c",
+						"surface": "#f3eb7c",
+						"foreground": "#fdfdfd",
+						"accent": "#fdfdfd",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": true
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#f3eb7c",
+						"surface": "#f3eb7c",
+						"foreground": "#000000",
+						"accent": "#000400",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "ab67616d0000b273000bc98f315aba36374f9f93",
+			"imagePath": "0b/ab67616d0000b273000bc98f315aba36374f9f93",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#000000",
+						"surface": "#ed1592",
+						"foreground": "#feffff",
+						"accent": "#feffff",
+						"gradient": null,
+						"surfaceCollapsed": false,
+						"accentCollapsed": true
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#000000",
+						"surface": "#ed1592",
+						"foreground": "#f49600",
+						"accent": "#593d0b",
+						"gradient": null,
+						"surfaceCollapsed": false,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "ab67616d00001e020000269ead63cf2376a6b67d",
+			"imagePath": "00/ab67616d00001e020000269ead63cf2376a6b67d.jpg",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#fdd001",
+						"surface": "#fafafa",
+						"foreground": "#000000",
+						"accent": "#fb0304",
+						"gradient": null,
+						"surfaceCollapsed": false,
+						"accentCollapsed": false
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#fdd001",
+						"surface": "#fafaf8",
+						"foreground": "#8c7900",
+						"accent": "#000104",
+						"gradient": null,
+						"surfaceCollapsed": false,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "ab67616d0000b27300018a0a56bae40350d9fa8e",
+			"imagePath": "01/ab67616d0000b27300018a0a56bae40350d9fa8e.jpg",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#f3ac16",
+						"surface": "#eea200",
+						"foreground": "#41290f",
+						"accent": "#536200",
+						"gradient": {
+							"stops": [
+								{
+									"color": "#f3ac16",
+									"position": 0
+								},
+								{
+									"color": "#eea200",
+									"position": 1
+								}
+							]
+						},
+						"surfaceCollapsed": false,
+						"accentCollapsed": false
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#f3ac16",
+						"surface": "#eea200",
+						"foreground": "#2e2214",
+						"accent": "#230600",
+						"gradient": {
+							"stops": [
+								{
+									"color": "#f3ac16",
+									"position": 0
+								},
+								{
+									"color": "#eea200",
+									"position": 1
+								}
+							]
+						},
+						"surfaceCollapsed": false,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "ab67616d00001e020000e692a330542f8ed14132",
+			"imagePath": "00/ab67616d00001e020000e692a330542f8ed14132.jpg",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#fcfcfc",
+						"surface": "#fcfcfc",
+						"foreground": "#831106",
+						"accent": "#831106",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": true
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#fcfcfc",
+						"surface": "#fcfcfc",
+						"foreground": "#f3c7c6",
+						"accent": "#72805f",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "ab67616d00001e020010b864b2a925ec6bfaa30e",
+			"imagePath": "10/ab67616d00001e020010b864b2a925ec6bfaa30e",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#0a3a60",
+						"surface": "#0a3a60",
+						"foreground": "#0a030a",
+						"accent": "#0f50a0",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#0d406b",
+						"surface": "#0d406b",
+						"foreground": "#100a14",
+						"accent": "#080002",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "ab67616d0000b27300093ce40fe3f073dcd87ab5",
+			"imagePath": "09/ab67616d0000b27300093ce40fe3f073dcd87ab5",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#751f20",
+						"surface": "#17262d",
+						"foreground": "#fefefe",
+						"accent": "#fa6153",
+						"gradient": null,
+						"surfaceCollapsed": false,
+						"accentCollapsed": false
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#0d313f",
+						"surface": "#17262b",
+						"foreground": "#e7ecf0",
+						"accent": "#7e6f6a",
+						"gradient": null,
+						"surfaceCollapsed": false,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "knuckles",
+			"imagePath": "images/knuckles.jpg",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#9aa7c9",
+						"surface": "#9aa7c9",
+						"foreground": "#dcb0c7",
+						"accent": "#7e81ae",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#97a1c5",
+						"surface": "#97a1c5",
+						"foreground": "#934471",
+						"accent": "#8c7d5c",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				}
+			]
+		},
+		{
+			"itemId": "ab67616d0000b273000390c07f75da30b4e8aba8",
+			"imagePath": "03/ab67616d0000b273000390c07f75da30b4e8aba8.jpg",
+			"sides": [
+				{
+					"variantId": "oracle-upper-bound-0.1.0",
+					"fingerprint": {
+						"algorithmVersion": "oracle-upper-bound-0.1.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "1927b988",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#f6d4a4",
+						"surface": "#f6d4a4",
+						"foreground": "#f8e540",
+						"accent": "#d44652",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				},
+				{
+					"variantId": "b-tree-first-0.2.0",
+					"fingerprint": {
+						"algorithmVersion": "b-tree-first-0.2.0",
+						"preprocessingVersion": "sharp-0.33.5/srgb/no-resample",
+						"gitCommit": "8bd84622",
+						"dirty": true
+					},
+					"palette": {
+						"background": "#f8e540",
+						"surface": "#f8e540",
+						"foreground": "#8e8986",
+						"accent": "#585c4e",
+						"gradient": null,
+						"surfaceCollapsed": true,
+						"accentCollapsed": false
+					}
+				}
+			]
+		}
+	]
+}

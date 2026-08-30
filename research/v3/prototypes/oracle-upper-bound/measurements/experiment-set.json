@@ -1,0 +1,874 @@
+{
+	"count": 30,
+	"byClass": {
+		"flat-graphic": 8,
+		"mixed": 6,
+		"photo-subject": 11,
+		"text-dominant": 5
+	},
+	"covers": [
+		{
+			"imageId": "ab67616d00001e02000060b6aa68cdd9e02567b1.jpg",
+			"stem": "ab67616d00001e02000060b6aa68cdd9e02567b1",
+			"imagePath": "00/ab67616d00001e02000060b6aa68cdd9e02567b1.jpg",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 39,
+			"regionsKept": 12,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"badge": 0.016011111,
+				"subject": 0.015977778,
+				"text": 0.009011112
+			},
+			"personArea": 0,
+			"concepts": [
+				"dyn-noun-1",
+				"emblem",
+				"letter"
+			],
+			"labels": [
+				"emblem",
+				"letter",
+				"lotus"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e020005a54a9ea60f48619788f1",
+			"stem": "ab67616d00001e020005a54a9ea60f48619788f1",
+			"imagePath": "05/ab67616d00001e020005a54a9ea60f48619788f1",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 12,
+			"regionsKept": 10,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"text": 0.09716666599999998
+			},
+			"personArea": 0,
+			"concepts": [
+				"letter",
+				"words"
+			],
+			"labels": [
+				"letter",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e02000f0a78a1791248aec707e3",
+			"stem": "ab67616d00001e02000f0a78a1791248aec707e3",
+			"imagePath": "0f/ab67616d00001e02000f0a78a1791248aec707e3",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 45,
+			"regionsKept": 9,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"text": 0.035477778
+			},
+			"personArea": 0,
+			"concepts": [
+				"letter"
+			],
+			"labels": [
+				"letter"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b2730000cb591a0d52d8b88692d9.jpg",
+			"stem": "ab67616d0000b2730000cb591a0d52d8b88692d9",
+			"imagePath": "00/ab67616d0000b2730000cb591a0d52d8b88692d9.jpg",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 10,
+			"regionsKept": 5,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"text": 0.005961914
+			},
+			"personArea": 0,
+			"concepts": [
+				"letter"
+			],
+			"labels": [
+				"letter"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b273000913b3e9ae2c7173d1a8b2",
+			"stem": "ab67616d0000b273000913b3e9ae2c7173d1a8b2",
+			"imagePath": "09/ab67616d0000b273000913b3e9ae2c7173d1a8b2",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 56,
+			"regionsKept": 7,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"subject": 0.046845703,
+				"text": 0.0023999019999999998
+			},
+			"personArea": 0.046845703,
+			"concepts": [
+				"letter",
+				"person"
+			],
+			"labels": [
+				"letter",
+				"person"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b273000bc98f315aba36374f9f93",
+			"stem": "ab67616d0000b273000bc98f315aba36374f9f93",
+			"imagePath": "0b/ab67616d0000b273000bc98f315aba36374f9f93",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 61,
+			"regionsKept": 8,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"text": 0.064387208
+			},
+			"personArea": 0,
+			"concepts": [
+				"letter"
+			],
+			"labels": [
+				"letter"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b273000e5109c484324cc95a2222",
+			"stem": "ab67616d0000b273000e5109c484324cc95a2222",
+			"imagePath": "0e/ab67616d0000b273000e5109c484324cc95a2222",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 27,
+			"regionsKept": 5,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"subject": 0.04045166,
+				"text": 0.006381836
+			},
+			"personArea": 0.039333496,
+			"concepts": [
+				"dyn-noun-1",
+				"face",
+				"letter",
+				"person"
+			],
+			"labels": [
+				"face",
+				"letter",
+				"microphone",
+				"person"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b27300139c3eeb59e40dba08f5a1",
+			"stem": "ab67616d0000b27300139c3eeb59e40dba08f5a1",
+			"imagePath": "13/ab67616d0000b27300139c3eeb59e40dba08f5a1",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 25,
+			"regionsKept": 2,
+			"klass": "flat-graphic",
+			"areaByGroup": {
+				"scene": 0.2321875,
+				"text": 0.002099609
+			},
+			"personArea": 0,
+			"concepts": [
+				"dyn-noun-2",
+				"words"
+			],
+			"labels": [
+				"grass",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e020000269ead63cf2376a6b67d.jpg",
+			"stem": "ab67616d00001e020000269ead63cf2376a6b67d",
+			"imagePath": "00/ab67616d00001e020000269ead63cf2376a6b67d.jpg",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 100,
+			"regionsKept": 27,
+			"klass": "mixed",
+			"areaByGroup": {
+				"text": 0.11456666700000001,
+				"subject": 0.029933332000000003
+			},
+			"personArea": 0,
+			"concepts": [
+				"display-text",
+				"dyn-noun-1",
+				"dyn-noun-3",
+				"letter"
+			],
+			"labels": [
+				"display-text",
+				"letter",
+				"splatter",
+				"tassel"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e020001738a49a69ed70ffcbe42.jpg",
+			"stem": "ab67616d00001e020001738a49a69ed70ffcbe42",
+			"imagePath": "01/ab67616d00001e020001738a49a69ed70ffcbe42.jpg",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 12,
+			"regionsKept": 9,
+			"klass": "mixed",
+			"areaByGroup": {
+				"scene": 0.9043444450000001,
+				"subject": 0.140733334
+			},
+			"personArea": 0.038844444,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"dyn-noun-5",
+				"dyn-noun-6",
+				"dyn-noun-8",
+				"face",
+				"person"
+			],
+			"labels": [
+				"box",
+				"bush",
+				"dress",
+				"face",
+				"hair",
+				"hill",
+				"person",
+				"sky",
+				"woman"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e02000c5e69af1d6ce16e2b1a61",
+			"stem": "ab67616d00001e02000c5e69af1d6ce16e2b1a61",
+			"imagePath": "0c/ab67616d00001e02000c5e69af1d6ce16e2b1a61",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 56,
+			"regionsKept": 13,
+			"klass": "mixed",
+			"areaByGroup": {
+				"scene": 0.1633,
+				"subject": 0.156811111,
+				"badge": 0.044733334,
+				"text": 0.078055556
+			},
+			"personArea": 0,
+			"concepts": [
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"dyn-noun-5",
+				"dyn-noun-6",
+				"emblem",
+				"words"
+			],
+			"labels": [
+				"door",
+				"emblem",
+				"rock",
+				"sky",
+				"stair",
+				"tree",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b27300018a0a56bae40350d9fa8e.jpg",
+			"stem": "ab67616d0000b27300018a0a56bae40350d9fa8e",
+			"imagePath": "01/ab67616d0000b27300018a0a56bae40350d9fa8e.jpg",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 17,
+			"regionsKept": 13,
+			"klass": "mixed",
+			"areaByGroup": {
+				"subject": 0.083320312,
+				"text": 0.04412109599999999
+			},
+			"personArea": 0,
+			"concepts": [
+				"dyn-noun-1",
+				"letter",
+				"words"
+			],
+			"labels": [
+				"letter",
+				"plant",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b273000aa22923f3a9064c0e525b",
+			"stem": "ab67616d0000b273000aa22923f3a9064c0e525b",
+			"imagePath": "0a/ab67616d0000b273000aa22923f3a9064c0e525b",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 65,
+			"regionsKept": 31,
+			"klass": "mixed",
+			"areaByGroup": {
+				"badge": 0.156352539,
+				"scene": 0.068662109,
+				"text": 0.12012939500000001,
+				"subject": 0.071862793
+			},
+			"personArea": 0,
+			"concepts": [
+				"display-text",
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"dyn-noun-5",
+				"emblem",
+				"letter"
+			],
+			"labels": [
+				"cross",
+				"display-text",
+				"emblem",
+				"guitar",
+				"letter",
+				"path",
+				"shield",
+				"tree"
+			]
+		},
+		{
+			"imageId": "images/infected.jpg",
+			"stem": "images/infected",
+			"imagePath": "images/infected.jpg",
+			"collection": "other:images",
+			"size": "640x640",
+			"regionsTotal": 80,
+			"regionsKept": 18,
+			"klass": "mixed",
+			"areaByGroup": {
+				"scene": 0.059533691,
+				"subject": 0.056118164,
+				"text": 0.056269531,
+				"badge": 0.0071215819999999996
+			},
+			"personArea": 0.021071777,
+			"concepts": [
+				"barcode",
+				"display-text",
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-7",
+				"emblem",
+				"letter",
+				"person",
+				"words"
+			],
+			"labels": [
+				"barcode",
+				"display-text",
+				"emblem",
+				"fishing rod",
+				"letter",
+				"moon",
+				"mushroom",
+				"person",
+				"water",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e020000e692a330542f8ed14132.jpg",
+			"stem": "ab67616d00001e020000e692a330542f8ed14132",
+			"imagePath": "00/ab67616d00001e020000e692a330542f8ed14132.jpg",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 41,
+			"regionsKept": 17,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"badge": 0.3427,
+				"subject": 0.9535666669999998,
+				"text": 0.060566665
+			},
+			"personArea": 0.283577778,
+			"concepts": [
+				"display-text",
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"emblem",
+				"face",
+				"letter",
+				"words"
+			],
+			"labels": [
+				"apple",
+				"display-text",
+				"electrocardiogram",
+				"emblem",
+				"face",
+				"heart",
+				"leaf",
+				"letter",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e02000564718f605c1f326b2ca2",
+			"stem": "ab67616d00001e02000564718f605c1f326b2ca2",
+			"imagePath": "05/ab67616d00001e02000564718f605c1f326b2ca2",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 7,
+			"regionsKept": 3,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"scene": 0.403666667,
+				"subject": 0.445577778
+			},
+			"personArea": 0.222555556,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"person"
+			],
+			"labels": [
+				"person",
+				"statue",
+				"water"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e0200087b1314ac8e17bc1c6916",
+			"stem": "ab67616d00001e0200087b1314ac8e17bc1c6916",
+			"imagePath": "08/ab67616d00001e0200087b1314ac8e17bc1c6916",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 64,
+			"regionsKept": 13,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 1.2691555559999999
+			},
+			"personArea": 0.5920444450000001,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"dyn-noun-6",
+				"dyn-noun-7",
+				"face",
+				"person"
+			],
+			"labels": [
+				"chain",
+				"face",
+				"hat",
+				"man",
+				"person",
+				"sunglass",
+				"t-shirt"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e020010b864b2a925ec6bfaa30e",
+			"stem": "ab67616d00001e020010b864b2a925ec6bfaa30e",
+			"imagePath": "10/ab67616d00001e020010b864b2a925ec6bfaa30e",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 63,
+			"regionsKept": 34,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.38035555499999996,
+				"text": 0.013299998999999998
+			},
+			"personArea": 0.18206666700000002,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"dyn-noun-7",
+				"face",
+				"letter",
+				"person"
+			],
+			"labels": [
+				"cloak",
+				"face",
+				"flower",
+				"guitar",
+				"letter",
+				"person",
+				"planet"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b27300034b1c66ddd55a5337f66a.jpg",
+			"stem": "ab67616d0000b27300034b1c66ddd55a5337f66a",
+			"imagePath": "03/ab67616d0000b27300034b1c66ddd55a5337f66a.jpg",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 27,
+			"regionsKept": 20,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.46656494099999996,
+				"text": 0.21226074200000003
+			},
+			"personArea": 0.073081055,
+			"concepts": [
+				"display-text",
+				"dyn-noun-1",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"dyn-noun-5",
+				"face",
+				"letter",
+				"words"
+			],
+			"labels": [
+				"display-text",
+				"face",
+				"flower",
+				"hair",
+				"leaf",
+				"letter",
+				"rose",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b2730006a059abb2a6b7dd4ad461",
+			"stem": "ab67616d0000b2730006a059abb2a6b7dd4ad461",
+			"imagePath": "06/ab67616d0000b2730006a059abb2a6b7dd4ad461",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 47,
+			"regionsKept": 11,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.808149414,
+				"text": 0.013054198999999999
+			},
+			"personArea": 0.488249511,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"face",
+				"letter",
+				"person"
+			],
+			"labels": [
+				"face",
+				"guitar",
+				"letter",
+				"man",
+				"necklace",
+				"person"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b27300093ce40fe3f073dcd87ab5",
+			"stem": "ab67616d0000b27300093ce40fe3f073dcd87ab5",
+			"imagePath": "09/ab67616d0000b27300093ce40fe3f073dcd87ab5",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 80,
+			"regionsKept": 29,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.30848388600000004,
+				"scene": 0.011396483999999998,
+				"text": 0.013515626
+			},
+			"personArea": 0.12081787100000001,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"dyn-noun-5",
+				"dyn-noun-7",
+				"face",
+				"letter",
+				"person"
+			],
+			"labels": [
+				"dress",
+				"face",
+				"guitar",
+				"jacket",
+				"letter",
+				"light",
+				"microphone",
+				"person",
+				"woman"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b273000d5cdbc67ed815efc360ad",
+			"stem": "ab67616d0000b273000d5cdbc67ed815efc360ad",
+			"imagePath": "0d/ab67616d0000b273000d5cdbc67ed815efc360ad",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 74,
+			"regionsKept": 6,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.46492919899999996,
+				"scene": 0.007050781
+			},
+			"personArea": 0.357302246,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"face",
+				"person"
+			],
+			"labels": [
+				"face",
+				"gold",
+				"hood",
+				"person"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b27300100a3e9c764acf01c16db8",
+			"stem": "ab67616d0000b27300100a3e9c764acf01c16db8",
+			"imagePath": "10/ab67616d0000b27300100a3e9c764acf01c16db8",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 28,
+			"regionsKept": 5,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.545695801,
+				"text": 0.009968262
+			},
+			"personArea": 0.073730469,
+			"concepts": [
+				"cjk-script",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-4",
+				"face"
+			],
+			"labels": [
+				"cjk-script",
+				"face",
+				"hair",
+				"shoulder",
+				"top"
+			]
+		},
+		{
+			"imageId": "images/artofficial.jpg",
+			"stem": "images/artofficial",
+			"imagePath": "images/artofficial.jpg",
+			"collection": "other:images",
+			"size": "1000x1000",
+			"regionsTotal": 99,
+			"regionsKept": 23,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.20100199999999996,
+				"badge": 0.016434,
+				"text": 0.007299999999999999
+			},
+			"personArea": 0.16564899999999996,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-3",
+				"emblem",
+				"face",
+				"letter",
+				"person"
+			],
+			"labels": [
+				"armadillo",
+				"bird",
+				"emblem",
+				"face",
+				"letter",
+				"person"
+			]
+		},
+		{
+			"imageId": "images/knuckles.jpg",
+			"stem": "images/knuckles",
+			"imagePath": "images/knuckles.jpg",
+			"collection": "other:images",
+			"size": "350x350",
+			"regionsTotal": 57,
+			"regionsKept": 5,
+			"klass": "photo-subject",
+			"areaByGroup": {
+				"subject": 0.18480000100000002
+			},
+			"personArea": 0.18480000100000002,
+			"concepts": [
+				"face",
+				"person"
+			],
+			"labels": [
+				"face",
+				"person"
+			]
+		},
+		{
+			"imageId": "ab67616d00001e0200124d0597059e8987bc4577",
+			"stem": "ab67616d00001e0200124d0597059e8987bc4577",
+			"imagePath": "12/ab67616d00001e0200124d0597059e8987bc4577",
+			"collection": "sharded",
+			"size": "300x300",
+			"regionsTotal": 120,
+			"regionsKept": 69,
+			"klass": "text-dominant",
+			"areaByGroup": {
+				"text": 0.2635444450000001,
+				"scene": 0.34108888699999995,
+				"subject": 0.16063333500000004,
+				"badge": 0.007122222
+			},
+			"personArea": 0,
+			"concepts": [
+				"dyn-noun-1",
+				"dyn-noun-2",
+				"dyn-noun-3",
+				"dyn-noun-5",
+				"dyn-noun-6",
+				"dyn-noun-7",
+				"dyn-noun-8",
+				"dyn-watermark",
+				"letter"
+			],
+			"labels": [
+				"ceiling",
+				"floor",
+				"letter",
+				"light",
+				"plant",
+				"pole",
+				"sign",
+				"table",
+				"watermark"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b2730003580bd2766859c4d81e13.jpg",
+			"stem": "ab67616d0000b2730003580bd2766859c4d81e13",
+			"imagePath": "03/ab67616d0000b2730003580bd2766859c4d81e13.jpg",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 43,
+			"regionsKept": 10,
+			"klass": "text-dominant",
+			"areaByGroup": {
+				"subject": 0.095480957,
+				"text": 0.152321777,
+				"badge": 0.019445801
+			},
+			"personArea": 0,
+			"concepts": [
+				"barcode",
+				"letter",
+				"sticker"
+			],
+			"labels": [
+				"barcode",
+				"letter",
+				"sticker"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b273000390c07f75da30b4e8aba8.jpg",
+			"stem": "ab67616d0000b273000390c07f75da30b4e8aba8",
+			"imagePath": "03/ab67616d0000b273000390c07f75da30b4e8aba8.jpg",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 84,
+			"regionsKept": 45,
+			"klass": "text-dominant",
+			"areaByGroup": {
+				"text": 0.3284863280000001,
+				"subject": 0.20574462899999998
+			},
+			"personArea": 0,
+			"concepts": [
+				"dyn-noun-3",
+				"letter",
+				"words"
+			],
+			"labels": [
+				"flower",
+				"letter",
+				"words"
+			]
+		},
+		{
+			"imageId": "ab67616d0000b273000442caec7ec8cb724bf265",
+			"stem": "ab67616d0000b273000442caec7ec8cb724bf265",
+			"imagePath": "04/ab67616d0000b273000442caec7ec8cb724bf265",
+			"collection": "sharded",
+			"size": "640x640",
+			"regionsTotal": 54,
+			"regionsKept": 24,
+			"klass": "text-dominant",
+			"areaByGroup": {
+				"text": 0.176833496
+			},
+			"personArea": 0,
+			"concepts": [
+				"letter"
+			],
+			"labels": [
+				"letter"
+			]
+		},
+		{
+			"imageId": "images/toxicity.jpg",
+			"stem": "images/toxicity",
+			"imagePath": "images/toxicity.jpg",
+			"collection": "other:images",
+			"size": "640x640",
+			"regionsTotal": 33,
+			"regionsKept": 23,
+			"klass": "text-dominant",
+			"areaByGroup": {
+				"scene": 0.172145996,
+				"text": 0.16147216900000003,
+				"subject": 0.011464844
+			},
+			"personArea": 0,
+			"concepts": [
+				"dyn-noun-2",
+				"dyn-noun-5",
+				"letter",
+				"words"
+			],
+			"labels": [
+				"letter",
+				"sky",
+				"tower",
+				"words"
+			]
+		}
+	]
+}
