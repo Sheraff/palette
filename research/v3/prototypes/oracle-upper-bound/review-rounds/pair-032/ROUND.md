@@ -11,7 +11,7 @@ integration.
 
 | side | what it is |
 |---|---|
-| `oracle-upper-bound-0.2.0` | this arm, at `091061dd` (dirty). Given the dev-time oracle's SAM masks and VLM labels; **dev-time only, ships nothing**. |
+| `oracle-upper-bound-0.2.0` | this arm, at `afb992f6`. Given the dev-time oracle's SAM masks and VLM labels; **dev-time only, ships nothing**. |
 | `b-tree-first-0.2.0` | Arm B's own default, unmodified, run in its own worktree at `8bd84622` (dirty: `data/honesty/*` and `measurements/surface-census.jsonl` only — nothing under `prototypes/b-tree-first/src/`). |
 
 Both sides use the same contract machinery — feasibility, the relaxation ladder, exact-pixel
