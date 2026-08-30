@@ -11,7 +11,7 @@ source of role assignment), not a candidate for integration.
 
 | side | what it is |
 |---|---|
-| `oracle-upper-bound-0.1.0` | this arm, at `1927b988` (dirty: the arm's own files are uncommitted at run time; the commit that follows carries them). Given the dev-time oracle's SAM masks and VLM labels; **dev-time only, ships nothing**. |
+| `oracle-upper-bound-0.1.0` | this arm, at `2f5a9dae`. Given the dev-time oracle's SAM masks and VLM labels; **dev-time only, ships nothing**. |
 | `b-tree-first-0.2.0` | Arm B's own default, unmodified, run in its own worktree at `8bd84622` (dirty: `data/honesty/*` and `measurements/surface-census.jsonl` only — no file under `prototypes/b-tree-first/src/` is modified). |
 
 Both sides use the same contract machinery — feasibility, the relaxation ladder, exact-pixel
