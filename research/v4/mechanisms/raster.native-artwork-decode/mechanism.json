@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "v4-mechanism-folder-v1",
+  "mechanismId": "raster.native-artwork-decode",
+  "title": "Native Artwork Decode",
+  "claim": "Decode one encoded artwork into its orientation-correct native opaque sRGB8 pixel lattice without resampling, or explicitly refuse genuine transparency.",
+  "status": "implemented-awaiting-human-evaluation",
+  "productInputs": [
+    {
+      "portId": "encoded-artwork",
+      "artifactTypeId": "artifact.source.encoded-artwork-image.v1",
+      "cardinality": "exactly-one"
+    }
+  ],
+  "productOutputs": [
+    {
+      "branch": "success",
+      "portId": "native-raster",
+      "artifactTypeId": "artifact.raster.native-srgb8-opaque.v1",
+      "cardinality": "exactly-one"
+    },
+    {
+      "branch": "alpha",
+      "portId": "alpha-refusal",
+      "artifactTypeId": "artifact.decision.alpha-not-opaque-refusal.v1",
+      "cardinality": "exactly-one"
+    }
+  ],
+  "implementation": {
+    "available": true,
+    "entryPoint": "src/index.ts",
+    "revision": "raster.native-artwork-decode-v1"
+  },
+  "sidecars": {
+    "fixture": {
+      "artifactId": "fixture.raster.native-artwork-decode.v1",
+      "available": true,
+      "entryPoint": "fixtures/known-good.ts"
+    },
+    "visualization": {
+      "artifactId": "visualization.raster.native-artwork-decode.v1",
+      "available": true,
+      "entryPoint": "visualization/render-review.ts"
+    },
+    "humanEvaluation": {
+      "protocolAvailable": true,
+      "entryPoint": "evaluation/human-evaluation.ts",
+      "scoreArtifactId": "human-score.raster.native-artwork-decode.v1",
+      "scoreAvailable": false
+    }
+  },
+  "firstDownstreamConsumers": [
+    "color.oklab-working-space",
+    "evidence.native-raster-primitives",
+    "evidence.per-pixel-rank-fields",
+    "evidence.tree-of-shapes",
+    "literature.relative-total-variation",
+    "literature.total-generalized-variation"
+  ]
+}
